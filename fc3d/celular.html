@@ -59,12 +59,27 @@ p{margin:0;color:var(--mute);font-size:14px}
     if(k==='fc3d.ses')return JSON.stringify({token:'00000000-0000-0000-0000-000000000000',link:cod,celular:true});
     return GI.call(this,k);
   };
+  /* 02/12/2026: Raio-X também no celular (só nas tipologias; o Vídeo Reels fica de fora) */
+  function rx(h){
+    var marca='window.__fc3d={SC,CAM,PCS,secao,passo};';
+    if(h.indexOf(marca)<0||h.indexOf('</body>')<0)return h;
+    h=h.replace(marca,'window.__fc3d={SC,CAM,PCS,secao,passo,R:typeof R!=="undefined"?R:null,CT:typeof CT!=="undefined"?CT:null,ROOT:typeof ROOT!=="undefined"?ROOT:null};');
+    var src=new URL('raiox-fc.js?v=8',location.href).href;
+    var i=h.lastIndexOf('</body>');return h.slice(0,i)+'<script src="'+src+'"><\/script><script>('+String(ligaRx)+')();<\/script>'+h.slice(i);
+  }
+  function ligaRx(){
+    function go(){var F=window.__fc3d;if(!F||!F.R||!window.FCRaioX)return setTimeout(go,300);
+      FCRaioX.init({R:F.R,SC:F.SC,CAM:F.CAM,CT:F.CT,alvo:function(){return F.ROOT||F.SC},barra:document.querySelector('.tb'),cls:'bt',antes:document.getElementById('bFs'),
+        fundo:'#0f1012',arquivo:'otimizza',estilo:{cor:'#c9a66b',selo:'LINHA OTIMIZZA · HS-32'},roteiro:function(){return[]},aoTerminar:function(){}});
+      [].slice.call(document.querySelectorAll('.tb button')).forEach(function(b){if(/Raio-X/.test(b.textContent))b.classList.add('fcrx-rx')});}
+    go();
+  }
   window.FC3D_CELULAR=cod;
   rpc(null).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
   .then(function(x){
     if(!x.ok){erro('Não foi possível abrir',(x.j&&x.j.message)||'Peça um novo QR Code.');return}
     if(typeof x.j!=='string'||x.j.length<100){erro('Obra indisponível','Peça um novo QR Code.');return}
-    document.open();document.write(x.j);document.close();
+    document.open();document.write(rx(x.j));document.close();
   }).catch(function(){erro('Sem conexão','Verifique a internet e tente de novo.')});
 })();
 </script>
