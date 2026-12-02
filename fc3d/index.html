@@ -403,6 +403,8 @@ function vPorta(m){
   const G=[['cat','Catálogo','Catálogo técnico em 3D'],['casas','Casas','Plantas com as esquadrias'],['tip','Tipologias','Cada esquadria em 3D']]
     .map(g=>({k:g[0],t:g[1],d:g[2],L:L.filter(x=>grupo(x)===g[0])})).filter(g=>g.L.length);
   const PT=L.filter(x=>grupo(x)==='pontos');
+  /* 02/12/2026: ?g=tip (ou casas/cat) abre direto no grupo pedido — usado pelo botão de voltar das plantas */
+  {const qg=new URLSearchParams(location.search).get('g');if(qg){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}const gg=G.find(g=>g.k===qg);if(gg&&gg.L[0]){try{sessionStorage.setItem('fc3d.ent',gg.L[0].id)}catch(_){}}}}
   const salvo=+(sessionStorage.getItem('fc3d.ent')||0);
   let at=L.find(x=>x.id===salvo)||(G[0]&&G[0].L[0])||L[0];
   const gAt=grupo(at)==='pontos'?'pontos':grupo(at);
