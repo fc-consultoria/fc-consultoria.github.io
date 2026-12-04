@@ -194,6 +194,23 @@ dialog form{padding:22px;display:flex;flex-direction:column;gap:12px}
       <p class="err" id="nsErr" role="alert"></p>
       <button class="btn pri" type="submit" id="nsBtn">Salvar senha e entrar</button>
     </form>
+    <form class="card lgform" id="fCad" hidden autocomplete="on">
+      <h2 style="font-size:21px;margin:0" id="cadT">Cadastre-se para acessar</h2>
+      <p class="mute" style="font-size:13.5px;margin:0" id="cadSub">Preencha seus dados e crie a sua senha.</p>
+      <label class="f" for="cdNome"><span>Seu nome</span><input id="cdNome" autocomplete="name" required></label>
+      <div class="grid2">
+        <label class="f" for="cdW"><span>WhatsApp com DDD</span><input id="cdW" inputmode="tel" autocomplete="tel" placeholder="66 9 9999-9999" required></label>
+        <label class="f" for="cdCid"><span>Cidade / UF</span><input id="cdCid" autocomplete="address-level2" placeholder="Cuiabá / MT"></label>
+      </div>
+      <label class="f" for="cdEmp"><span>Serralheria ou empresa</span><input id="cdEmp" autocomplete="organization"></label>
+      <div class="grid2">
+        <label class="f" for="cdA"><span>Crie uma senha</span><input id="cdA" type="password" autocomplete="new-password" minlength="6" required></label>
+        <label class="f" for="cdB"><span>Repita a senha</span><input id="cdB" type="password" autocomplete="new-password" minlength="6" required></label>
+      </div>
+      <p class="err" id="cdErr" role="alert"></p>
+      <button class="btn pri" type="submit" id="cdBtn">Criar acesso e entrar</button>
+      <p class="mute" style="font-size:12.5px;margin:0">Depois, para voltar: escolha <b>Vendedor</b>, use o seu WhatsApp como login e a senha que você criou. <a href="#" id="cdJa" style="color:inherit;text-decoration:underline">Já tenho cadastro</a></p>
+    </form>
   </section>
 </div>
 
@@ -221,7 +238,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
 let SES=ls.get('fc3d.ses'),EMP=ls.get('fc3d.emp'),D=null,EMPS=[],ROLE='gestor',VIEW='projeto';
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;e.setAttribute('role','status');document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
-async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){const m=error.message||'Erro';if(/Sessão expirada|Acesso pausado|Licença pausada/.test(m)){sair(m);}throw new Error(m)}return data}
+async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){const m=error.message||'Erro';if(/Sessão expirada|Acesso pausado|Acesso encerrado|Licença pausada/.test(m)){sair(m);}throw new Error(m)}return data}
 const brD=d=>{if(!d)return '';const [y,m,dd]=String(d).slice(0,10).split('-');return dd+'/'+m+(y!==String(new Date().getFullYear())?'/'+y.slice(2):'')};
 const brDT=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const tamF=b=>b>1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
@@ -259,6 +276,31 @@ $('#fSenha').onsubmit=async e=>{e.preventDefault();const btn=$('#nsBtn');$('#nsE
   }catch(err){$('#nsErr').textContent=err.message}finally{btn.disabled=false}};
 function sair(msg){if(SES)sb.rpc('fc3d_sair',{p_token:SES.token});SES=null;D=null;ls.del('fc3d.ses');$('#vApp').hidden=true;$('#vLogin').hidden=false;if(msg)$('#lgErr').textContent=msg;}
 $('#btSair').onclick=()=>sair();
+/* ===================== CADASTRO PELO LINK (convite) ===================== */
+const CONV=(new URLSearchParams(location.search).get('convite')||'').trim().toUpperCase();
+async function abreConvite(){
+  $('#vApp').hidden=true;$('#vLogin').hidden=false;$('.roles').hidden=true;$('.lg-r>div').hidden=true;$('#fLogin').hidden=true;$('#fCad').hidden=false;
+  try{const r=await rpc('fc3d_convite_info',{p_cod:CONV});
+    if(r.erro){$('#cadT').textContent='Link indisponível';$('#cadSub').textContent=r.erro;$('#fCad').querySelectorAll('label,#cdBtn').forEach(x=>x.hidden=true);return}
+    const ate=new Date(r.expira).toLocaleDateString('pt-BR');
+    $('#cadT').textContent=r.titulo||('Acesso à plataforma '+r.empresa_nome);
+    $('#cadSub').textContent=`Cadastre-se e use a plataforma por ${r.dias} dias a partir de hoje. Cadastros abertos até ${ate}.`;
+  }catch(e){$('#cdErr').textContent=e.message}
+}
+$('#cdJa').onclick=e=>{e.preventDefault();$('#fCad').hidden=true;$('.lg-r>div').hidden=false;$('.roles').hidden=false;$('#fLogin').hidden=false;setRole('vendedor');$('#lbLogin').textContent='Seu WhatsApp';$('#lbCod').textContent='Senha';try{history.replaceState(null,'',location.pathname)}catch(_){}};
+$('#fCad').onsubmit=async e=>{e.preventDefault();const btn=$('#cdBtn');$('#cdErr').textContent='';
+  const a=$('#cdA').value.trim(),b=$('#cdB').value.trim();
+  if(a.length<6){$('#cdErr').textContent='A senha precisa ter pelo menos 6 caracteres';return}
+  if(a!==b){$('#cdErr').textContent='As duas senhas não estão iguais';return}
+  btn.disabled=true;
+  try{const r=await rpc('fc3d_convite_cadastrar',{p_cod:CONV,p_nome:$('#cdNome').value,p_whats:$('#cdW').value,p_emp:$('#cdEmp').value,p_cidade:$('#cdCid').value,p_senha:a});
+    if(r.erro)throw new Error(r.erro);
+    if(SES&&SES.token){try{sb.rpc('fc3d_sair',{p_token:SES.token})}catch(_){}}
+    SES=r;ls.set('fc3d.ses',r);EMP=r.empresa;ls.set('fc3d.emp',EMP);
+    try{history.replaceState(null,'',location.pathname)}catch(_){}
+    $('#cdA').value='';$('#cdB').value='';$('#fCad').hidden=true;$('.lg-r>div').hidden=false;$('.roles').hidden=false;$('#fLogin').hidden=false;
+    toast('Acesso criado. Para voltar: login = seu WhatsApp ('+r.login+') e a sua senha.');await iniciar();
+  }catch(err){$('#cdErr').textContent=err.message}finally{btn.disabled=false}};
 
 /* ===================== APP ===================== */
 async function iniciar(){
@@ -425,11 +467,11 @@ function vPorta(m){
 /* ---------- Equipe ---------- */
 function vEquipe(m){
   const L=D.acessos||[],adm=SES.matriz;
-  m.innerHTML=`<div class="hd"><div><p class="eb">Quem entra na plataforma</p><h1 style="margin-top:6px">Equipe e acessos</h1></div><span class="chip" style="border:1px solid var(--line)">${L.filter(a=>a.ativo&&a.papel!=='arquiteto').length} acesso(s) ativo(s)${D.contrato&&D.contrato.acessos?' de '+esc(D.contrato.acessos):''}</span></div>
+  m.innerHTML=`<div class="hd"><div><p class="eb">Quem entra na plataforma</p><h1 style="margin-top:6px">Equipe e acessos</h1></div><span class="chip" style="border:1px solid var(--line)">${L.filter(a=>a.ativo&&a.papel!=='arquiteto'&&!(a.perms&&a.perms.evento)).length} acesso(s) ativo(s)${D.contrato&&D.contrato.acessos?' de '+esc(D.contrato.acessos):''}</span></div>
   <div class="cols"><div class="c-main"><section class="card" style="padding:0;overflow:hidden"><div class="tw"><table>
     <thead><tr><th style="padding-left:22px">Pessoa</th><th>Perfil</th><th>Login</th><th>Último acesso</th><th>Acesso</th><th></th></tr></thead><tbody>
     ${L.map(a=>{const ed=adm||a.papel==='vendedor';return `<tr><td style="padding-left:22px"><b style="font-weight:600">${esc(a.nome)}</b>${a.whatsapp?`<br><span class="mute" style="font-size:12.5px">${esc(a.whatsapp)}</span>`:''}</td>
-      <td>${a.papel==='gestor'?'Gestor':a.papel==='vendedor'?'Vendedor':'Arquiteto'}</td><td class="mono" style="font-size:13px">${esc(a.login)}</td>
+      <td>${a.papel==='gestor'?'Gestor':a.perms&&a.perms.evento?'Cliente (link do evento)':a.papel==='vendedor'?'Vendedor':'Arquiteto'}</td><td class="mono" style="font-size:13px">${esc(a.login)}</td>
       <td class="mute" style="font-size:13px">${a.ultimo?brDT(a.ultimo):a.tem_codigo?'Ainda não entrou':'Sem código'}</td>
       <td>${ed?`<label style="display:inline-flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-at="${a.id}" ${a.ativo?'checked':''} style="width:18px;height:18px;accent-color:var(--ink)">${a.ativo?'Ativo':'Pausado'}</label>`:(a.ativo?'Ativo':'Pausado')}</td>
       <td style="padding-right:22px;text-align:right">${ed?`<button type="button" class="btn sm" data-cod="${a.id}">${a.tem_codigo?'Novo código':'Gerar código'}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" style="padding:22px" class="mute">Ninguém cadastrado.</td></tr>'}
@@ -572,7 +614,7 @@ setInterval(async()=>{
 },25000);
 
 /* ---------- início ---------- */
-if(SES&&SES.token){iniciar().catch(e=>sair(e.message))}else{$('#vLogin').hidden=false}
+if(CONV){abreConvite()}else if(SES&&SES.token){iniciar().catch(e=>sair(e.message))}else{$('#vLogin').hidden=false}
 })();
 </script>
 </body>
