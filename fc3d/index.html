@@ -275,8 +275,8 @@ function header(){
     :`<div class="bdg">${esc(e?e.sigla||e.nome.slice(0,2):'')}</div><b>${esc(e?e.nome:'')}</b>`;
   if(SES.matriz)$('#selEmp').onchange=async ev=>{EMP=ev.target.value;ls.set('fc3d.emp',EMP);await carregar()};
   const rev=D?D.entregas.filter(x=>x.status==='revisar').length:0;
-  const it=[['projeto','Projeto',!SES.matriz&&ger()&&rev?rev:0],['porta','Visualização 3D'],ger()&&['equipe','Equipe e acessos'],ger()&&['contrato','Contrato e licença'],SES.matriz&&['empresas','Empresas']].filter(Boolean);
-  if(!it.some(x=>x[0]===VIEW))VIEW='projeto';
+  /* 03/12/2026: acesso só 3D (ex.: notebook do evento) mostra só a Visualização 3D */ const it=SES.so3d&&!SES.matriz?[['porta','Visualização 3D']]:[['projeto','Projeto',!SES.matriz&&ger()&&rev?rev:0],['porta','Visualização 3D'],ger()&&['equipe','Equipe e acessos'],ger()&&['contrato','Contrato e licença'],SES.matriz&&['empresas','Empresas']].filter(Boolean);
+  if(!it.some(x=>x[0]===VIEW))VIEW=it[0][0];
   $('#nav').innerHTML=it.map(([k,l,n])=>`<a href="#${k}" class="${k===VIEW?'on':''}" ${k===VIEW?'aria-current="page"':''}>${l}${n?`<span class="n">${n}</span>`:''}</a>`).join('');
 }
 function render(){header();const m=$('#main');
