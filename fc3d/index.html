@@ -286,10 +286,13 @@ function marcaConvite(r){
    <p>Catálogo técnico em 3D, catálogo de compra com pedido direto pelo WhatsApp, casas e tipologias da linha. Use por ${esc(r.dias)} dias.</p></div>
    <div class="pills"><span>Catálogo 3D</span><span>Pedido pelo celular</span><span>PDF para o distribuidor</span></div>
    <p style="font-size:12px;opacity:.6;margin:0">Tecnologia FC Consultoria em Esquadria</p>`;
-  if(!r.logo||!r.logo_recorte)return;
+  const envia=u=>{if(!r.logo_png)try{sb.rpc('fc3d_convite_logo',{p_cod:CONV,p_png:u}).then(()=>{},()=>{})}catch(_){}};
   const K='otz_logo_v1';let c=null;try{c=localStorage.getItem(K)}catch(_){}
-  const poe=u=>{const b=$('#cvLogo');if(!b)return;b.innerHTML='';const im=new Image();im.alt='Otimizza';im.src=u;im.style.cssText='height:44px;width:auto;display:block';b.appendChild(im)};
+  const poe0=u=>{const b=$('#cvLogo');if(!b)return;b.innerHTML='';const im=new Image();im.alt='Otimizza';im.src=u;im.style.cssText='height:44px;width:auto;display:block';b.appendChild(im)};
+  const poe=u=>{envia(u);const b=$('#cvLogo');if(!b)return;b.innerHTML='';const im=new Image();im.alt='Otimizza';im.src=u;im.style.cssText='height:44px;width:auto;display:block';b.appendChild(im)};
+  if(r.logo_png){poe0(r.logo_png);return}
   if(c&&c.indexOf('data:image/png')===0){poe(c);return}
+  if(!r.logo||!r.logo_recorte)return;
   const im=new Image();im.onload=()=>{try{const k=r.logo_recorte,cv=document.createElement('canvas');cv.width=k.w;cv.height=k.h;const g=cv.getContext('2d');g.drawImage(im,k.x,k.y,k.w,k.h,0,0,k.w,k.h);
     const d=g.getImageData(0,0,k.w,k.h),p=d.data;for(let i=0;i<p.length;i+=4){const l=(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255,a=Math.max(0,Math.min(1,(l-.42)/.38));p[i]=p[i+1]=p[i+2]=255;p[i+3]=Math.round(a*255)}
     g.putImageData(d,0,0);const u=cv.toDataURL('image/png');try{localStorage.setItem(K,u)}catch(_){}poe(u)}catch(_){}};im.src=r.logo;
