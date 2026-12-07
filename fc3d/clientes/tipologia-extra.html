@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tipologia 3D · Plataforma FC 3D</title>
+<style>
+ html,body{margin:0;height:100%;background:#0f1418;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+ .bar{position:fixed;bottom:14px;left:14px;z-index:5;display:flex;gap:8px}
+ .bar a{background:#fff;color:#16302e;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+ #msg{color:#dfe7ea;max-width:440px;margin:18vh auto;text-align:center;font-size:16px;line-height:1.5;padding:20px}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./" id="volta" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← Voltar para o painel</a></div>
+<div id="msg">Abrindo a tipologia em 3D…</div>
+<script>
+/* Plataforma FC 3D · tipologias de linhas extras da empresa (ex.: FELD com Otimiza e Ladore).
+   O conteúdo só é entregue pelo servidor para quem está logado na plataforma e só se a tipologia estiver liberada para a empresa.
+   © FC Consultoria em Esquadria · criação da FC. */
+(async function(){
+  var U='https://pawwncmfadzxfahfvhry.supabase.co/rest/v1/rpc/pfc_tip_extra_html',K='sb_publishable_b0kGoqo85joo3Vb8Xllxhw_VemwaLMs';
+  var id=new URLSearchParams(location.search).get('id')||'',t=null,m=document.getElementById('msg');
+  try{t=localStorage.getItem('pfc-token');}catch(_){}
+  if(!t){m.innerHTML='🔒 Entre na Plataforma FC 3D para abrir esta tipologia.<br><br><a href="./" style="color:#8fd8de">Ir para a entrada</a>';return;}
+  try{
+    var r=await fetch(U,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_id:id})});
+    var j=await r.json();
+    if(!r.ok||typeof j!=='string')throw new Error((j&&j.message)||'Não foi possível abrir.');
+    var f=document.createElement('iframe');f.title='Tipologia em 3D';f.allow='fullscreen';f.setAttribute('allowfullscreen','');
+    f.srcdoc=j;document.body.appendChild(f);m.remove();
+  }catch(e){m.textContent=e.message||'Não foi possível abrir agora.';}
+})();
+</script>
+</body>
+</html>

@@ -789,7 +789,7 @@ function render(){
   $('#menu').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;try{if(sessionStorage.getItem('pfc-aba-ab'))sessionStorage.setItem('pfc-aba-tab',tab);}catch(_){}render();scrollTo(0,0);});
   if(S&&S.matriz)setTimeout(async()=>{const el=document.getElementById('demoPend');if(!el)return;try{const D=await rpc('pfc_adm_demo_lista',{p_token:S.token});const n=D.filter(d=>d.status==='pendente').length;if(n){el.hidden=false;el.textContent=n+' demonstrativo'+(n>1?'s':'')+' aguardando';}}catch(_){}},50);
   $('#tela').innerHTML=barraDemo()+({inicio:telaInicio,tip:telaTip,amb:telaInicio,apr:telaApr,o3d:telaO3d,ges:telaGes,ctr:telaCtr,reg:telaReg,mtg:telaMtg,vnd:telaVnd,cen:telaCen,prc:telaPrc,catc:()=>PFCcat.tela(S,papel())}[tab]||telaInicio)();
-  ligar();if(tab==='tip'&&!manut()&&window.PFCapr)PFCapr.ligar();
+  ligar();if(tab==='tip'&&!manut()&&window.PFCapr)PFCapr.ligar();if(tab==='tip'&&S&&TXT_E!==S.empresa)txtCarrega();
   if(tab==='vnd')setTimeout(abrirVendas,0);if(tab==='cen')setTimeout(abrirCen,0);
   if(tab==='inicio'&&!soCat())dicasPl();
   {const it=document.querySelector('[data-irtip]');if(it)it.onclick=e=>{e.preventDefault();vaiPara('tip');};}
@@ -896,12 +896,19 @@ function guiaTec(){const I=[
    <ol>${I.map(i=>`<li data-g="${i[0]}"><b>${h(i[1])}</b><span>${h(i[6])}</span></li>`).join('')}</ol>
    <p class="dica-tec">💡 No desenho técnico, passe o mouse num perfil para ver o código e o peso. Em <b>🧩 Montar o corte</b> você treina levando cada perfil até o lugar dele.</p>
    <div class="gtec-bt"><a class="btn pri" href="tecnico/">📐 Abrir o exemplo</a><a class="btn sec" href="tecnico/?montar=1">🧩 Treinar montando o corte</a></div></div></div>`;}
+let TXT=null,TXT_E=null;
+function TXL(){if(!TXT||!TXT.length)return [];const g={};TXT.forEach(t=>{(g[t.linha]=g[t.linha]||[]).push(t);});
+  return Object.entries(g).map(([n,arr])=>[n==='Ladore'?'lad':'oti',n,arr]);}
+async function txtCarrega(){if(!S||!S.empresa){TXT=[];TXT_E=null;return;}if(TXT_E===S.empresa)return;TXT_E=S.empresa;
+  try{TXT=await rpc('pfc_tip_extra_lista',{p_token:S.token})||[];}catch(_){TXT=[];}if(TXT.length&&tab==='tip')render();}
 function vitrine(){/* painel destaque: leva direto à linha escolhida */
   const nS=TIPS.filter(t=>(!t.aj||S.matriz)&&t.l==='res').length,nG=TIPS.filter(t=>(!t.aj||S.matriz||GOLD_MANUT)&&t.l==='gld').length,nF=TIPS.filter(t=>t.l==='fac').length;
   const T=[['sup','Linha','Suprema',nS+' tipologias','#2f7fb8','#17496e',desenho('jc2')],
    ['gld','Linha','Gold',GOLD_MANUT?'🔧 Em manutenção':nG+' tipologias','#c8932f','#7a5414',desenho('g_jc2')],
    ['fac','Obras','Fachadas',nF+' sistemas','#02717d','#0b3f45',desenho('cor')],
    ['tec','Leitura','Desenho Técnico','Cortes e perfis','#3a4a54','#18232a','<img src="img/folha-tecnica.webp" alt="" loading="lazy">']].filter(x=>x[0]!=='gld'||nG);
+  /* 06/12/2026 · linhas extras da empresa (FELD: Otimiza e Ladore), vindas de pfc_tip_extra */
+  TXL().forEach(([k,n,arr])=>T.splice(T.length-1,0,[k,'Linha',n,arr.length+(arr.length>1?' tipologias':' tipologia'),k==='lad'?'#3b3f46':'#e0601a',k==='lad'?'#15171b':'#8a2f05','<span style="font-size:54px;line-height:1">🚪</span>']));
   return `<div class="vit" id="vit" role="group" aria-label="Ir para">${T.map(([k,e,n,q,c,c2,d])=>`<button type="button" data-ln="${k}" style="--vc:${c};--vc2:${c2}"><span class="vt"><span class="vk">${e}</span><b>${n}</b><span class="vn">${q}</span></span><span class="vg"><i aria-hidden="true">↓</i>Ver</span><span class="vd" aria-hidden="true">${d}</span></button>`).join('')}</div>`;}
 function vaiLinha(k){let el=document.getElementById('ln-'+k);
   if(!el){filtro='todas';render();el=document.getElementById('ln-'+k);}
@@ -935,6 +942,7 @@ function telaTip(){if(manut())return telaTipManut();
    ${filtro!=='fac'?`<div class="linha-tit" id="ln-sup"><h3 style="font-size:15px">Linha Suprema</h3></div><div class="grid">${L.map(card).join('')}</div>
    ${G.length?`<div class="linha-tit" id="ln-gld"><h3 style="font-size:15px">Linha Gold</h3><button type="button" class="ln-volta" data-topo title="Voltar ao painel das linhas">↑ Voltar às linhas</button></div><div class="grid">${G.map(card).join('')}</div>`:''}`:''}
    ${F.length?`<div class="linha-tit" id="ln-fac"><h3>Fachadas</h3><button type="button" class="ln-volta" data-topo title="Voltar ao painel das linhas">↑ Voltar às linhas</button></div><div class="grid">${F.map(card).join('')}</div>`:''}
+   ${filtro!=='fac'?TXL().map(([k,n,arr])=>`<div class="linha-tit" id="ln-${k}"><h3>Linha ${h(n)}</h3><button type="button" class="ln-volta" data-topo title="Voltar ao painel das linhas">↑ Voltar às linhas</button></div><div class="grid">${arr.map(t=>`<a class="card tip" href="tipologia-extra.html?id=${encodeURIComponent(t.id)}"><div class="des" style="display:grid;place-items:center;font-size:58px;min-height:150px">${/max|fixo|tela/.test(t.id)?'🪟':'🚪'}</div><h3>${h(String(t.titulo).replace(/^Otimizza HS-32 · /,'').replace(/ 3D(?= |$)/,''))}</h3><span class="d">Linha ${h(n)} · tipologia em 3D</span><span class="pe"><span class="tec-ok">🧊 Abrir em 3D →</span></span></a>`).join('')}</div>`).join(''):''}
    ${filtro!=='fac'?`<div class="linha-tit" id="ln-tec" style="margin-top:28px"><h3>Desenho Técnico</h3><button type="button" class="ln-volta" data-topo title="Voltar ao painel das linhas">↑ Voltar às linhas</button></div>${guiaTec()}`:''}
    ${papel()!=='arquiteto'&&papel()!=='demo'?`<p class="mute" style="margin-top:18px;font-size:14px"><a href="orientativo/?foco=1" style="color:#02717d;font-weight:500;text-decoration:none">📘 Orientativo completo · módulos gerais e prova final →</a></p>`:''}
 `;
