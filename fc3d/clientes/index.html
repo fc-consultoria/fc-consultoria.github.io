@@ -680,7 +680,7 @@ function podeVendas(){if(!S||!VND_EMP[S.empresa])return false;if(S.matriz)return
 /* 08/11/2026 · Compras, Marketing e Coordenação (gerente comercial) da CB: as ferramentas do setor que ficavam na Central do Cliente abrem dentro da plataforma */
 const CEN_SET={compras:'Compras',marketing:'Marketing',gerente:'Coordenação'};
 /* 09/11/2026 · Guaporé Vidros também tem Ferramentas do setor (Compras); o Painel de Vendas continua só na CB */
-const CEN_EMP=Object.assign({},VND_EMP,{'guapore-vidros':'gb','cde':'cde'});/* 09/11/2026: CDE com Compras */
+const CEN_EMP=Object.assign({},VND_EMP,{'guapore-vidros':'gb','cde':'cde','feld':'feld'});/* 06/12/2026: FELD com Compras *//* 09/11/2026: CDE com Compras */
 /* 09/11/2026 · CDE: Precificação de Kits é um card de Compras e abre só a CDE */
 function podePrc(){return !!(S&&S.empresa==='cde'&&papel()==='vendedor'&&setorAt()==='compras'&&(!S.matriz||papelVer==='compras'));}
 function telaPrc(){return `<div class="linha-tit"><h2 style="margin:0">💲 Precificação de Kits</h2><span class="sp"></span><a class="btn" href="/treinamento/precificacao/?emp=cde" target="_blank" rel="noopener">↗ Tela cheia</a></div><p class="mute" style="margin:4px 0 10px">Custo e venda por tamanho de kit, ligados ao catálogo TEXA. Entre uma vez com o acesso da CDE; nas próximas vezes abre direto neste navegador.</p><iframe title="Precificação de Kits" src="/treinamento/precificacao/?emp=cde" style="display:block;width:100%;height:calc(100dvh - 230px);min-height:560px;border:1px solid var(--line,#dde3e6);border-radius:12px;background:#fff" allow="clipboard-write; fullscreen"></iframe>`;}
@@ -760,7 +760,7 @@ function telaMtg(){
 const SO_CAT_EMP=['guapore-vidros'];
 /* 11/11/2026 · Brito Esquadrias (Bruno) · licença do Orientativo 3D: Gestor = Tipologias, Catálogo 3D e Equipe; Colaborador = Tipologias e Catálogo 3D.
    Empresa nesta lista só vê os módulos listados (Início e Catálogo 3D sempre). Para liberar mais um módulo, acrescente a chave (ex.: 'apr'). */
-const LIC_MODS={'brito-esquadrias':['tip','ges','ctr','reg'],'parceiro-obras':['tip'],'teste-medidor-obras':['tip']/* 12/11/2026 · serralheiro parceiro: Tipologias, Catálogo 3D e Simulador de obra */};
+const LIC_MODS={'feld':['tip','ges','ctr','reg','cen']/* 06/12/2026 · FELD: sem Apresentação, Montagem Tipologia e Simulador de Obra 3D; com Ferramentas do setor (Compras) */,'brito-esquadrias':['tip','ges','ctr','reg'],'parceiro-obras':['tip'],'teste-medidor-obras':['tip']/* 12/11/2026 · serralheiro parceiro: Tipologias, Catálogo 3D e Simulador de obra */};
 /* 11/11/2026 · Simulador de obra novo (foto do vão → contramarco → reboco → tipologia): primeiro cliente pagante a usar é a Brito Esquadrias.
    Contrato dele não muda (só ganha a ferramenta). Para liberar a outra empresa, acrescente o código dela aqui. */
 const SIM_NOVO_EMP=['brito-esquadrias','parceiro-obras','teste-medidor-obras'];
