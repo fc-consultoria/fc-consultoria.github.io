@@ -589,6 +589,28 @@ $('#cadForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$
   finally{bt.disabled=false;bt.textContent='Enviar cadastro';}
 });
 
+/* 06/12/2026 · link de cadastro por setor (?conv=<código>): a pessoa informa nome e telefone, cria a senha e já entra (setor definido pelo link) */
+const CONV=(new URLSearchParams(location.search).get('conv')||'').replace(/[^\w-]/g,'');let convInfo=null;
+if(CONV)setTimeout(async()=>{try{convInfo=await rpc('pfc_convite_setor_info',{p_codigo:CONV});}catch(_){convInfo={ok:false};}
+  try{mostrarEntrada('');}catch(_){}formCad(true);$('#cadEmpBox').hidden=true;const b=$('#cadEmpOk');b.hidden=false;
+  if(!convInfo||!convInfo.ok){b.innerHTML='Este link de cadastro não está ativo. Fale com a FC Consultoria.';$('#cadBt').disabled=true;return;}
+  b.innerHTML='Empresa: <b>'+h(convInfo.empresa)+'</b> · Acesso: <b>'+h(convInfo.setor)+'</b>';
+  const sub=document.querySelector('#cadForm .sub');if(sub)sub.textContent='Faça o cadastro uma vez: informe seu nome e telefone e crie a sua senha. Depois é só entrar com o telefone e a senha.';
+  $('#cadBt').textContent='Criar meu acesso';setTimeout(()=>$('#cNome').focus(),60);},300);
+document.addEventListener('submit',async e=>{if(!CONV||e.target.id!=='cadForm')return;e.preventDefault();e.stopImmediatePropagation();
+  const msg=$('#cadMsg'),bt=$('#cadBt');msg.textContent='';const n=$('#cNome').value.trim(),t=$('#cTel').value,sn=$('#cSen').value;
+  if(n.length<3){msg.textContent='Informe seu nome completo.';return;}
+  if(t.replace(/\D/g,'').length<10){msg.textContent='Informe o telefone com DDD.';return;}
+  if(sn.length<4){msg.textContent='A senha precisa ter pelo menos 4 caracteres.';return;}
+  bt.disabled=true;bt.textContent='Criando…';
+  try{const r=await rpc('pfc_convite_setor_cadastrar',{p_codigo:CONV,p_nome:n,p_tel:t,p_senha:sn});
+    if(r&&r.ok){const l=await rpc('pfc_login',{p_login:r.login,p_codigo:sn});if(l&&l.token){ls.set(TK,l.token);history.replaceState(null,'',location.pathname);tab='inicio';await abrir(l.token);return;}
+      msg.textContent='Acesso criado. Entre com o seu telefone e a senha.';formCad(false);$('#inLogin').value=r.login;return;}
+    const M={existe:'Este telefone já tem acesso. Volte e entre com o seu telefone e senha.',telefone:'Telefone inválido. Use o DDD e o número, por exemplo (17) 9 9999-9999.',nome:'Informe seu nome completo.',senha:'A senha precisa ter pelo menos 4 caracteres.',limite:'Muitos cadastros em pouco tempo. Tente de novo mais tarde.',fechado:'Este link de cadastro não está ativo. Fale com a FC Consultoria.'};
+    msg.textContent=M[r&&r.erro]||'Não foi possível criar agora. Tente de novo.';}
+  catch(_){msg.textContent='Não foi possível criar agora. Confira a internet e tente de novo.';}
+  finally{bt.disabled=false;bt.textContent='Criar meu acesso';}},true);
+
 /* ---------- demonstrativo (link único: ?demo=1 ou /demo/) ---------- */
 const ZAPDEMO='https://wa.me/5566999867984?text='+encodeURIComponent('Olá, FC! Testei o demonstrativo da Plataforma FC 3D e quero conhecer os planos.');
 /* 16/11/2026 · demonstrativo por link reaberto: 24 horas, com Visita de Obra, Fábrica 3D e Catálogo 3D */
@@ -1126,7 +1148,7 @@ if(ABK){
   $('#btSair').onclick=()=>{abIn(false);ls.del('pfc-apres');ls.del('pfc-apres-ativo');ls.del(TK);S=null;mostrarEntrada('');pre();scrollTo(0,0);capa();};
   pre();if(!ABIN)capa();
 }
-const tk=ABK?(ABIN?ABK:null):ls.get(TK);
+const tk=CONV?null:(ABK?(ABIN?ABK:null):ls.get(TK));
 if(tk)(async()=>{
   if(IR){try{const s0=await rpc('pfc_sessao',{p_token:tk});
     if(s0&&s0.matriz){if(s0.empresa!==IR.emp)await rpc('pfc_matriz_empresa',{p_token:tk,p_empresa:IR.emp});papelVer=IR.ver;tab='inicio';}}catch(_){}}
