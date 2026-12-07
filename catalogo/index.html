@@ -5,6 +5,8 @@
 <script src="/fc3d/clientes/aba.js?v=5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catálogo de perfis</title>
+<script>/* 06/12/2026 · FELD dentro da Plataforma FC 3D (fc3d=1): abre o Catálogo 3D de Pedidos da FELD (perfis, acessórios e máquinas) */
+(function(){var q=new URLSearchParams(location.search),s=window.CAT_SLUG||q.get('c')||'';if(s==='feld'&&q.get('fc3d')==='1'){var u='/fc3d/clientes/feld-catalogo/?plat=1';try{(window.top||window).location.replace(u);}catch(_){location.replace(u);}}})();</script>
 <script>/* catálogos liberados para o Google: os demais ficam fora da busca */
 (function(){var PUB=['casa-bandeirante'];var q=new URLSearchParams(location.search),s=window.CAT_SLUG||q.get('c')||(location.pathname.match(/\/catalogo\/([^\/?#]+)/)||[])[1]||'';
  if(PUB.indexOf(s)<0){document.write('<meta name="robots" content="noindex">');}
