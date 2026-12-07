@@ -1156,6 +1156,7 @@ if(tk)(async()=>{
 else mostrarEntrada('');
 /* 06/12/2026 · empresa com catálogo próprio em página separada (FELD: Catálogo 3D de Pedidos com Perfis, Acessórios e Máquinas) */
 const CAT_PROPRIO={'feld':'feld-catalogo/?plat=1'};
+/* FELD · proteção contra cópia: sem botão direito e sem seleção de texto (campos de digitação continuam livres) */(function(){const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');const on=()=>S&&S.empresa==='feld';['contextmenu','selectstart','copy','cut','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(on()&&!ok(e))e.preventDefault()},true));const st=document.createElement('style');st.textContent='html.fp-nosel body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.fp-nosel input,html.fp-nosel textarea{-webkit-user-select:text;user-select:text}';document.head.appendChild(st);const tg=()=>document.documentElement.classList.toggle('fp-nosel',!!on());tg();setInterval(tg,1500)})();
 document.addEventListener('click',e=>{const el=e.target.closest('[data-cat3d],a[href="orientativo/?foco=1#cat"]');if(!el||!S||!CAT_PROPRIO[S.empresa])return;
   e.preventDefault();e.stopImmediatePropagation();location.href=CAT_PROPRIO[S.empresa];},true);
 /* contexto para apresentacao.js (3D saindo da tela nos cards de Tipologias) */
