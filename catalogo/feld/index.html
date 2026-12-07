@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo 3D FELD</title>
+<meta name="description" content="Catálogo 3D de pedidos da FELD Perfis de Alumínio: perfis em 3D, Ladore, Cerejeira Real, acessórios e máquinas. Cadastre-se e envie o seu pedido ao vendedor.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Catálogo 3D FELD"><meta property="og:title" content="Catálogo 3D FELD">
+<meta property="og:description" content="Perfis em 3D, acessórios e máquinas. Cadastre-se e envie o seu pedido ao vendedor da FELD.">
+<meta property="og:url" content="https://fc-consultoria.github.io/catalogo/feld/"><meta property="og:image" content="https://fc-consultoria.github.io/catalogo/feld/logo-feld.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: balcão de distribuidora — direto, técnico, rápido de pedir
+   IDEA: a página do catálogo impresso da FELD, viva: cada perfil sai da folha em 3D
+   PICTURE: o perfil extrudado girando no visor, cortado como barra real
+   COLOUR and TYPE: laranja FELD #FF5500, grafite, branco; Barlow Condensed para códigos, Barlow para texto
+   LAYOUT: topo com logo e busca, linhas em faixa, grade de perfis, pedido em gaveta lateral */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#141414);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#1b1b1b,#eeeeec);--mut:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e2e2de,#2e2e2e);--or:#ff5500;--orD:#d94800;--gr:#262626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+.cd{font-family:"Barlow Condensed",Arial Narrow,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:#fff;color:#1b1b1b;border-bottom:4px solid var(--or)}
+.hd{max-width:1320px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.hd img{height:38px;width:auto}
+.hd .tt{font-weight:700;font-size:20px;letter-spacing:.2px;line-height:1.05;border-left:2px solid #ddd;padding-left:14px}
+.hd .tt small{display:block;font:500 13px Barlow,sans-serif;color:#777}
+.srch{flex:1 1 180px;display:flex;align-items:center;background:#f1f1ef;border-radius:10px;padding:0 12px;min-height:46px}
+.srch input{border:0;background:none;outline:0;width:100%;font-size:16px;padding:10px 6px;color:#1b1b1b}
+.cartb{display:flex;align-items:center;gap:8px;background:var(--or);color:#fff;border:0;border-radius:10px;min-height:46px;padding:0 16px;font-weight:600}
+.cartb b{background:#fff;color:var(--or);border-radius:20px;min-width:26px;padding:0 7px;text-align:center}
+</style>
+<header>
+ <div class="hd">
+  <img id="logo" alt="FELD Perfis de Alumínio" src="logo-feld.png">
+  <div class="tt cd">Catálogo 3D de Pedidos<small>Perfis · Ladore · Cerejeira Real · Acessórios · Máquinas</small></div>
+  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar código, linha, acessório ou Ref" autocomplete="off"></label>
+  <button class="cartb" id="conta" style="background:#262626">Entrar · Cadastrar</button>
+  <button class="cartb" id="openCart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Pedido <b id="cnt">0</b></button>
+ </div>
+</header>
+
+<style>
+.lines{background:var(--gr);color:#fff}
+.lw{max-width:1320px;margin:auto;padding:10px max(3vw,14px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.chip{flex:none;border:1px solid #4a4a4a;background:none;color:#ddd;border-radius:30px;padding:8px 14px;min-height:40px;white-space:nowrap;font-size:15px}
+.chip span{opacity:.6;margin-left:6px;font-size:13px}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff}
+.grp{display:flex;gap:6px;max-width:1320px;margin:auto;padding:10px max(3vw,14px) 0}
+.grp button{border:0;border-radius:10px 10px 0 0;padding:10px 18px;min-height:44px;background:#3a3a3a;color:#ddd;font:700 18px 'Barlow Condensed'}
+.grp button.on{background:var(--or);color:#fff}
+.it .pv img{max-width:92%;max-height:104px;object-fit:contain;mix-blend-mode:multiply}
+.it .t{font-weight:600;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vw .ph{position:absolute;inset:0;display:none;place-items:center;background:#fff}.vw .ph img{max-width:92%;max-height:92%;object-fit:contain}
+.md.acc .vw .ph{display:grid}.md.acc .hint,.md.acc .vbtn,.md.acc .wm{display:none}
+.add:disabled{background:#bdbdbd;cursor:not-allowed}
+.chip.cj{border-color:#8b4a2c}.chip.cj.on{background:#8b4a2c}
+</style>
+<nav class="lines"><div class="grp" id="grp"><button class="on" data-g="perfis">Perfis em 3D</button><button data-g="acess">Acessórios</button><button data-g="maq">Máquinas</button></div><div class="lw" id="lines"></div></nav>
+
+<style>
+main{max-width:1320px;margin:auto;padding:18px max(3vw,14px) 40px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.05}
+.bar p{margin:0;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .15s,border-color .15s}
+.it:hover{border-color:var(--or);transform:translateY(-2px)}
+.it .pv{height:110px;display:grid;place-items:center;background:light-dark(#f7f7f5,#181818);border-radius:8px}
+.it .pv{position:relative;overflow:hidden}.it .pv svg{max-width:88%;max-height:96px;transition:opacity .3s}
+.it .pv img.t3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s,transform .25s}
+.it .pv.r3 svg{opacity:0}.it .pv.r3 img.t3{opacity:1}.it:hover .pv img.t3{transform:scale(1.08) rotate(-2deg)}
+@keyframes pop{0%{transform:scale(.35) translateY(30px);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:none}}
+.md.on .vw canvas{animation:pop .75s cubic-bezier(.2,.9,.25,1.15)}
+.it .c{font-size:21px;font-weight:700;line-height:1}
+.it .m{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;gap:6px}
+.it .m b{color:var(--ink);font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;background:#8b4a2c;color:#fff;align-self:flex-start}
+.tag.lad{background:#111}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+<main>
+ <div class="bar"><h1 class="cd" id="ttl">Todos os perfis</h1><p id="sub"></p></div>
+ <div class="grid" id="grid"><p class="empty">Carregando o catálogo…</p></div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
+.ov.on{display:block}
+.md{position:fixed;z-index:50;inset:4vh 50% auto;transform:translateX(-50%);width:min(1000px,94vw);max-height:92vh;overflow:auto;background:var(--card);border-radius:14px;display:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.md.on{display:grid}
+.vw{position:relative;background:radial-gradient(circle at 50% 40%,#3a3a3a,#141414);min-height:440px;border-radius:14px 0 0 14px;overflow:hidden}
+.vw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.vw .fb{position:absolute;inset:12% 10%;display:grid;place-items:center}.vw .fb svg{max-width:100%;max-height:100%}
+.vw .hint{position:absolute;left:12px;bottom:10px;color:#bbb;font-size:13px}
+.vw .wm{position:absolute;right:12px;top:10px;color:rgba(255,255,255,.35);font:700 15px "Barlow Condensed"}
+.vbtn{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.vbtn button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:8px 10px;min-height:40px;font-size:14px}
+.inf{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.inf .x{align-self:flex-end;border:0;background:none;font-size:28px;line-height:1;margin:-8px -6px 0 0;min-width:44px;min-height:44px}
+.inf h2{margin:-30px 0 0;font-size:40px;line-height:1}
+.inf .ln{color:var(--mut);margin-top:-6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.fld select,.fld input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add{background:var(--or);color:#fff;border:0;border-radius:10px;min-height:50px;font-weight:600;font-size:17px}
+.add:hover{background:var(--orD)}
+.aplb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;border:2px solid #18a957;background:none;color:#14894a;font-weight:700;font-size:16px}
+.aplb.lk{border-color:var(--line);color:var(--mut);cursor:default}
+.apl{position:absolute;inset:0;z-index:5;background:#fff;color:#1b1b1b;display:none;grid-template-columns:minmax(0,1fr) 300px;border-radius:14px;overflow:hidden}
+.apl.on{display:grid}
+.apl .st{position:relative;background:radial-gradient(circle at 50% 35%,#fff,#e8e8e6);min-height:380px}
+.apl .st canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.apl .lb{position:absolute;transform:translate(-50%,-50%);background:#18a957;color:#fff;font:700 15px 'Barlow Condensed';padding:4px 10px;border-radius:6px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px #0003}
+.apl svg.ar{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.apl .ac{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.apl .ac button,.apl .bk{border:1px solid #ddd;background:#fff;border-radius:30px;padding:8px 13px;min-height:40px;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0001}
+.apl .bk{position:absolute;left:10px;top:10px}
+.apl .tp{position:absolute;background:#1b1b1b;color:#fff;font-size:13px;padding:5px 9px;border-radius:7px;pointer-events:none;display:none}
+.apl aside{border-left:1px solid #e5e5e2;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.apl aside h3{margin:0;font:700 22px 'Barlow Condensed'}
+.apl .op{border:1.5px solid #e2e2de;border-radius:10px;padding:10px 12px;background:#fff;text-align:left;display:grid;gap:2px}
+.apl .op[aria-pressed=true]{border-color:#18a957;background:#eefaf3}
+.apl .op b{font-size:15px}.apl .op small{color:#777;font-size:12.5px}
+.apl .av{font-size:13px;line-height:1.45;color:#7a3a00;background:#fff3ea;border:1px solid #ffcfb3;border-radius:9px;padding:8px 10px}
+@media(max-width:760px){.apl{grid-template-columns:1fr;grid-template-rows:minmax(300px,60%) auto;overflow:auto}.apl aside{border-left:0;border-top:1px solid #e5e5e2}}
+.tag.ap{background:#18a957}
+.vbtn button.on{background:var(--or)}
+
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.md{grid-template-columns:1fr;inset:2vh 50% auto}.vw{border-radius:14px 14px 0 0;min-height:320px}.inf h2{margin-top:-30px}}
+</style>
+<div class="ov" id="ov"></div>
+<section class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mc">
+ <div class="vw"><canvas id="cv"></canvas><div class="fb" id="fb"></div><div class="ph" id="ph"></div><div class="wm">FELD</div><div class="hint">Arraste para girar · role para aproximar</div>
+  <div class="vbtn2"><button id="vB">⬇ Baixar com cotas</button><button id="vP">🖨 Imprimir</button></div><div class="vbtn"><button id="vC" class="on">Cotas</button><button id="vF">Frente</button><button id="v3">3/4</button><button id="vS">Lateral</button></div></div>
+ <div class="apl" id="apl"><div class="st" id="aplSt"><svg class="ar"><line id="aplLn" stroke="#18a957" stroke-width="2.5"/></svg><div class="lb" id="aplLb"></div><div class="tp" id="aplTp"></div><button class="bk" id="aplBk">← Voltar ao perfil</button><div class="ac"><button id="aplEnc">🔍 Ver o encaixe</button><button id="aplTd">↺ Esquadria inteira</button><button id="aplAb">↔ Abrir as folhas</button></div></div><aside><h3>Onde é aplicado</h3><div id="aplL" style="display:flex;flex-direction:column;gap:8px"></div><div class="av"><b>Conteúdo orientativo.</b> A montagem mostra a aplicação do perfil na tipologia da linha. Confirme sempre com o serralheiro antes de fabricar.</div></aside></div>
+ <div class="inf">
+  <button class="x" id="mx" aria-label="Fechar">×</button>
+  <h2 class="cd" id="mc"></h2>
+  <div class="ln" id="ml"></div>
+  <dl class="kv" id="mk"></dl>
+  <div class="row2">
+   <label class="fld">Cor<select id="fCor"></select></label>
+   <label class="fld" id="corAL" style="display:none">Cor<select id="fCorA"><option value="">Escolha a cor</option><option>Preto</option><option>Branco</option></select></label>
+   <label class="fld" id="cmpL">Barra (m)<input id="fCmp" type="number" min="1" max="7" step="0.1" value="6"></label>
+  </div>
+  <label class="fld"><span id="qL">Quantidade de barras</span><input id="fQt" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+  <div class="note" id="fKg"></div>
+  <button class="add" id="fAdd">Adicionar ao pedido</button>
+  <button class="aplb" id="aplB" hidden></button>
+  <div class="note">Imagens e medidas demonstrativas, a partir do catálogo técnico. Confirme com a FELD antes de fabricar.</div>
+ </div>
+</section>
+
+<style>
+.dr{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--card);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
+.dr.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--gr);color:#fff}
+.dh h3{margin:0;font-size:26px}
+.dh button{background:none;border:0;color:#fff;font-size:28px;min-width:44px;min-height:44px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;min-height:46px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--or)}
+.db[hidden]{display:none!important}
+.db{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.li{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.li .pv{height:46px;display:grid;place-items:center;background:light-dark(#f4f4f2,#181818);border-radius:6px}
+.li .pv svg{max-width:90%;max-height:40px}
+.li b{font:700 19px "Barlow Condensed"}
+.li small{display:block;color:var(--mut);font-size:13px}
+.qt{display:flex;align-items:center;gap:4px}
+.qt button{width:34px;height:34px;border:1px solid var(--line);background:var(--bg);border-radius:6px}
+.qt input{width:48px;height:34px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.tot{display:flex;justify-content:space-between;font-weight:600;border-top:2px solid var(--ink);padding-top:10px}
+.df{padding:14px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.btn2{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.wa{background:#1f9d55;color:#fff;border:0}
+.msg{font-size:14px;padding:10px;border-radius:8px;background:light-dark(#fff3ec,#3a2215);display:none}
+.msg.on{display:block}
+.hs{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hs b{font-family:"Barlow Condensed";font-size:18px}
+.hs p{margin:2px 0 0;color:var(--mut);font-size:14px}
+</style>
+<aside class="dr" id="dr" aria-label="Pedido">
+ <div class="dh"><h3 class="cd">Meu pedido</h3><button id="dx" aria-label="Fechar">×</button></div>
+ <div class="tabs"><button class="on" data-t="itens">Itens</button><button data-t="dados">Enviar</button><button data-t="hist">Pedidos</button></div>
+ <div class="db" id="pItens"></div>
+ <div class="db" id="pDados" hidden>
+  <div id="euBox" hidden></div>
+  <label class="fld">Seu nome / empresa<input id="cNome" autocomplete="organization"></label>
+  <div class="row2"><label class="fld">Cidade / UF<input id="cCid"></label><label class="fld">Seu WhatsApp<input id="cTel" inputmode="tel"></label></div>
+  <label class="fld">Vendedor FELD<select id="cVend"></select></label>
+  <label class="fld">Observação<input id="cObs" placeholder="Prazo, retirada, entrega…"></label>
+  <details class="hs"><summary>Cadastrar vendedores (nome e WhatsApp)</summary>
+   <div id="vList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+   <div class="row2" style="margin-top:8px"><input id="vN" placeholder="Nome" class="btn2" style="padding:0 10px"><input id="vT" placeholder="WhatsApp com DDD" class="btn2" style="padding:0 10px" inputmode="tel"></div>
+   <button class="btn2" id="vAdd" style="margin-top:8px;width:100%">Adicionar vendedor</button>
+  </details>
+ </div>
+ <div class="db" id="pHist" hidden></div>
+ <div class="df">
+  <div class="msg" id="msg"></div>
+  <button class="btn2 wa" id="send">Enviar pedido pelo WhatsApp</button>
+  <div class="row2"><button class="btn2" id="pdf">Baixar PDF do pedido</button><button class="btn2" id="clear">Limpar pedido</button></div>
+ </div>
+</aside>
+
+<style>
+footer{background:var(--gr);color:#cfcfcf;font-size:14px}
+footer .fw{max-width:1320px;margin:auto;padding:22px max(3vw,14px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff}
+</style>
+<style>
+.cmd{position:fixed;z-index:60;left:50%;top:6vh;transform:translateX(-50%);width:min(460px,94vw);max-height:88vh;overflow:auto;background:var(--card);border-radius:14px;padding:20px;display:none;flex-direction:column;gap:12px}
+.cmd.on{display:flex}.cmd h3{margin:0;font:700 28px 'Barlow Condensed'}.cmd .tb{display:flex;gap:6px}.cmd .tb button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.cmd .tb button[aria-pressed=true]{background:var(--or);color:#fff;border-color:var(--or)}.cmd form{display:flex;flex-direction:column;gap:10px}
+.cerr{background:#fdecec;color:#9b1c1c;border-radius:9px;padding:9px 11px;font-size:14px}.cok{background:#e6f5ec;color:#1f6b3f;border-radius:9px;padding:9px 11px;font-size:14px}
+#euBox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+#prt{display:none}
+@media print{body>*:not(#prt){display:none!important}#prt{display:block!important}#prt img{width:100%}@page{size:A4 landscape;margin:8mm}}
+.vbtn2{position:absolute;left:10px;top:10px;display:flex;gap:6px}.vbtn2 button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:8px 11px;min-height:40px;font-size:14px}
+</style>
+<section class="cmd" id="cMd" role="dialog" aria-modal="true" aria-labelledby="cT">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="cT">Área do cliente FELD</h3><button class="x" id="cX" aria-label="Fechar" style="border:0;background:none;font-size:28px;min-width:44px;min-height:44px">×</button></div>
+ <p class="note" style="margin:0">Cadastre-se para montar o seu orçamento pelo catálogo e enviar direto ao vendedor da FELD. O acesso é liberado na hora.</p>
+ <div class="tb" id="cAba" data-a="cad"><button data-a="cad">Criar cadastro</button><button data-a="ent">Já tenho acesso</button></div>
+ <div id="cMsg" hidden></div>
+ <form id="fCad"><label class="fld">Seu nome *<input name="nome" required autocomplete="name"></label><label class="fld">Empresa / serralheria<input name="empresa" autocomplete="organization"></label>
+  <div class="row2"><label class="fld">WhatsApp com DDD *<input name="zap" required inputmode="tel" placeholder="(17) 9 9999-0000"></label><label class="fld">Cidade / UF<input name="cidade" placeholder="Jales-SP"></label></div>
+  <div class="row2"><label class="fld">Crie uma senha *<input name="senha" type="password" minlength="6" required autocomplete="new-password"></label><label class="fld">Repita a senha *<input name="senha2" type="password" minlength="6" required autocomplete="new-password"></label></div>
+  <button class="add" type="submit">Criar meu acesso</button><p class="note" style="margin:0">Seu WhatsApp é o seu login. Seus dados ficam só com a FELD.</p></form>
+ <form id="fEnt" hidden><label class="fld">WhatsApp com DDD<input name="zap" required inputmode="tel"></label><label class="fld">Senha<input name="senha" type="password" required autocomplete="current-password"></label><button class="add" type="submit">Entrar</button><p class="note" style="margin:0">Esqueceu a senha? Fale com a FELD pelo (17) 3622-4242.</p></form>
+</section>
+<div id="prt"></div>
+<footer><div class="fw">
+ <div><b>FELD Perfis de Alumínio</b><br>Rua José Bigoto, 257 · Parque Industrial III · Jales/SP · CEP 15700-594<br>Telefone (17) 3622-4242</div>
+ <div style="text-align:right">Desenvolvido por FC Consultoria em Esquadria<br>CNPJ 52.985.682/0001-32 · © FC Consultoria em Esquadria</div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('feld3d_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('feld3d_'+k,JSON.stringify(v))}catch(e){}}};
+const ORDER=['Cantoneiras','Barra Chata','Tubos','Box Frizado BX','Box Tradicional Liso','Linha 25','Linha 30','Linha 42','Linha Suprema','Linha Gold','Fachada Atlanta','Fachada Cortina','Fachada PVII','Arremates','Contra Marco','Macho e Cunha','Palheta','Lambril e Brise','Linha Integrada','Portão e Grades','Corrimão e Guarda Corpo','Tela Mosqueteira','Vitrine','Temperados','Envidraçamento de Sacada','Portal Envelope','Kit Pia','Ladore · Portas em ACM'];
+const CORES=[['Natural','#c8ccd1'],['Branco','#efefec'],['Preto','#2b2b2d'],['Bronze','#5b4535']];
+let A=[],G='perfis',D=[],line='Todos',onlyCJ=false,q='',cur=null,cart=LS.get('cart',[]),vend=LS.get('vend',[{n:'Atendimento FELD',t:'17996587436'}]),hist=LS.get('hist',[]);
+
+// ----- formas -----
+function paramShape(it){const p=it.par,s=it.sub;
+  const R=(x,y,w,h)=>[x,y,x+w,y,x+w,y+h,x,y+h];
+  if(s==='Cantoneiras'){const A=p[0],t=p[1];return{w:A,h:A,p:[[0,0,0,A,0,A,t,t,t,t,A,0,A]]}}
+  if(s==='Abas Desiguais'){const A=p[0],B=p[1],t=p[2];return{w:A,h:B,p:[[0,0,0,A,0,A,t,t,t,t,B,0,B]]}}
+  if(s==='Barra Chata')return{w:p[0],h:p[1],p:[[0,...R(0,0,p[0],p[1])]]};
+  if(s==='Tubo Quadrado'){const A=p[0],t=p[1];return{w:A,h:A,p:[[0,...R(0,0,A,A)],[1,...R(t,t,A-2*t,A-2*t)]]}}
+  if(s==='Tubo Retangular'){const A=p[0],t=p[1],C=p[2];return{w:A,h:C,p:[[0,...R(0,0,A,C)],[1,...R(t,t,A-2*t,C-2*t)]]}}
+  if(s==='Tubo Redondo'){const r=p[0]/2,t=p[1],c=(rr)=>{const a=[];for(let i=0;i<48;i++){const g=i/48*Math.PI*2;a.push(r+rr*Math.cos(g),r+rr*Math.sin(g))}return a};return{w:2*r,h:2*r,p:[[0,...c(r)],[1,...c(r-t)]]}}
+}
+const shapeOf=it=>it.s||(it.par?paramShape(it):null);
+function svgOf(it){const sh=shapeOf(it);if(!sh)return'<svg viewBox="0 0 10 10"></svg>';
+  const pad=Math.max(sh.w,sh.h)*.04;let d='';
+  for(const pl of sh.p){d+='M'+pl[1]+' '+(sh.h-pl[2]);for(let i=3;i<pl.length;i+=2)d+='L'+pl[i]+' '+(sh.h-pl[i+1]);d+='Z'}
+  const col=it.cr&&onlyCJ?'#8b4a2c':(it.cor==='Preto'?'#222':'#4a4f55');
+  return `<svg viewBox="${-pad} ${-pad} ${sh.w+2*pad} ${sh.h+2*pad}"><path d="${d}" fill="${col}" fill-rule="evenodd"/></svg>`}
+
+// ----- lista -----
+function counts(){const c={};for(const it of D)c[it.l]=(c[it.l]||0)+1;return c}
+function drawLines(){if(G!=='perfis'){const L=A.filter(a=>a.g===(G==='maq'?'Máquinas':'Acessórios'));const c={};L.forEach(a=>c[a.sec]=(c[a.sec]||0)+1);$('#lines').innerHTML=`<button class="chip ${line==='Todos'?'on':''}" data-l="Todos">Todos<span>${L.length}</span></button>`+Object.keys(c).map(l=>`<button class="chip ${line===l?'on':''}" data-l="${esc(l)}">${esc(l)}<span>${c[l]}</span></button>`).join('');return}const c=counts();const ls=ORDER.filter(l=>c[l]);
+  const cj=D.filter(i=>i.cr).length;
+  $('#lines').innerHTML=`<button class="chip ${line==='Todos'&&!onlyCJ?'on':''}" data-l="Todos">Todos<span>${D.length}</span></button><button class="chip cj ${onlyCJ?'on':''}" data-cj="1">Cerejeira Real · pronta entrega<span>${cj}</span></button>`+ls.map(l=>`<button class="chip ${line===l&&!onlyCJ?'on':''}" data-l="${esc(l)}">${esc(l)}<span>${c[l]}</span></button>`).join('')}
+const norm=s=>s.toUpperCase().replace(/[\s\-.]/g,'');
+function list(){const nq=norm(q);return D.filter(it=>(onlyCJ?it.cr:(line==='Todos'||it.l===line))&&(!nq||norm(it.c).includes(nq)||norm(it.l).includes(nq)||(it.d&&norm(it.d).includes(nq))))}
+const refTxt=a=>a.refs.map(r=>(r[0]?r[0]+': ':'')+r[1]).join(' · ');
+function listA(){const nq=norm(q);return A.filter(a=>a.g===(G==='maq'?'Máquinas':'Acessórios')&&(line==='Todos'||a.sec===line)&&(!nq||norm(a.t).includes(nq)||norm(a.sec).includes(nq)||a.refs.some(r=>r[1].includes(nq))))}
+function drawGrid(){if(G!=='perfis'){const L=listA();$('#ttl').textContent=q?'Busca: '+q:line==='Todos'?(G==='maq'?'Máquinas':'Acessórios'):line;$('#sub').textContent=L.length+' itens · toque para ver e pedir';$('#grid').innerHTML=L.length?L.map(a=>`<button class="it" data-a="${a.id}"><div class="pv"><img loading="lazy" src="${esc(a.img)}" alt=""></div><span class="t">${esc(a.t)}</span><div class="m"><span>${esc(a.refs.length?'Ref. '+a.refs[0][1]+(a.refs.length>1?' +'+(a.refs.length-1):''):'Ref.: consultar')}</span></div></button>`).join(''):'<p class="empty">Nenhum item encontrado.</p>';return}const L=list();
+  $('#ttl').textContent=onlyCJ?'Cerejeira Real · pronta entrega':(q?'Busca: '+q:line==='Todos'?'Todos os perfis':line);
+  $('#sub').textContent=L.length+(L.length===1?' perfil':' perfis')+' · toque para ver em 3D e pedir';
+  setTimeout(watchThumbs,0);
+  $('#grid').innerHTML=L.length?L.map(it=>`<button class="it" data-c="${esc(it.c)}"><div class="pv" data-t="${esc(it.c)}">${svgOf(it)}<img class="t3" alt=""></div><span class="c cd">${esc(it.c)}</span><div class="m"><span>${esc(it.l)}</span><b>${it.k?esc(it.k.replace('.',','))+' kg/m':''}</b></div>${it.cr?'<span class="tag">Cerejeira Real</span>':''}${aplOf(it).length?'<span class="tag ap">Aplicação</span>':''}${it.g==='Ladore'?'<span class="tag lad">Ladore</span>':''}</button>`).join(''):'<p class="empty">Nenhum perfil encontrado. Confira o código ou limpe a busca.</p>'}
+
+// ----- 3D -----
+let R3,scene,cam,mesh,mat,rx=-.3,ry=.5,dist=1,auto=true,hov=false,t0=0;
+function init3(){const cv=$('#cv');R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R3.setPixelRatio(Math.min(2,devicePixelRatio));
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,1,5000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x444444,.75));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(1,2,3);scene.add(dl);const d2=new THREE.DirectionalLight(0xffd2b8,.35);d2.position.set(-2,-1,-1);scene.add(d2);
+  let drag=null;cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];auto=false;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;rx=Math.max(-1.5,Math.min(1.5,rx));drag=[e.clientX,e.clientY]});
+  cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointerenter',()=>hov=true);cv.addEventListener('pointerleave',()=>{hov=false;drag=null});
+  cv.addEventListener('wheel',e=>{e.preventDefault();dist*=e.deltaY>0?1.1:.9;dist=Math.max(.35,Math.min(3,dist))},{passive:false});
+  const loop=()=>{if($('#md').classList.contains('on')&&mesh){const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.floor(w*R3.getPixelRatio())){R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    if(POP){const p=Math.min(1,(performance.now()-POP)/1100),e=1-Math.pow(1-p,3);dist=2.8-(2.8-.72)*Math.min(1,e*1.25)+(p>.7?(1-.72)*((p-.7)/.3)**2:0);ry=.5-2.6*(1-e);rx=-.3+.5*(1-e);if(p>=1){POP=null;dist=1;t0=0}}
+    else if(auto&&!hov){t0+=.012;ry=.5*Math.sin(t0);rx=-.25-.12*Math.sin(t0*.7)}mesh.rotation.set(rx,ry,0);cam.position.set(0,0,cam.userData.d*dist);cam.lookAt(0,0,0);R3.render(scene,cam)}requestAnimationFrame(loop)};loop()}
+function inside(pt,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>pt.y)!==(b.y>pt.y)&&pt.x<(b.x-a.x)*(pt.y-a.y)/(b.y-a.y)+a.x)c=!c}return c}
+function geoOf(it){const sh=shapeOf(it);if(!sh)return null;
+  const outs=[],holes=[];for(const pl of sh.p){const v=[];for(let i=1;i<pl.length;i+=2)v.push(new THREE.Vector2(pl[i]-sh.w/2,pl[i+1]-sh.h/2));(pl[0]?holes:outs).push(v)}
+  const shapes=outs.map(v=>{const s=new THREE.Shape(v);s.userData=v;return s});
+  for(const h of holes){const s=shapes.find(s=>inside(h[0],s.userData));if(s)s.holes.push(new THREE.Path(h))}
+  const L=Math.max(sh.w,sh.h)*1.8;const g=new THREE.ExtrudeGeometry(shapes,{depth:L,bevelEnabled:false,curveSegments:5});g.translate(0,0,-L/2);return{g,sh,L}}
+let TR=null,TS,TC,TM,TQ=[],TB=false;const TCACHE={};let IO=null;
+function thumbInit(){TR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.setPixelRatio(1);TR.setSize(320,220);
+  TS=new THREE.Scene();TC=new THREE.PerspectiveCamera(30,320/220,1,8000);TS.add(new THREE.HemisphereLight(0xffffff,0x555555,.8));const a=new THREE.DirectionalLight(0xffffff,.95);a.position.set(1.2,2,3);TS.add(a);const b=new THREE.DirectionalLight(0xffd2b8,.3);b.position.set(-2,-1,-1);TS.add(b);
+  TM=[new THREE.MeshStandardMaterial({color:0xd6dade,metalness:.2,roughness:.5,emissive:0x1a1a1a}),new THREE.MeshStandardMaterial({color:0xb9bfc6,metalness:.6,roughness:.35})]}
+function thumbOf(it){const key=it.c+(onlyCJ&&it.cr?'|cj':'');if(TCACHE[key])return TCACHE[key];if(!TR)thumbInit();const o=geoOf(it);if(!o)return null;
+  const col=onlyCJ&&it.cr?0x8b4a2c:it.cor==='Preto'?0x2b2b2d:0xc4c9cf;TM[0].color.set(col);TM[1].color.set(col);
+  const m=new THREE.Mesh(o.g,TM);m.rotation.set(-.42,.62,0);TS.add(m);
+  const r=Math.hypot(o.sh.w,o.sh.h,o.L)/2;TC.position.set(0,0,r/Math.tan(15*Math.PI/180)*1.08);TC.lookAt(0,0,0);TR.render(TS,TC);
+  const u=TR.domElement.toDataURL('image/png');TS.remove(m);o.g.dispose();TCACHE[key]=u;return u}
+function pump(){TB=false;const t=performance.now();while(TQ.length&&performance.now()-t<14){const el=TQ.shift();if(!el.isConnected)continue;const it=D.find(d=>d.c===el.dataset.t);if(!it)continue;try{const u=thumbOf(it);if(u){const im=el.querySelector('img.t3');im.onload=()=>el.classList.add('r3');im.src=u}}catch(e){TQ=[];return}}if(TQ.length){TB=true;requestAnimationFrame(pump)}}
+function watchThumbs(){if(typeof THREE==='undefined')return;if(!IO)IO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){IO.unobserve(e.target);TQ.push(e.target)}if(TQ.length&&!TB){TB=true;requestAnimationFrame(pump)}},{rootMargin:'300px'});IO.disconnect();document.querySelectorAll('.pv[data-t]').forEach(el=>IO.observe(el))}
+let POP=null;
+function txtSprite(t,h){const c=document.createElement('canvas'),x=c.getContext('2d');x.font='700 64px Barlow Condensed, Arial';const w=Math.ceil(x.measureText(t).width)+36;c.width=w;c.height=92;
+  x.fillStyle='#ff5500';x.beginPath();x.roundRect?x.roundRect(0,0,w,92,18):x.rect(0,0,w,92);x.fill();x.fillStyle='#fff';x.font='700 64px Barlow Condensed, Arial';x.textBaseline='middle';x.fillText(t,18,48);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(h*w/92,h,1);sp.renderOrder=10;return sp}
+const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
+function cotas(it,sh,L){const G=new THREE.Group();G.name='cotas';const dm=it.dim||[],w=sh.w,h=sh.h,z=L/2+.5,M=Math.max(w,h),o=M*.12,th=M*.075;
+  const mat=new THREE.LineBasicMaterial({color:0xff5500,depthTest:false});const seg=a=>{const g=new THREE.BufferGeometry().setFromPoints(a.map(p=>new THREE.Vector3(p[0],p[1],z)));const l=new THREE.Line(g,mat);l.renderOrder=9;G.add(l)};
+  const W=dm[0]??null,H=dm[1]??null,x0=-w/2,x1=w/2,y0=-h/2,y1=h/2,ty=y0-o,tx=x1+o,a=M*.03;
+  if(it.dia){seg([[x0,ty],[x1,ty]]);seg([[x0,y0],[x0,ty-a]]);seg([[x1,y0],[x1,ty-a]]);const s=txtSprite('Ø '+fmt(W),th);s.position.set(0,ty-th*.9,z);G.add(s);return G}
+  seg([[x0,ty],[x1,ty]]);seg([[x0,y0-a],[x0,ty-a]]);seg([[x1,y0-a],[x1,ty-a]]);seg([[x0,ty],[x0+a,ty+a*.6]]);seg([[x0,ty],[x0+a,ty-a*.6]]);seg([[x1,ty],[x1-a,ty+a*.6]]);seg([[x1,ty],[x1-a,ty-a*.6]]);
+  const s1=txtSprite((W?fmt(W):'≈'+fmt(w)),th);s1.position.set(0,ty-th*.9,z);G.add(s1);
+  seg([[tx,y0],[tx,y1]]);seg([[x1+a,y0],[tx+a,y0]]);seg([[x1+a,y1],[tx+a,y1]]);seg([[tx,y1],[tx-a*.6,y1-a]]);seg([[tx,y1],[tx+a*.6,y1-a]]);seg([[tx,y0],[tx-a*.6,y0+a]]);seg([[tx,y0],[tx+a*.6,y0+a]]);
+  const s2=txtSprite((H?fmt(H):'≈'+fmt(h)),th);s2.position.set(tx+th*1.6,0,z);G.add(s2);
+  if(it.esp){const s3=txtSprite('parede '+fmt(it.esp),th*.8);s3.position.set(0,y1+o*.9,z);G.add(s3)}
+  G.visible=COT;return G}
+let COT=true;
+function build3(it,color){if(!R3)init3();if(mesh){scene.remove(mesh);mesh.geometry.dispose()}
+  const sh=shapeOf(it);if(!sh)return;
+  const outs=[],holes=[];for(const pl of sh.p){const v=[];for(let i=1;i<pl.length;i+=2)v.push(new THREE.Vector2(pl[i]-sh.w/2,pl[i+1]-sh.h/2));(pl[0]?holes:outs).push(v)}
+  const shapes=outs.map(v=>{const s=new THREE.Shape(v);s.userData=v;return s});
+  for(const h of holes){const s=shapes.find(s=>inside(h[0],s.userData));if(s)s.holes.push(new THREE.Path(h))}
+  const L=Math.max(sh.w,sh.h)*1.8;
+  const geo=new THREE.ExtrudeGeometry(shapes,{depth:L,bevelEnabled:false,curveSegments:6});geo.translate(0,0,-L/2);
+  mat=new THREE.MeshStandardMaterial({color,metalness:.55,roughness:.38,side:THREE.DoubleSide});const cap=new THREE.MeshStandardMaterial({color,metalness:.2,roughness:.55,emissive:0x222222});mat.userData.cap=cap;
+  mesh=new THREE.Mesh(geo,[cap,mat]);scene.add(mesh);
+  try{mesh.add(cotas(it,sh,L))}catch(e){}
+  cam.userData.d=Math.max(sh.w,sh.h,L)*2.6;dist=2.8;rx=-.3;ry=.5;t0=0;auto=true;POP=performance.now()}
+
+// ----- modal -----
+function corList(it){if(it.cor)return[[it.cor,it.cor==='Preto'?'#2b2b2d':'#c8ccd1']];if(it.epdm)return[['Preto (EPDM)','#1d1d1d']];const c=[...CORES];if(it.cr)c.unshift(['Cerejeira Real','#8b4a2c']);return c}
+function open(code){cur=D.find(i=>i.c===code);if(!cur)return;const it=cur,sh=shapeOf(it);
+  $('#mc').textContent=it.c;$('#ml').textContent=it.l+(it.d?' · '+it.d:'');
+  const dm=it.dim||[];const mtx=it.dia?`Ø ${fmt(dm[0])} mm`:sh?`${dm[0]!=null?fmt(dm[0]):'≈'+fmt(sh.w)} × ${dm[1]!=null?fmt(dm[1]):'≈'+fmt(sh.h)} mm`:'—';
+  const rows=[['Peso',it.k?it.k.replace('.',',')+' kg/m':'consultar'],['Medidas',mtx+(it.esp?' · parede '+fmt(it.esp)+' mm':'')],['Catálogo',it.g+(it.pg?' · pág. '+it.pg:'')]];
+  if(it.par&&it.sub)rows.splice(2,0,['Tipo',it.sub]);
+  if(it.cr)rows.push(['Disponível','Cerejeira Real a pronta entrega']);
+  $('#mk').innerHTML=rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
+  $('#fCor').previousSibling.textContent='Cor';if(mesh)mesh.visible=true;$('#ph').innerHTML='';
+  const cs=corList(it);$('#fCor').innerHTML=cs.map(c=>`<option>${esc(c[0])}</option>`).join('');$('#fCor').value=(onlyCJ&&it.cr)?'Cerejeira Real':cs[it.cr?1:0][0];
+  $('#md').classList.remove('acc');$('#cmpL').style.display='';$('#corAL').style.display='none';$('#qL').textContent='Quantidade de barras';$('#fQt').value=0;$('#fCmp').value=6;kg();
+  $('#ov').classList.add('on');$('#md').classList.add('on');
+  const fb=$('#fb');fb.innerHTML='';try{if(typeof THREE==='undefined')throw 0;build3(it,(cs.find(c=>c[0]===$('#fCor').value)||cs[0])[1])}catch(e){fb.innerHTML=svgOf(it).replace(/fill="[^"]+"/,'fill="#d9dde2"')}
+  aplBtn(it);$("#mx").focus()}
+function openA(id){const a=A.find(x=>x.id===id);if(!a)return;cur={...a,isA:1,c:a.id};
+  $('#mc').textContent=a.refs.length?'Ref. '+a.refs[0][1]:'Acessório';$('#ml').textContent=a.t;
+  $('#mk').innerHTML=[['Grupo',a.sec],['Catálogo',a.g==='Máquinas'?'Máquinas e Acessórios · máquinas':'Máquinas e Acessórios · acessórios'],['Página',String(a.pg)]].map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
+  $('#fCor').innerHTML=a.refs.length?a.refs.map((r,i)=>`<option value="${i}">${esc((r[0]?r[0]+' · ':'Ref. ')+r[1])}</option>`).join(''):'<option value="-1">Ref.: consultar o vendedor</option>';
+  const temCor=a.g==='Acessórios';$('#corAL').style.display=temCor?'':'none';$('#fCorA').value='';
+  $('#fCor').previousSibling.textContent='Referência';$('#cmpL').style.display='none';$('#qL').textContent='Quantidade (unidades)';$('#fQt').value=0;
+  $('#ph').innerHTML=`<img src="${esc(a.img)}" alt="">`;$('#fb').innerHTML='';if(mesh)mesh.visible=false;
+  $('#md').classList.add('acc');$('#aplB').hidden=true;kg();$('#ov').classList.add('on');$('#md').classList.add('on');$('#mx').focus()}
+function close(){aplClose();$('#md').classList.remove('on');if(!$('#dr').classList.contains('on'))$('#ov').classList.remove('on')}
+function kg(){$('#fAdd').disabled=!(parseInt($('#fQt').value)>0);if(cur&&cur.isA){const needC=cur.g==='Acessórios'&&!$('#fCorA').value;const q0=!(parseInt($('#fQt').value)>0);$('#fAdd').disabled=q0||needC;$('#fKg').textContent=needC&&q0?'Escolha a cor e informe a quantidade para adicionar.':needC?'Escolha a cor (Preto ou Branco) para adicionar.':q0?'Informe a quantidade para adicionar.':'';return}const k=parseFloat(cur?.k);const t=k*(+$('#fCmp').value||0)*(+$('#fQt').value||0);$('#fKg').textContent=!(+$('#fQt').value>0)?'Informe a quantidade de barras para adicionar.':k?`Peso estimado: ${t.toFixed(2).replace('.',',')} kg (${$('#fQt').value} × ${String($('#fCmp').value).replace('.',',')} m)`:'Peso: consultar a FELD'}
+
+// ----- pedido -----
+const save=()=>{LS.set('cart',cart);$('#cnt').textContent=cart.reduce((a,b)=>a+b.q,0)};
+function itemKg(x){if(x.a)return 0;const it=D.find(i=>i.c===x.c);const k=parseFloat(it?.k);return k?k*x.m*x.q:0}
+function drawCart(){const el=$('#pItens');if(!cart.length){el.innerHTML='<p class="empty">Seu pedido está vazio.<br>Escolha um perfil e toque em “Adicionar ao pedido”.</p>';return}
+  el.innerHTML=cart.map((x,i)=>{if(x.a){const a=A.find(z=>z.id===x.id)||{};return`<div class="li"><div class="pv"><img src="${esc(a.img||'')}" alt="" style="max-width:90%;max-height:40px"></div><div><b>${esc(x.c)}</b><small>${esc((x.cor?x.cor+' · ':'')+x.t)}</small></div><div class="qt"><button data-d="${i}" aria-label="Menos">−</button><input data-i="${i}" value="${x.q}" inputmode="numeric" aria-label="Quantidade"><button data-p="${i}" aria-label="Mais">+</button></div></div>`}const it=D.find(d=>d.c===x.c)||{c:x.c};return`<div class="li"><div class="pv">${svgOf(it)}</div><div><b>${esc(x.c)}</b><small>${esc(x.cor)} · barra ${String(x.m).replace('.',',')} m${itemKg(x)?' · '+itemKg(x).toFixed(2).replace('.',',')+' kg':''}</small></div><div class="qt"><button data-d="${i}" aria-label="Menos">−</button><input data-i="${i}" value="${x.q}" inputmode="numeric" aria-label="Quantidade"><button data-p="${i}" aria-label="Mais">+</button></div></div>`}).join('')+
+  `<div class="tot"><span>${cart.filter(b=>!b.a).reduce((a,b)=>a+b.q,0)} barras · ${cart.filter(b=>b.a).reduce((a,b)=>a+b.q,0)} un. acessórios</span><span>≈ ${cart.reduce((a,b)=>a+itemKg(b),0).toFixed(1).replace('.',',')} kg</span></div><p class="note">Peso estimado pelo kg/m do catálogo. Valores e disponibilidade são confirmados pelo vendedor.</p>`}
+async function drawVendDB(){if(NOBACK||!EU)return false;const v=await vendsDB();$('#cVend').innerHTML=v.length?v.map(x=>`<option value="db:${esc(x.id)}" ${v.meu===x.id?'selected':''}>${esc(x.nome)}</option>`).join(''):'<option value="">Nenhum vendedor disponível</option>';return true}
+function drawVend(){if(!NOBACK&&EU){drawVendDB();return}$('#cVend').innerHTML=vend.length?vend.map((v,i)=>`<option value="${i}">${esc(v.n)}</option>`).join(''):'<option value="">Nenhum vendedor cadastrado</option>';
+  $('#vList').innerHTML=vend.map((v,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${esc(v.n)} · ${esc(v.t)}</span><button class="btn2" data-rv="${i}" style="min-height:36px">Remover</button></div>`).join('')}
+function drawHist(){$('#pHist').innerHTML=hist.length?hist.map(h=>`<div class="hs"><b>${esc(h.dt)} · ${esc(h.vend||'sem vendedor')}</b><p>${h.itens.length} itens · ${h.itens.reduce((a,b)=>a+b.q,0)} barras</p><p>${esc(h.itens.map(x=>x.q+'× '+x.c).join(', '))}</p></div>`).join('')+'<p class="note">Nesta prévia os pedidos ficam guardados neste aparelho.</p>':'<p class="empty">Nenhum pedido enviado ainda.</p>'}
+function texto(){const n=EU?EU.nome+(EU.empresa?' · '+EU.empresa:''):$('#cNome').value.trim(),c=EU?EU.cidade||'':$('#cCid').value.trim(),t=EU?EU.zap||'':$('#cTel').value.trim(),o=$('#cObs').value.trim();
+  let s=`*PEDIDO · Catálogo 3D FELD*\n`;if(n)s+=`Cliente: ${n}\n`;if(c)s+=`Cidade: ${c}\n`;if(t)s+=`WhatsApp: ${t}\n`;s+='\n';
+  cart.forEach((x,i)=>{if(x.a){s+=`${i+1}. ${x.c}${x.cor?' ('+x.cor+')':''} · ${x.t} · ${x.q} un.\n`;return}s+=`${i+1}. ${x.c} · ${x.cor} · ${x.q} barra(s) de ${String(x.m).replace('.',',')} m${itemKg(x)?' · ≈'+itemKg(x).toFixed(2).replace('.',',')+' kg':''}\n`});
+  s+=`\nTotal: ${cart.filter(b=>!b.a).reduce((a,b)=>a+b.q,0)} barras · ${cart.filter(b=>b.a).reduce((a,b)=>a+b.q,0)} un. acessórios · ≈ ${cart.reduce((a,b)=>a+itemKg(b),0).toFixed(1).replace('.',',')} kg`;if(o)s+=`\nObs.: ${o}`;return s}
+function msg(t){const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.remove('on'),6000)}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#pItens').hidden=t!=='itens';$('#pDados').hidden=t!=='dados';$('#pHist').hidden=t!=='hist';if(t==='hist')drawHist()}
+function openCart(){drawCart();drawVend();$('#dr').classList.add('on');$('#ov').classList.add('on')}
+
+// ----- Aplicação (base da Plataforma FC 3D · Suprema liberada, Gold em conferência) -----
+let AP=null;const apKey=c=>String(c||'').toUpperCase().trim().replace(/\s+/g,'-');
+function aplOf(it){if(!AP||!it||it.g==='Ladore')return[];return AP.perfis[apKey(it.c)]||[]}
+const isGold=it=>it&&(it.l==='Linha Gold'||/^LG[\s-]/.test(it.c));
+function aplBtn(it){const b=$('#aplB');const u=aplOf(it);
+  if(u.length){b.hidden=false;b.className='aplb';b.textContent='🧩 Ver a aplicação · '+u.length+(u.length>1?' tipologias':' tipologia');b.onclick=()=>aplOpen(it,u[0].m)}
+  else if(isGold(it)){b.hidden=false;b.className='aplb lk';b.textContent='🔒 Aplicação Linha Gold · em conferência';b.onclick=null}
+  else b.hidden=true}
+let AR=null,AS,AC,AO,AG=null,AMAT,APL,AMS=[],AFOL=[],AAN=null,Aopen=false,Atgt=0,Aab=0,Acode='',Akey='';
+function aplInit(){const st=$('#aplSt');AR=new THREE.WebGLRenderer({antialias:true,alpha:true});AR.setPixelRatio(Math.min(2,devicePixelRatio));AR.localClippingEnabled=true;st.prepend(AR.domElement);
+  AS=new THREE.Scene();AC=new THREE.PerspectiveCamera(35,1,10,30000);AS.add(new THREE.HemisphereLight(0xffffff,0x8a9399,.85));const a=new THREE.DirectionalLight(0xffffff,.75);a.position.set(2000,3000,4000);AS.add(a);const b=new THREE.DirectionalLight(0xffffff,.35);b.position.set(-3000,1000,-2000);AS.add(b);
+  AO=new THREE.OrbitControls(AC,AR.domElement);AO.enableDamping=true;APL=new THREE.Plane(new THREE.Vector3(0,-1,0),0);
+  AMAT={gr:new THREE.MeshStandardMaterial({color:0xa9b0b6,metalness:.45,roughness:.45,side:THREE.DoubleSide}),or:new THREE.MeshStandardMaterial({color:0x18a957,metalness:.25,roughness:.4,side:THREE.DoubleSide,emissive:0x053d1d,emissiveIntensity:.35}),vd:new THREE.MeshStandardMaterial({color:0x9fd3dc,transparent:true,opacity:.22,roughness:.1,side:THREE.DoubleSide,depthWrite:false})};
+  const rc=new THREE.Raycaster();let dn=null;AR.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+  AR.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5)return;const r=AR.domElement.getBoundingClientRect();rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},AC);const h=rc.intersectObjects(AMS,false)[0];const tp=$('#aplTp');if(h){tp.textContent=h.object.userData.nm;tp.style.left=(e.clientX-r.left+10)+'px';tp.style.top=(e.clientY-r.top+10)+'px';tp.style.display='block'}else tp.style.display='none'});
+  const loop=()=>{if(Aopen){const st=$('#aplSt'),w=st.clientWidth,h=st.clientHeight;if(w&&AR.domElement.width!==Math.floor(w*AR.getPixelRatio())){AR.setSize(w,h,false);AC.aspect=w/h;AC.updateProjectionMatrix()}
+    if(AAN)AAN(performance.now());Aab+=(Atgt-Aab)*.12;AFOL.forEach(F=>{const u=F.userData;F.position.set(u.ox+u.abre*Aab,u.oy,u.z);F.rotation.set(0,0,0);if(u.rot){const r=u.rot,an=r.ang*Aab,pv=new THREE.Vector3(r.px||0,r.py||0,r.pz||0);F.rotation.set(r.eixo==='x'?an:0,r.eixo==='y'?an:0,0);const q=pv.clone().applyEuler(F.rotation);F.position.add(pv.sub(q))}});
+    AO.update();AR.render(AS,AC);aplLabel()}requestAnimationFrame(loop)};loop()}
+function aplHome(){const M=AP.m[Akey],D=Math.max(M.W,M.H);return new THREE.Vector3(M.W*.55,M.H*.25,D*1.75)}
+function aplBuild(key){Akey=key;if(AG){AS.remove(AG);AG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}AMS=[];AFOL=[];const M=AP.m[key];const V=a=>new THREE.Vector3(a[0],a[1],a[2]);
+  AG=new THREE.Group();AS.add(AG);const GR=[AG];M.folhas.forEach(f=>{const F=new THREE.Group();AG.add(F);F.userData={ox:f.ox,oy:f.oy||0,z:f.z,abre:(f.dir||0)*(f.curso||0),rot:f.rot||null};F.position.set(f.ox,f.oy||0,f.z);AFOL.push(F);GR.push(F)});
+  M.P.forEach(o=>{if(o.vz||o.oc)return;const par=GR[o.g+1]||AG;let m;
+    if(o.vid){m=new THREE.Mesh(new THREE.BoxGeometry(o.w,o.h,o.d),AMAT.vd)}
+    else{const k=o.sc||[1,1],sec=AP.sec[o.c];if(!sec)return;const sh=sec.s.map(x=>{const q=new THREE.Shape(x.o.map(([a,b])=>new THREE.Vector2(a*k[0],b*k[1])));(x.h||[]).forEach(h=>q.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a*k[0],b*k[1])))));return q});
+      const g=new THREE.ExtrudeGeometry(sh,{depth:o.len,bevelEnabled:false,curveSegments:1});g.translate(0,0,-o.len/2);g.applyMatrix4(new THREE.Matrix4().makeBasis(V(o.ex),V(o.ey),V(o.ez)));g.computeVertexNormals();
+      m=new THREE.Mesh(g,o.c===Acode?AMAT.or:AMAT.gr);m.userData={code:o.c,nm:o.c.replace('-',' ')+' · '+(sec.n||'')};AMS.push(m)}
+    m.position.set(o.p[0],o.p[1],o.p[2]);par.add(m)});
+  Aab=0;Atgt=0;$('#aplAb').hidden=!AFOL.some(F=>F.userData.abre||F.userData.rot);$('#aplAb').textContent='↔ Abrir as folhas';
+  aplCut(false);const p1=aplHome();AO.target.set(0,0,0);AC.position.copy(p1).multiplyScalar(2.2);aplFly(p1,new THREE.Vector3(),1000)}
+function aplCut(on){Object.values(AMAT).forEach(m=>{m.clippingPlanes=on?[APL]:[];m.needsUpdate=true})}
+function aplFly(pos,tgt,ms=900){const p0=AC.position.clone(),t0=AO.target.clone(),s=performance.now(),e=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;AAN=n=>{const k=e(Math.min(1,(n-s)/ms));AC.position.lerpVectors(p0,pos,k);AO.target.lerpVectors(t0,tgt,k);if(k>=1)AAN=null}}
+function aplEnc(){const L=AMS.filter(m=>m.userData.code===Acode);if(!L.length)return;let b=null,bd=1e12;L.forEach(m=>{const x=new THREE.Box3().setFromObject(m),d=x.getCenter(new THREE.Vector3()).distanceTo(AC.position);if(d<bd){bd=d;b=x}});
+  const c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());let t,off;
+  if(sz.y>=sz.x){const y=c.y+120;APL.normal.set(0,-1,0);APL.constant=y;t=new THREE.Vector3(c.x,y,c.z);off=new THREE.Vector3(160,200,260)}
+  else{const sg=c.x>0?1:-1,x=c.x-sg*150;APL.normal.set(sg,0,0);APL.constant=-sg*x;t=new THREE.Vector3(x,c.y,c.z);off=new THREE.Vector3(-sg*220,120,240)}
+  aplCut(true);aplFly(t.clone().add(off),t)}
+function aplLabel(){const st=$('#aplSt'),W=st.clientWidth,H=st.clientHeight,lb=$('#aplLb'),ln=$('#aplLn');let best=null,bd=1e12;
+  AMS.forEach(m=>{if(m.userData.code!==Acode)return;const c=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());const p=c.clone().project(AC),d=c.distanceTo(AC.position);if(p.z<1&&Math.abs(p.x)<1.05&&Math.abs(p.y)<1.05&&d<bd){bd=d;best=p}});
+  if(!best){lb.style.display='none';ln.style.display='none';return}lb.style.display='';ln.style.display='';const x=(best.x+1)/2*W,y=(1-best.y)/2*H,lx=Math.min(W-60,Math.max(60,x<W/2?x+130:x-130)),ly=Math.max(60,y-80);
+  lb.style.left=lx+'px';lb.style.top=ly+'px';ln.setAttribute('x1',lx);ln.setAttribute('y1',ly+12);ln.setAttribute('x2',x);ln.setAttribute('y2',y)}
+function aplList(u,key){$('#aplL').innerHTML=u.map(a=>{const m=AP.modelos[a.m];return`<button class="op" data-m="${esc(a.m)}" aria-pressed="${a.m===key}"><b>${esc(m.n)}</b><small>Linha ${esc(m.linha)} · ${esc(m.ref)}${a.pos?' · '+esc(a.pos):''}</small></button>`}).join('')}
+function aplOpen(it,key){if(typeof THREE==='undefined'||!THREE.OrbitControls){$('#fKg').textContent='Não foi possível carregar o 3D neste aparelho.';return}if(!AR)aplInit();Acode=apKey(it.c);const u=aplOf(it);
+  $('#aplLb').textContent=it.c;aplList(u,key);$('#apl').classList.add('on');Aopen=true;requestAnimationFrame(()=>aplBuild(key))}
+function aplClose(){const a=$('#apl');if(a)a.classList.remove('on');Aopen=false;const t=$('#aplTp');if(t)t.style.display='none'}
+$('#aplL').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;document.querySelectorAll('#aplL .op').forEach(x=>x.setAttribute('aria-pressed',x===b));aplBuild(b.dataset.m)});
+$('#aplBk').onclick=aplClose;$('#aplEnc').onclick=aplEnc;$('#aplTd').onclick=()=>{if(!Akey)return;aplCut(false);aplFly(aplHome(),new THREE.Vector3())};
+$('#aplAb').onclick=()=>{Atgt=Atgt?0:1;$('#aplAb').textContent=Atgt?'↔ Fechar as folhas':'↔ Abrir as folhas'};
+
+// ----- Área do cliente (cadastro FELD · mesmo banco da Guaporé/CB) -----
+const SBU='https://cpkjphodruyxfouirhpd.supabase.co/rest/v1/',SBK='sb_publishable_d0HEeWsaqOeZIQKGftlF-Q_B8BUOWWg',CLI='feld';
+const NOBACK=/claudeusercontent|claude\.ai/.test(location.hostname);
+let TOK=LS.get('tok',''),EU=null,VENDS=null;
+async function rpc(fn,args){const r=await fetch(SBU+'rpc/'+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(args||{})});const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(_){}throw new Error(m)}return t?JSON.parse(t):null}
+async function carregaEu(){if(!TOK||NOBACK){EU=null;pintaConta();return}try{EU=await rpc('loja_eu',{p_tok:TOK});if(!EU){TOK='';LS.set('tok','')}}catch(e){EU=null}pintaConta()}
+function pintaConta(){const b=$('#conta');b.textContent=EU?'Olá, '+EU.nome.split(' ')[0]:'Entrar · Cadastrar';
+  if(EU){['cNome','cCid','cTel'].forEach(id=>$('#'+id).closest('label').style.display='none');$('#euBox').hidden=false;$('#euBox').innerHTML=`<b>${esc(EU.nome)}</b>${EU.empresa?' · '+esc(EU.empresa):''}<br><small>${esc(EU.cidade||'')} · WhatsApp ${esc(EU.zap||'')}</small> <button class="btn2" id="sair" style="min-height:34px;margin-left:6px">Sair</button>`;$('#sair').onclick=sair}
+  else{['cNome','cCid','cTel'].forEach(id=>$('#'+id).closest('label').style.display='');$('#euBox').hidden=true}
+  const vd=$('details.hs');if(vd)vd.style.display=NOBACK?'':'none'}
+async function sair(){try{await rpc('loja_sair',{p_tok:TOK})}catch(e){}TOK='';EU=null;VENDS=null;LS.set('tok','');pintaConta();drawVend()}
+function abreConta(aba){if(NOBACK){msgC('');}$('#cAba').dataset.a=aba||'cad';pintaCAba();$('#cMd').classList.add('on');$('#ov').classList.add('on')}
+function fechaConta(){$('#cMd').classList.remove('on');if(!$('#md').classList.contains('on')&&!$('#dr').classList.contains('on'))$('#ov').classList.remove('on')}
+function msgC(t,ok){const m=$('#cMsg');m.textContent=t;m.className=ok?'cok':t?'cerr':'';m.hidden=!t}
+function pintaCAba(){const a=$('#cAba').dataset.a;document.querySelectorAll('#cAba button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));$('#fCad').hidden=a!=='cad';$('#fEnt').hidden=a!=='ent';msgC(NOBACK?'O cadastro funciona no link público do catálogo (site da FC). Nesta prévia ele fica desligado.':'')}
+async function cadastrar(e){e.preventDefault();if(NOBACK)return;const f=e.target,d={nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),zap:f.zap.value.trim(),cidade:f.cidade.value.trim(),senha:f.senha.value};
+  if(d.senha.length<6){msgC('A senha precisa ter pelo menos 6 caracteres.');return}if(d.senha!==f.senha2.value){msgC('As senhas não conferem.');return}
+  const b=f.querySelector('button[type=submit]');b.disabled=true;try{const r=await rpc('loja_cadastrar',{p_cli:CLI,p:d});if(r.erro){msgC(r.erro);return}
+    const r2=await rpc('loja_entrar',{p_cli:CLI,p_login:d.zap,p_senha:d.senha});if(r2&&r2.tok){TOK=r2.tok;LS.set('tok',TOK);await carregaEu();fechaConta();msg('Cadastro feito! Bem-vindo, '+EU.nome.split(' ')[0]+'. Agora é só montar o pedido.')}else msgC((r2&&r2.erro)||'Cadastro feito. Entre com o seu WhatsApp e a senha.',true)}
+  catch(err){msgC('Não foi possível cadastrar agora. Tente de novo em instantes.')}finally{b.disabled=false}}
+async function entrar(e){e.preventDefault();if(NOBACK)return;const f=e.target,b=f.querySelector('button[type=submit]');b.disabled=true;
+  try{const r=await rpc('loja_entrar',{p_cli:CLI,p_login:f.zap.value.trim(),p_senha:f.senha.value});if(r.erro){msgC(r.erro);return}TOK=r.tok;LS.set('tok',TOK);await carregaEu();fechaConta();msg('Bem-vindo de volta, '+EU.nome.split(' ')[0]+'!')}
+  catch(err){msgC('Não foi possível entrar agora. Tente de novo.')}finally{b.disabled=false}}
+async function vendsDB(){if(VENDS)return VENDS;try{const r=await rpc('loja_vends',{p_tok:TOK});VENDS=(r&&r.vends)||[];if(r&&r.meu)VENDS.meu=r.meu}catch(e){VENDS=[]}return VENDS}
+$('#conta').onclick=()=>EU?openCart():abreConta('cad');
+$('#cX').onclick=fechaConta;$('#cAba').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cAba').dataset.a=b.dataset.a;pintaCAba()});
+$('#fCad').addEventListener('submit',cadastrar);$('#fEnt').addEventListener('submit',entrar);
+// ----- arquivo / impressão do perfil com cotas -----
+async function salvaArq(blob,nome){if(DL){await DL.save({filename:nome,data:blob});return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function folhaPerfil(){if(!R3||!mesh||!cur||cur.isA)return null;const g=mesh.getObjectByName('cotas');const vis=g&&g.visible;if(g)g.visible=true;
+  const W0=$('#cv').clientWidth,H0=$('#cv').clientHeight,ow=R3.getPixelRatio(),rx0=rx,ry0=ry,d0=dist,a0=auto;
+  auto=false;POP=null;rx=-.12;ry=.28;dist=1;R3.setPixelRatio(1);R3.setSize(1400,900,false);cam.aspect=1400/900;cam.updateProjectionMatrix();mesh.rotation.set(rx,ry,0);cam.position.set(0,0,cam.userData.d*dist);cam.lookAt(0,0,0);R3.render(scene,cam);
+  const shot=R3.domElement.toDataURL('image/png');R3.setPixelRatio(ow);R3.setSize(W0,H0,false);cam.aspect=W0/H0;cam.updateProjectionMatrix();rx=rx0;ry=ry0;dist=d0;auto=a0;if(g)g.visible=vis;
+  const c=document.createElement('canvas');c.width=1600;c.height=1130;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1600,1130);
+  const bg=x.createRadialGradient(800,560,100,800,560,800);bg.addColorStop(0,'#5a5a5a');bg.addColorStop(1,'#1d1d1d');x.fillStyle=bg;x.fillRect(40,150,1520,880);
+  const im=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=shot});x.drawImage(im,100,140,1400,900);
+  try{const lg=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src='logo-feld.png'});x.drawImage(lg,40,36,300,300*lg.height/lg.width)}catch(e){}
+  x.fillStyle='#1b1b1b';x.font='700 60px Barlow Condensed, Arial';x.textAlign='right';x.fillText(cur.c,1560,82);x.font='500 26px Barlow, Arial';x.fillStyle='#555';
+  const dm=cur.dim||[],sh=shapeOf(cur);const med=cur.dia?'Ø '+fmt(dm[0])+' mm':sh?`${dm[0]!=null?fmt(dm[0]):'≈'+fmt(sh.w)} × ${dm[1]!=null?fmt(dm[1]):'≈'+fmt(sh.h)} mm`:'';
+  x.fillText([cur.l,cur.k?cur.k.replace('.',',')+' kg/m':'',med,cur.esp?'parede '+fmt(cur.esp)+' mm':''].filter(Boolean).join('  ·  '),1560,124);
+  x.fillStyle='#ff5500';x.fillRect(40,136,1520,5);x.textAlign='left';x.fillStyle='#777';x.font='400 20px Barlow, Arial';
+  x.fillText('Imagem e medidas demonstrativas, a partir do catálogo técnico da FELD. Confirme com a FELD antes de fabricar.',40,1068);
+  x.fillText('FELD Perfis de Alumínio · Jales/SP · (17) 3622-4242     ·     Desenvolvido por FC Consultoria em Esquadria · CNPJ 52.985.682/0001-32',40,1100);
+  return new Promise(ok=>c.toBlob(b=>ok({blob:b,url:c.toDataURL('image/png')}),'image/png'))}
+$('#vB').onclick=async()=>{const f=await folhaPerfil();if(!f){$('#fKg').textContent='O 3D precisa estar carregado para baixar a imagem.';return}try{await salvaArq(f.blob,'Perfil '+cur.c+' - FELD.png')}catch(e){$('#fKg').textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar neste aparelho.'}};
+$('#vP').onclick=async()=>{const f=await folhaPerfil();if(!f){$('#fKg').textContent='O 3D precisa estar carregado para imprimir.';return}$('#prt').innerHTML=`<img src="${f.url}" alt="">`;setTimeout(()=>{try{window.print()}catch(e){$('#fKg').textContent='Use “Baixar” e imprima a imagem.'}},150)};
+
+// ----- eventos -----
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.cj){onlyCJ=!onlyCJ;line='Todos'}else{onlyCJ=false;line=b.dataset.l}q='';$('#q').value='';drawLines();drawGrid();scrollTo({top:0})});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();if(q){line='Todos';onlyCJ=false;drawLines()}drawGrid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.a)openA(b.dataset.a);else open(b.dataset.c)});
+$('#grp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G=b.dataset.g;line='Todos';onlyCJ=false;q='';$('#q').value='';document.querySelectorAll('#grp button').forEach(x=>x.classList.toggle('on',x===b));drawLines();drawGrid();scrollTo({top:0})});
+$('#mx').onclick=close;$('#ov').onclick=()=>{fechaConta();close();$('#dr').classList.remove('on');$('#ov').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').onclick()});
+$('#fCorA').onchange=()=>{const v=$('#fCorA').value;if(cur&&cur.isA&&v){const i=cur.refs.findIndex(r=>r[2]===v);if(i>=0)$('#fCor').value=i}kg()};
+$('#fCor').onchange=()=>{if(cur.isA){const r=cur.refs[+$('#fCor').value];if(r&&r[2])$('#fCorA').value=r[2];kg();return}const c=corList(cur).find(c=>c[0]===$('#fCor').value);if(mat&&c){mat.color.set(c[1]);mat.userData.cap.color.set(c[1])}};
+$('#fQt').oninput=kg;$('#fCmp').oninput=kg;
+$('#vC').onclick=()=>{COT=!COT;$('#vC').classList.toggle('on',COT);const g=mesh&&mesh.getObjectByName('cotas');if(g)g.visible=COT};
+$('#vF').onclick=()=>{rx=0;ry=0;auto=false};$('#v3').onclick=()=>{rx=-.3;ry=.5;auto=false};$('#vS').onclick=()=>{rx=0;ry=Math.PI/2;auto=false};
+$('#fAdd').onclick=()=>{const q=parseInt($('#fQt').value)||0;if(q<1){kg();return}
+  if(cur.isA){const ri=+$('#fCor').value;const r=cur.refs[ri];const cA=cur.g==='Acessórios'?$('#fCorA').value:'';if(cur.g==='Acessórios'&&!cA){kg();return}const lbl=[cA,r&&r[0]&&!r[2]?r[0]:''].filter(Boolean).join(' · ');const key=cur.id+'|'+(r?r[1]:'')+'|'+cA;const ex=cart.find(x=>x.a&&x.key===key);if(ex)ex.q+=q;else cart.push({a:1,key,id:cur.id,c:r?'Ref. '+r[1]:'Ref. a consultar',cor:lbl,t:cur.t,q});save();close();openCart();return}
+  const _q=q,m=+$('#fCmp').value||6,cor=$('#fCor').value;
+  const ex=cart.find(x=>x.c===cur.c&&x.cor===cor&&x.m===m);if(ex)ex.q+=q;else cart.push({c:cur.c,cor,m,q});save();close();openCart()};
+$('#openCart').onclick=openCart;$('#dx').onclick=()=>{$('#dr').classList.remove('on');$('#ov').classList.remove('on')};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+$('#pItens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.d??b.dataset.p);if(b.dataset.d!=null){cart[i].q--;if(cart[i].q<1)cart.splice(i,1)}else cart[i].q++;save();drawCart()});
+$('#pItens').addEventListener('change',e=>{const i=+e.target.dataset.i;const v=parseInt(e.target.value)||0;if(v<1)cart.splice(i,1);else cart[i].q=v;save();drawCart()});
+$('#vAdd').onclick=()=>{const n=$('#vN').value.trim(),t=$('#vT').value.replace(/\D/g,'');if(!n||t.length<10){msg('Informe o nome e o WhatsApp com DDD do vendedor.');return}vend.push({n,t});LS.set('vend',vend);$('#vN').value='';$('#vT').value='';drawVend()};
+$('#vList').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;vend.splice(+b.dataset.rv,1);LS.set('vend',vend);drawVend()});
+['cNome','cCid','cTel'].forEach(id=>{const el=$('#'+id);el.value=LS.get(id,'');el.oninput=()=>LS.set(id,el.value)});
+$('#send').onclick=async()=>{if(!cart.length){msg('Adicione perfis ao pedido antes de enviar.');tab('itens');return}
+  if(!NOBACK){if(!EU){abreConta('cad');return}const vv=$('#cVend').value;if(!vv.startsWith('db:')){tab('dados');msg('Escolha o vendedor da FELD.');return}const V=(await vendsDB()).find(x=>'db:'+x.id===vv);
+    try{const r=await rpc('loja_cotar_zap',{p_tok:TOK,p_itens:cart,p_obs:$('#cObs').value.trim(),p_vend:V.id});if(r.erro){msg(r.erro);return}
+      const url='https://wa.me/55'+String(V.fone).replace(/^55/,'')+'?text='+encodeURIComponent('*Cotação nº '+r.numero+'*\n'+texto());hist.unshift({dt:new Date().toLocaleString('pt-BR'),vend:V.nome+' · nº '+r.numero,itens:cart.map(x=>({...x}))});LS.set('hist',hist);
+      const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg('Cotação nº '+r.numero+' registrada. Abrimos o WhatsApp do vendedor com o pedido pronto.')}catch(e){msg('Não foi possível enviar agora. Tente de novo.')}return}
+  if(!$('#cNome').value.trim()){tab('dados');msg('Informe seu nome ou empresa para o vendedor saber de quem é o pedido.');return}
+  const v=vend[+$('#cVend').value];if(!v){tab('dados');msg('Escolha um vendedor. Se a lista estiver vazia, cadastre o vendedor da FELD abaixo.');return}
+  const num=v.t.startsWith('55')?v.t:'55'+v.t;const url='https://wa.me/'+num+'?text='+encodeURIComponent(texto());
+  hist.unshift({dt:new Date().toLocaleString('pt-BR'),vend:v.n,itens:cart.map(x=>({...x}))});LS.set('hist',hist);
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  msg('Abrimos o WhatsApp com o pedido pronto. Se quiser, baixe também o PDF do pedido e anexe na conversa.')};
+// ----- PDF do pedido -----
+let DL=null;try{window.claude&&claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+const toData=u=>fetch(u).then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)}));
+function svgPng(svg){return new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=160;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,160);const s=Math.min(220/im.width,140/im.height);x.drawImage(im,(240-im.width*s)/2,(160-im.height*s)/2,im.width*s,im.height*s);ok(c.toDataURL('image/png'))};im.onerror=()=>ok(null);
+  const t=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" ');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t)})}
+async function imgFor(x){if(x.a){const a=A.find(z=>z.id===x.id);return a&&a.img?a.img:null}const it=D.find(d=>d.c===x.c);if(!it)return null;
+  try{if(typeof THREE!=='undefined'){const u=thumbOf(it);if(u)return u}}catch(e){}return svgPng(svgOf(it))}
+async function gerarPDF(){
+  if(!cart.length){msg('Adicione itens ao pedido antes de gerar o PDF.');tab('itens');return}
+  if(!NOBACK&&!EU){abreConta('cad');return}
+  if(NOBACK&&!$('#cNome').value.trim()){tab('dados');msg('Informe seu nome ou empresa para o PDF sair identificado.');return}
+  if(!window.jspdf){msg('Não foi possível carregar o gerador de PDF. Verifique a internet e tente de novo.');return}
+  const b=$('#pdf');b.disabled=true;b.textContent='Gerando PDF…';
+  try{
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=14;let y=M;
+  const OR=[255,85,0],GR=[38,38,38];
+  try{const lg=await toData('logo-feld.png');doc.addImage(lg,'PNG',M,y,52,15)}catch(e){}
+  doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(...GR);doc.text('PEDIDO',W-M,y+7,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(110);const agora=new Date();doc.text('Catálogo 3D FELD · '+agora.toLocaleDateString('pt-BR')+' '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),W-M,y+13,{align:'right'});
+  y+=20;doc.setFillColor(...OR);doc.rect(M,y,W-2*M,1.4,'F');y+=7;
+  const vsel=$('#cVend');const v=EU?{n:vsel.options[vsel.selectedIndex]?vsel.options[vsel.selectedIndex].text:''}:vend[+vsel.value];const info=[['Cliente',EU?EU.nome+(EU.empresa?' · '+EU.empresa:''):$('#cNome').value.trim()],['Cidade / UF',EU?EU.cidade||'':$('#cCid').value.trim()],['WhatsApp',EU?EU.zap||'':$('#cTel').value.trim()],['Vendedor',v?v.n:''],['Observação',$('#cObs').value.trim()]].filter(r=>r[1]);
+  doc.setFontSize(10);info.forEach(r=>{doc.setTextColor(110);doc.setFont('helvetica','normal');doc.text(r[0],M,y);doc.setTextColor(...GR);doc.setFont('helvetica','bold');doc.text(doc.splitTextToSize(r[1],140),M+30,y);y+=6});
+  y+=3;
+  const cols=[['',M,18],['Código / Ref.',M+20,32],['Descrição',M+54,62],['Cor',M+118,22],['Barra',M+142,14],['Qtd.',M+158,12],['Peso',M+170,12]];
+  const head=()=>{doc.setFillColor(...GR);doc.rect(M,y,W-2*M,8,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(8.5);cols.forEach(c=>c[0]&&doc.text(c[0],c[1]+1,y+5.4));y+=8};
+  head();
+  for(let i=0;i<cart.length;i++){const x=cart[i];const it=x.a?null:D.find(d=>d.c===x.c);const rh=17;
+    if(y+rh>282){doc.addPage();y=M;head()}
+    if(i%2){doc.setFillColor(246,246,244);doc.rect(M,y,W-2*M,rh,'F')}
+    const im=await imgFor(x);if(im){try{doc.addImage(im,im.startsWith('data:image/png')?'PNG':'JPEG',M+1,y+1.5,17,13.5)}catch(e){}}
+    doc.setTextColor(...GR);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(doc.splitTextToSize(x.c,31),M+21,y+6);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+    const desc=x.a?x.t:(it?it.l+(it.d?' · '+it.d:''):'')+(it&&it.k?' · '+it.k.replace('.',',')+' kg/m':'');
+    doc.text(doc.splitTextToSize(desc,60).slice(0,3),M+55,y+5);
+    doc.text(doc.splitTextToSize(x.cor||'—',21),M+119,y+6);
+    doc.text(x.a?'—':String(x.m).replace('.',',')+' m',M+143,y+6);
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(String(x.q)+(x.a?' un':' br'),M+159,y+6);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);const kg=itemKg(x);doc.text(kg?kg.toFixed(2).replace('.',','):'—',M+171,y+6);
+    y+=rh}
+  y+=4;if(y>262){doc.addPage();y=M}
+  doc.setDrawColor(...GR);doc.setLineWidth(.5);doc.line(M,y,W-M,y);y+=6;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...GR);
+  const br=cart.filter(b=>!b.a).reduce((a,b)=>a+b.q,0),un=cart.filter(b=>b.a).reduce((a,b)=>a+b.q,0),kt=cart.reduce((a,b)=>a+itemKg(b),0);
+  doc.text(`${cart.length} itens · ${br} barras · ${un} un. de acessórios/máquinas`,M,y);doc.text('Peso estimado aprox. '+kt.toFixed(1).replace('.',',')+' kg',W-M,y,{align:'right'});y+=8;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110);
+  doc.text(doc.splitTextToSize('Peso estimado pelo kg/m do catálogo. Valores, prazos e disponibilidade são confirmados pelo vendedor da FELD. Imagens e medidas demonstrativas.',W-2*M),M,y);
+  const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(7.5);doc.setTextColor(140);
+    doc.text('FELD Perfis de Alumínio · Rua José Bigoto, 257 · Jales/SP · (17) 3622-4242',M,290);doc.text('Desenvolvido por FC Consultoria em Esquadria · CNPJ 52.985.682/0001-32 · pág. '+p+'/'+n,W-M,290,{align:'right'})}
+  const nome=(EU?EU.nome:$('#cNome').value.trim()).replace(/[^\p{L}\p{N} ._-]/gu,'').slice(0,40)||'cliente';
+  const fn=`Pedido FELD - ${nome} - ${agora.toLocaleDateString('pt-BR').replace(/\//g,'-')}.pdf`;
+  const blob=doc.output('blob');
+  await salvaArq(blob,fn);
+  hist.unshift({dt:agora.toLocaleString('pt-BR'),vend:(v?v.n:'')+' · PDF',itens:cart.map(x=>({...x}))});LS.set('hist',hist);
+  msg('PDF salvo. Agora anexe o arquivo na conversa do WhatsApp com o vendedor.');
+  }catch(e){const c=e&&e.code;msg(c==='declined'?'Download cancelado.':c==='rate_limited'?'Aguarde um instante e tente de novo.':'Não foi possível gerar o PDF neste aparelho.')}
+  finally{b.disabled=false;b.textContent='Baixar PDF do pedido'}}
+
+$('#pdf').onclick=gerarPDF;
+$('#clear').onclick=()=>{if(!cart.length)return;cart=[];save();drawCart();msg('Pedido limpo.')};
+
+fetch('aplicacao.json').then(r=>r.json()).then(j=>{AP=j;if(D.length)drawGrid()}).catch(()=>{});
+carregaEu().then(()=>{drawVend();if(location.hash==='#cadastro'&&!EU)abreConta('cad')});addEventListener('hashchange',()=>{if(location.hash==='#cadastro'&&!EU)abreConta('cad')});
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('acessorios.json').then(r=>r.json()).then(a=>Promise.all([1,2,3].map(k=>fetch('fotos'+k+'.json').then(r=>r.json()).catch(()=>({})))).then(ps=>{const P=Object.assign({},...ps);a.forEach(x=>x.img=P[x.id]||'');return a})).catch(()=>[])]).then(([d,a])=>{D=d.sort((a,b)=>ORDER.indexOf(a.l)-ORDER.indexOf(b.l));A=a;drawLines();drawGrid();save()}).catch(()=>{$('#grid').innerHTML='<p class="empty">Não foi possível carregar o catálogo. Recarregue a página.</p>'});
+}
+</script>
+</body>
+</html>
