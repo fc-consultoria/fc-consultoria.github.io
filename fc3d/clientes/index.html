@@ -593,8 +593,8 @@ $('#cadForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$
 const CONV=(new URLSearchParams(location.search).get('conv')||'').replace(/[^\w-]/g,'');let convInfo=null;
 if(CONV)setTimeout(async()=>{try{convInfo=await rpc('pfc_convite_setor_info',{p_codigo:CONV});}catch(_){convInfo={ok:false};}
   try{mostrarEntrada('');}catch(_){}formCad(true);$('#cadEmpBox').hidden=true;const b=$('#cadEmpOk');b.hidden=false;
-  if(!convInfo||!convInfo.ok){b.innerHTML='Este link de cadastro não está ativo. Fale com a FC Consultoria.';$('#cadBt').disabled=true;return;}
-  b.innerHTML='Empresa: <b>'+h(convInfo.empresa)+'</b> · Acesso: <b>'+h(convInfo.setor)+'</b>';
+  if(!convInfo||!convInfo.ok){b.innerHTML=convInfo&&convInfo.vencido?'Este link de cadastro venceu. Peça um link novo ao gestor da sua empresa ou à FC Consultoria.':'Este link de cadastro não está ativo. Fale com a FC Consultoria.';$('#cadBt').disabled=true;return;}
+  b.innerHTML='Empresa: <b>'+h(convInfo.empresa)+'</b> · Acesso: <b>'+h(convInfo.setor)+'</b>'+(convInfo.expira?'<br><small class="mute">Link válido até '+new Date(convInfo.expira).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Cuiaba'})+' (horário de Mato Grosso)</small>':'');
   const sub=document.querySelector('#cadForm .sub');if(sub)sub.textContent='Faça o cadastro uma vez: informe seu nome e telefone e crie a sua senha. Depois é só entrar com o telefone e a senha.';
   $('#cadBt').textContent='Criar meu acesso';setTimeout(()=>$('#cNome').focus(),60);},300);
 document.addEventListener('submit',async e=>{if(!CONV||e.target.id!=='cadForm')return;e.preventDefault();e.stopImmediatePropagation();
@@ -606,7 +606,7 @@ document.addEventListener('submit',async e=>{if(!CONV||e.target.id!=='cadForm')r
   try{const r=await rpc('pfc_convite_setor_cadastrar',{p_codigo:CONV,p_nome:n,p_tel:t,p_senha:sn});
     if(r&&r.ok){const l=await rpc('pfc_login',{p_login:r.login,p_codigo:sn});if(l&&l.token){ls.set(TK,l.token);history.replaceState(null,'',location.pathname);tab='inicio';await abrir(l.token);return;}
       msg.textContent='Acesso criado. Entre com o seu telefone e a senha.';formCad(false);$('#inLogin').value=r.login;return;}
-    const M={existe:'Este telefone já tem acesso. Volte e entre com o seu telefone e senha.',telefone:'Telefone inválido. Use o DDD e o número, por exemplo (17) 9 9999-9999.',nome:'Informe seu nome completo.',senha:'A senha precisa ter pelo menos 4 caracteres.',limite:'Muitos cadastros em pouco tempo. Tente de novo mais tarde.',fechado:'Este link de cadastro não está ativo. Fale com a FC Consultoria.'};
+    const M={existe:'Este telefone já tem acesso. Volte e entre com o seu telefone e senha.',telefone:'Telefone inválido. Use o DDD e o número, por exemplo (17) 9 9999-9999.',nome:'Informe seu nome completo.',senha:'A senha precisa ter pelo menos 4 caracteres.',limite:'Muitos cadastros em pouco tempo. Tente de novo mais tarde.',fechado:'Este link de cadastro não está ativo. Fale com a FC Consultoria.',vencido:'Este link de cadastro venceu. Peça um link novo ao gestor da sua empresa ou à FC Consultoria.'};
     msg.textContent=M[r&&r.erro]||'Não foi possível criar agora. Tente de novo.';}
   catch(_){msg.textContent='Não foi possível criar agora. Confira a internet e tente de novo.';}
   finally{bt.disabled=false;bt.textContent='Criar meu acesso';}},true);
