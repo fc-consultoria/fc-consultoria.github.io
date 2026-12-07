@@ -703,7 +703,7 @@ function podeVendas(){if(!S||!VND_EMP[S.empresa])return false;if(S.matriz)return
 /* 08/11/2026 · Compras, Marketing e Coordenação (gerente comercial) da CB: as ferramentas do setor que ficavam na Central do Cliente abrem dentro da plataforma */
 const CEN_SET={compras:'Compras',marketing:'Marketing',gerente:'Coordenação'};
 /* 09/11/2026 · Guaporé Vidros também tem Ferramentas do setor (Compras); o Painel de Vendas continua só na CB */
-const CEN_EMP=Object.assign({},VND_EMP,{'guapore-vidros':'gb','cde':'cde','feld':'feld'});/* 06/12/2026: FELD com Compras *//* 09/11/2026: CDE com Compras */
+const CEN_EMP=Object.assign({},VND_EMP,{'guapore-vidros':'gb','cde':'cde','feld':'feld','teste-feld':'feld'});/* 06/12/2026: FELD com Compras *//* 09/11/2026: CDE com Compras */
 /* 09/11/2026 · CDE: Precificação de Kits é um card de Compras e abre só a CDE */
 function podePrc(){return !!(S&&S.empresa==='cde'&&papel()==='vendedor'&&setorAt()==='compras'&&(!S.matriz||papelVer==='compras'));}
 function telaPrc(){return `<div class="linha-tit"><h2 style="margin:0">💲 Precificação de Kits</h2><span class="sp"></span><a class="btn" href="/treinamento/precificacao/?emp=cde" target="_blank" rel="noopener">↗ Tela cheia</a></div><p class="mute" style="margin:4px 0 10px">Custo e venda por tamanho de kit, ligados ao catálogo TEXA. Entre uma vez com o acesso da CDE; nas próximas vezes abre direto neste navegador.</p><iframe title="Precificação de Kits" src="/treinamento/precificacao/?emp=cde" style="display:block;width:100%;height:calc(100dvh - 230px);min-height:560px;border:1px solid var(--line,#dde3e6);border-radius:12px;background:#fff" allow="clipboard-write; fullscreen"></iframe>`;}
@@ -715,12 +715,12 @@ async function passeCentral(){const p=await rpc('pfc_central_passe',{p_token:S.t
   if(!r||r.erro||!r.token)throw new Error(r&&r.erro==='pessoa_inativa'?'Seu cadastro está pausado. Fale com o gestor ou com a FC.':'Não foi possível abrir agora. Tente de novo.');
   try{localStorage.setItem('emp-tok-'+CEN_EMP[S.empresa],r.token);}catch(_){}return r;}
 /* 06/12/2026 · Classe ABC e descontinuados (base: catálogo da empresa) */
-const ABC_EMP=['feld'];
+const ABC_EMP=['feld','teste-feld'];
 function podeAbc(){if(!S||!ABC_EMP.includes(S.empresa))return false;if(S.matriz)return !papelVer||papelVer==='gestor'||papelVer==='compras';return papel()==='gestor'||S.setor==='compras';}
 function telaAbc(){return `<div id="abcBox"><iframe title="Classe ABC e perfis descontinuados" src="classe-abc.html?v=1" style="display:block;width:100%;min-height:640px;border:0;border-radius:12px;background:#f3f2ee"></iframe></div>`;}
 function abcAltura(){const f=document.querySelector('#abcBox iframe');if(!f)return;const t=f.getBoundingClientRect().top+scrollY;f.style.height=Math.max(640,innerHeight-t-8)+'px';}
 /* 06/12/2026 · FELD: Ferramentas do setor (Compras) bloqueadas até o ajuste dos parâmetros com o setor de compras */
-const CEN_TRAVA=['feld'];
+const CEN_TRAVA=['feld','teste-feld'];
 function telaCen(){if(S&&CEN_TRAVA.includes(S.empresa))return `<div class="hero"><div><span class="chip" style="background:#F2C14E;color:#4A3300">🔒 Aguardando liberação da FC</span><h2 style="margin-top:8px">Ferramentas do setor de Compras</h2><p>Para liberar este painel, a FC precisa fazer o ajuste com o setor de compras da ${h(S.empresa_nome||'empresa')} e definir os parâmetros (fornecedores, preços, compra mínima e itens).</p><p style="margin-top:6px;opacity:.85">Fale com a FC para agendar o ajuste.</p></div><div class="bts"><a class="btn cl" href="https://wa.me/5566999867984?text=${encodeURIComponent('Olá, FC! Quero agendar o ajuste do painel de Compras da '+(S.empresa_nome||'empresa')+' na Plataforma FC 3D.')}" target="_blank" rel="noopener">Falar com a FC</a></div></div>`;
   return `<div id="cenBox"><p class="mute" id="cenMsg" role="status">Abrindo as ferramentas de ${h(CEN_SET[setorAt()]||'')}…</p></div>`;}
 async function abrirCen(){if(S&&CEN_TRAVA.includes(S.empresa))return;const msg=document.getElementById('cenMsg');
@@ -753,6 +753,7 @@ const VERCLI=[['teste-casa-bandeirante','Casas Bandeirantes','Catálogo da CB',[
  ['teste-guapore-vidros','Guaporé Vidros / Sinop','Catálogo da Guaporé',[['🧾 Portal Comercial · como o vendedor vê','/treinamento/guapore/portal-comercial.html?papel=vendedor'],['🏢 Central do Cliente · por setor','/treinamento/consultorias.html?ver=gb&como=gestor']]],
  ['teste-cde','CDE','Catálogo Suprema e Gold',[['🏢 Central do Cliente · por setor','/treinamento/consultorias.html?ver=cde&como=gestor']]],
  ['teste-medidor-obras','Visita de Obra','Versão que o cliente compra: Visita de Obra, Fábrica 3D e Catálogo 3D',[]],
+ ['teste-feld','FELD Perfis de Alumínio','Catálogo da FELD · Otimiza e Ladore',[]]/* 06/12/2026 */,
  ['cliente-teste-fc','Cliente novo','Sem catálogo próprio',[]]];
 function verCliQuadro(){return `<div class="linha-tit" style="margin-top:22px"><h3>👁 Ver como cliente</h3><span class="chip t">só a FC vê</span></div>
   <p class="mute" style="margin:4px 0 10px">Abre uma aba nova como usuário da empresa, com todas as ferramentas. É uma empresa de teste espelhada: nada aparece para o cliente real. A sua aba FC continua aberta.</p>
@@ -791,7 +792,7 @@ function telaMtg(){
 const SO_CAT_EMP=['guapore-vidros'];
 /* 11/11/2026 · Brito Esquadrias (Bruno) · licença do Orientativo 3D: Gestor = Tipologias, Catálogo 3D e Equipe; Colaborador = Tipologias e Catálogo 3D.
    Empresa nesta lista só vê os módulos listados (Início e Catálogo 3D sempre). Para liberar mais um módulo, acrescente a chave (ex.: 'apr'). */
-const LIC_MODS={'feld':['tip','ges','ctr','reg','cen','abc']/* 06/12/2026 · FELD: sem Apresentação, Montagem Tipologia e Simulador de Obra 3D; com Ferramentas do setor (Compras) */,'brito-esquadrias':['tip','ges','ctr','reg'],'parceiro-obras':['tip'],'teste-medidor-obras':['tip']/* 12/11/2026 · serralheiro parceiro: Tipologias, Catálogo 3D e Simulador de obra */};
+const LIC_MODS={'teste-feld':['tip','ges','ctr','reg','cen','abc']/* 06/12/2026 · espelho da FELD no Ver como cliente */,'feld':['tip','ges','ctr','reg','cen','abc']/* 06/12/2026 · FELD: sem Apresentação, Montagem Tipologia e Simulador de Obra 3D; com Ferramentas do setor (Compras) */,'brito-esquadrias':['tip','ges','ctr','reg'],'parceiro-obras':['tip'],'teste-medidor-obras':['tip']/* 12/11/2026 · serralheiro parceiro: Tipologias, Catálogo 3D e Simulador de obra */};
 /* 11/11/2026 · Simulador de obra novo (foto do vão → contramarco → reboco → tipologia): primeiro cliente pagante a usar é a Brito Esquadrias.
    Contrato dele não muda (só ganha a ferramenta). Para liberar a outra empresa, acrescente o código dela aqui. */
 const SIM_NOVO_EMP=['brito-esquadrias','parceiro-obras','teste-medidor-obras'];
@@ -928,7 +929,7 @@ function guiaTec(){const I=[
    <p class="dica-tec">💡 No desenho técnico, passe o mouse num perfil para ver o código e o peso. Em <b>🧩 Montar o corte</b> você treina levando cada perfil até o lugar dele.</p>
    <div class="gtec-bt"><a class="btn pri" href="tecnico/">📐 Abrir o exemplo</a><a class="btn sec" href="tecnico/?montar=1">🧩 Treinar montando o corte</a></div></div></div>`;}
 /* 06/12/2026 · Desenho Técnico em manutenção (bloqueado) para estas empresas, inclusive para a FC dentro delas */
-const TEC_MANUT_EMP=['feld'];const TEC_MANUT=()=>!!(S&&TEC_MANUT_EMP.includes(S.empresa));
+const TEC_MANUT_EMP=['feld','teste-feld'];const TEC_MANUT=()=>!!(S&&TEC_MANUT_EMP.includes(S.empresa));
 let TXT=null,TXT_E=null;
 function TXL(){if(!TXT||!TXT.length)return [];const g={};TXT.forEach(t=>{(g[t.linha]=g[t.linha]||[]).push(t);});
   return Object.entries(g).map(([n,arr])=>[n==='Ladore'?'lad':'oti',n,arr]);}
@@ -1129,6 +1130,7 @@ if(ABK){
   const CAPAS={'teste-cde':{sg:'CDE',fs:38,n:'CDE Vidros & Esquadrias',bg:'radial-gradient(circle at 30% 20%,#e5484d 0%,#a3161c 45%,#2b0406 100%)',c:'#b3141b'},
     'teste-guapore-vidros':{sg:'G',fs:64,n:'Guaporé Vidros',bg:'radial-gradient(circle at 30% 20%,#2a7fd4 0%,#123f7a 45%,#06172e 100%)',c:'#1d5fa8'},
     'teste-casa-bandeirante':{sg:'CB',fs:46,n:'Casas Bandeirantes',img:'/catalogo/casas-bandeirantes/marca.png',bg:'radial-gradient(circle at 30% 20%,#2bc0b4 0%,#01969c 45%,#03383b 100%)',c:'#01969c'},
+    'teste-feld':{sg:'FELD',fs:34,n:'FELD Perfis de Alumínio',bg:'radial-gradient(circle at 30% 20%,#ff7a2e 0%,#d94800 45%,#262626 100%)',c:'#d94800'},
     'cliente-teste-fc':{sg:'FC',fs:46,n:'Plataforma FC 3D',bg:'radial-gradient(circle at 30% 20%,#1d8a8c 0%,#0f5c61 45%,#0b2a2f 100%)',c:'#0e6b62'}};
   const capa=()=>{let k=null;try{k=sessionStorage.getItem('pfc-aba-capa')}catch(_){}const C=CAPAS[k]||CAPAS['cliente-teste-fc'];
     let d=document.getElementById('pfcCapa');if(d)d.remove();d=document.createElement('div');d.id='pfcCapa';d.setAttribute('role','dialog');d.setAttribute('aria-label','Abertura');
@@ -1155,8 +1157,8 @@ if(tk)(async()=>{
   abrir(tk);})();
 else mostrarEntrada('');
 /* 06/12/2026 · empresa com catálogo próprio em página separada (FELD: Catálogo 3D de Pedidos com Perfis, Acessórios e Máquinas) */
-const CAT_PROPRIO={'feld':'feld-catalogo/?plat=1'};
-/* FELD · proteção contra cópia: sem botão direito e sem seleção de texto (campos de digitação continuam livres) */(function(){const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');const on=()=>S&&S.empresa==='feld';['contextmenu','selectstart','copy','cut','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(on()&&!ok(e))e.preventDefault()},true));const st=document.createElement('style');st.textContent='html.fp-nosel body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.fp-nosel input,html.fp-nosel textarea{-webkit-user-select:text;user-select:text}';document.head.appendChild(st);const tg=()=>document.documentElement.classList.toggle('fp-nosel',!!on());tg();setInterval(tg,1500)})();
+const CAT_PROPRIO={'feld':'feld-catalogo/?plat=1','teste-feld':'feld-catalogo/?plat=1'};
+/* FELD · proteção contra cópia: sem botão direito e sem seleção de texto (campos de digitação continuam livres) */(function(){const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');const on=()=>S&&['feld','teste-feld'].includes(S.empresa);['contextmenu','selectstart','copy','cut','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(on()&&!ok(e))e.preventDefault()},true));const st=document.createElement('style');st.textContent='html.fp-nosel body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.fp-nosel input,html.fp-nosel textarea{-webkit-user-select:text;user-select:text}';document.head.appendChild(st);const tg=()=>document.documentElement.classList.toggle('fp-nosel',!!on());tg();setInterval(tg,1500)})();
 document.addEventListener('click',e=>{const el=e.target.closest('[data-cat3d],a[href="orientativo/?foco=1#cat"]');if(!el||!S||!CAT_PROPRIO[S.empresa])return;
   e.preventDefault();e.stopImmediatePropagation();location.href=CAT_PROPRIO[S.empresa];},true);
 /* contexto para apresentacao.js (3D saindo da tela nos cards de Tipologias) */
@@ -1165,7 +1167,7 @@ window.PFCaprCtx={TIPS,LINHAS,h,papel:()=>papel(),sessao:()=>S,render:()=>render
 </script>
 <script src="toque.js?v=1"></script>
 <script src="apresentacao.js?v=19"></script>
-<script src="tutorial.js?v=15"></script>
+<script src="tutorial.js?v=16"></script>
 <script src="convite.js?v=5" defer></script>
 <script src="licenca.js?v=7" defer></script>
 <script src="leve.js?v=1"></script>

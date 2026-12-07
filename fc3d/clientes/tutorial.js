@@ -18,7 +18,7 @@
 
   /* 06/12/2026 · empresa com guia próprio (FELD): a chave do guia vem da empresa e do setor (Gestor, Colaborador, Compras) */
   function gk(){var P=window.PFC;if(!P)return null;var p=P.papel(),e=P.empresa&&P.empresa();
-    if(e==='feld'){var k='feld-'+(P.setor&&P.setor()==='compras'?'compras':p);if(GUIAS[k])return k;}return p;}
+    if(e==='feld'||e==='teste-feld'){var k='feld-'+(P.setor&&P.setor()==='compras'?'compras':p);if(GUIAS[k])return k;}return p;}
   function fimFeld(){return {alvo:'#btAjuda',t:'Pronto! Agora é com você',x:'Sempre que precisar, toque em "Como funciona", no topo da tela, para ver este guia de novo. Dúvidas sobre a plataforma: fale com a FC Consultoria pelo WhatsApp.'};}
   function feldComum(){return {
     menu:{tab:'inicio',alvo:'#menu',t:'Menu do painel',x:'Por aqui você troca de tela. A tela em que você está fica sublinhada. O Catálogo 3D fica no fim do menu.'},
