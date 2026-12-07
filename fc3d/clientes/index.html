@@ -1034,10 +1034,31 @@ async function regrasLista(){const el=document.getElementById('regrasLista');if(
   catch(err){el.innerHTML='<p class="mute">Não foi possível carregar a lista agora.</p>';}}
 
 /* 19/11/2026 · Contrato da plataforma: só o gestor da empresa (e a FC dentro dela) vê */
+/* 06/12/2026 · FELD: a proposta comercial aceita fica junto do contrato (só o gestor vê) */
+function propFeld(){const L=(a,b)=>`<tr><td style="padding:8px 10px;border-top:1px solid #e3ebe9">${a}</td><td style="padding:8px 10px;border-top:1px solid #e3ebe9">${b}</td></tr>`;
+  return `<div class="card" style="cursor:default;text-align:left;margin-top:14px"><div class="linha-tit" style="margin:0"><h3 style="margin:0">📄 Proposta comercial · Plataforma FC 3D FELD</h3><span class="chip t">06/12/2026</span></div>
+  <p class="mute" style="margin:6px 0 10px">Faz parte deste contrato. Válida até 14/12/2026: com a confirmação e o pagamento, a FC libera os acessos para toda a equipe.</p>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px 10px">Item</th><th style="text-align:left;padding:8px 10px">Valor e condição</th></tr></thead><tbody>
+  ${L('Implantação da plataforma FELD (catálogo 3D, linhas, acessórios e máquinas)','<b>R$ 8.000</b> · 50% de entrada no PIX + 50% no boleto em 15 dias')}
+  ${L('Mensalidade da plataforma (acessos Gestor, Colaborador e Compras)','<b>R$ 100 por usuário/mês</b>')}
+  ${L('Quantidade de acessos incluídos','A definir')}
+  ${L('Acesso extra','A definir')}
+  ${L('Início do contrato','A definir')}</tbody></table></div>
+  <h3 style="font-size:15px;margin:16px 0 6px">O que cada acesso recebe</h3>
+  <ul style="margin:0;padding-left:20px;line-height:1.55;font-size:14px">
+   <li><b>Gestor:</b> Catálogo 3D completo da FELD, classificação curva A/B/C e perfis descontinuados, acompanhamento do uso da equipe e cadastro de colaboradores por link.</li>
+   <li><b>Colaborador (vendas):</b> Catálogo 3D completo da FELD (perfis, Cerejeira Real, acessórios e máquinas) para atender o cliente no balcão e no telefone.</li>
+   <li><b>Compras:</b> Catálogo 3D e painel "Onde comprar · perfis nas extrusoras", liberado depois do ajuste de parâmetros com o setor de compras.</li>
+   <li><b>Clientes da FELD:</b> Catálogo 3D público da FELD, com perfil girando em 3D, medidas, baixar e imprimir com cotas e montar o pedido em PDF para enviar ao vendedor.</li>
+   <li><b>Tipologias em 3D:</b> linhas Otimiza e Ladore, e a Aplicação de cada perfil.</li></ul>
+  <p style="margin:12px 0 0;font-size:14px">A mensalidade mantém a plataforma no ar, as atualizações do catálogo e o suporte em horário comercial (seg. a sex., 8h às 11h e 13h às 17h). Sem o pagamento da mensalidade, o acesso fica suspenso até a regularização.</p>
+  <p style="margin:8px 0 0;font-size:14px"><b>Não incluso:</b> Consultoria em Distribuição e Ajuste de Processos (presencial), que tem proposta separada depois da avaliação do que a FELD precisa.</p>
+  <p class="mute" style="margin:8px 0 0;font-size:13px">A plataforma, as telas, os modelos 3D e as ferramentas são criação da FC Consultoria em Esquadria (CNPJ 52.985.682/0001-32). A FELD recebe o direito de uso durante o contrato; cópia, revenda ou reprodução não são permitidas.</p></div>`;}
 function telaCtr(){const emp=h(S.empresa_nome||'sua empresa');
   return `<div class="cab"><div><h2>Contrato da plataforma</h2><p class="mute">Termo de uso e licença da Plataforma FC 3D da ${emp}. Só o gestor vê esta tela.</p></div></div>
   <div class="hero" style="margin-top:8px"><div><span class="chip" style="background:#fff;color:#02717d">Versão 2026-11 rev. 2 · vigente desde 19/11/2026</span><h2 style="margin-top:8px">Licenciado para: ${emp}</h2><p>A licença dá à ${emp} o direito de <b>usar</b> a plataforma com a sua equipe. O conteúdo, os modelos 3D e o código continuam sendo da FC Consultoria em Esquadria.</p><p style="margin-top:6px;opacity:.9">Como gestor, você responde pelos acessos da sua equipe: cada login é pessoal e, quando um colaborador sair da empresa, avise a FC para bloquear o acesso.</p></div>
   <div class="bts"><a class="btn cl" href="termos/" target="_blank" rel="noopener">Abrir / imprimir</a></div></div>
+  ${['feld','teste-feld'].includes(S.empresa)?propFeld():''}
   <iframe src="termos/" title="Termo de uso da Plataforma FC 3D" loading="lazy" style="width:100%;height:72vh;border:1px solid #d9e2e0;border-radius:14px;background:#fff;margin-top:14px"></iframe>
   <p class="mute" style="margin-top:10px;font-size:13px">Dúvidas sobre o contrato: fale com a FC pelo WhatsApp (66) 9 9986-7984.</p>
   <div class="linha-tit" style="margin-top:24px"><h3 style="font-size:15px">Quem da equipe leu as Regras de uso</h3></div>
