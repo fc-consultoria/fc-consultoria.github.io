@@ -1124,6 +1124,10 @@ if(tk)(async()=>{
     if(s0&&s0.matriz){if(s0.empresa!==IR.emp)await rpc('pfc_matriz_empresa',{p_token:tk,p_empresa:IR.emp});papelVer=IR.ver;tab='inicio';}}catch(_){}}
   abrir(tk);})();
 else mostrarEntrada('');
+/* 06/12/2026 · empresa com catálogo próprio em página separada (FELD: Catálogo 3D de Pedidos com Perfis, Acessórios e Máquinas) */
+const CAT_PROPRIO={'feld':'feld-catalogo/?plat=1'};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-cat3d],a[href="orientativo/?foco=1#cat"]');if(!el||!S||!CAT_PROPRIO[S.empresa])return;
+  e.preventDefault();e.stopImmediatePropagation();location.href=CAT_PROPRIO[S.empresa];},true);
 /* contexto para apresentacao.js (3D saindo da tela nos cards de Tipologias) */
 window.PFCaprCtx={TIPS,LINHAS,h,papel:()=>papel(),sessao:()=>S,render:()=>render()};
 })();
