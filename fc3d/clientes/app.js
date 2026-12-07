@@ -56,6 +56,8 @@
   }
   function mostrar(){
     if(!liberado||btn||!document.body)return;
+    /* 06/12/2026 · botão "Instalar no celular" desligado para todas as empresas (o manifesto continua) */
+    if(!window.FC_APP_BOTAO)return;
     try{if(sessionStorage.getItem('fc-app-oculto'))return;}catch(_){}
     if(!movel&&!pedido)return;
     btn=document.createElement('button');btn.type='button';btn.id='fcAppBtn';
