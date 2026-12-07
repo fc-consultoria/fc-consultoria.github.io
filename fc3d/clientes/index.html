@@ -264,7 +264,7 @@ a.card:hover{border-color:var(--teal);transform:translateY(-1px)}
  ar.querySelector('h1').innerHTML='Seu catálogo de perfis vendendo em <em>3D</em>.';
  ar.querySelector('.sub').textContent='Plataforma exclusiva da FELD Perfis de Alumínio: vendas, compras e gestão do distribuidor num só lugar.';
  ar.querySelector('ul').innerHTML='<li><b>▤</b>Catálogo 3D · perfis, acessórios e máquinas da FELD, com código e peso</li><li><b>🪟</b>Tipologias · linhas Otimiza e Ladore em 3D para apresentar ao serralheiro</li><li><b>📊</b>Classe ABC · o que gira no catálogo e o que pode sair, em PDF e Excel</li><li><b>👥</b>Equipe por setor · Gestor, Colaborador e Compras, cada um com o seu acesso</li>';
- var su=document.getElementById('entSub');if(su)su.textContent='Entre com o telefone (ou login) e o código que a FC enviou para você.';
+ document.addEventListener('DOMContentLoaded',function(){var su=document.getElementById('entSub');if(su)su.textContent='Entre com o telefone (ou login) e o código que a FC enviou para você.';});
  document.title='FELD · Plataforma FC 3D';
 }catch(e){}})();
 </script>
