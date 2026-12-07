@@ -158,13 +158,13 @@
         <div class="lj-q"><button type="button" data-k="${k}" data-d="-1" aria-label="Menos">−</button><input data-qi="${k}" inputmode="numeric" value="${i.q}" aria-label="Quantidade"><button type="button" data-k="${k}" data-d="1" aria-label="Mais">+</button></div>${i.un?`<small style="display:block;text-align:center;color:#55636c">${esc(i.un)}</small>`:''}</div>`).join(''):'<p class="lj-vz">A cotação está vazia.<br>Clique em <b>＋ Adicionar à cotação</b> nos perfis.</p>'}</div>
       ${CART.length?`${EU?(zapOn()?vendPick(vsel):vendBox()):''}<label class="lj-f"><span style="font-size:13px;font-weight:600;color:#55636c">Observação (opcional)</span><textarea id="ljObs" rows="2" placeholder="Ex.: entrega na obra, prazo, outra cor">${esc(obs)}</textarea></label>
         <button type="button" class="lj-go" data-env ${zapOn()?'style="background:#1f9d55"':''}>💬 ${zapOn()?'Enviar no WhatsApp de '+esc(((VZ.vends.find(v=>v.id===vsel)||{}).nome||'').split(' ')[0]):'Solicitar orçamento '+(EU&&EU.vend?'ao '+esc(EU.vend.nome.split(' ')[0]):'')}</button>
-        ${EU?'':'<p class="lj-sub" style="text-align:center">Para enviar, entre na área do cliente ou crie o seu cadastro.</p>'}<button type="button" class="lj-x" data-pdf>📄 Baixar PDF da cotação</button><button type="button" class="lj-x" data-limpa>Limpar a cotação</button>`:''}</div>`;};
+        ${EU?'':'<p class="lj-sub" style="text-align:center">Para enviar, entre na área do cliente ou crie o seu cadastro.</p>'}${PDFON()?'<button type="button" class="lj-x" data-pdf>📄 Baixar PDF da cotação</button>':''}<button type="button" class="lj-x" data-limpa>Limpar a cotação</button>`:''}</div>`;};
     pinta();
     o.addEventListener('click',async e=>{const t=e.target;
       const r=t.closest('[data-rm]');if(r){CART.splice(+r.dataset.rm,1);salva();pinta();return;}
       const d=t.closest('[data-d][data-k]');if(d){const i=CART[+d.dataset.k];i.q=Math.max(1,i.q+(+d.dataset.d));salva();pinta();return;}
       if(t.closest('[data-limpa]')){CART=[];salva();pinta();return;}
-      const pb=t.closest('[data-pdf]');if(pb){obs=(o.querySelector('#ljObs')||{}).value||obs;pdfCot(pb,CART,'',obs);return;}
+      const pb=t.closest('[data-pdf]');if(pb&&PDFON()){obs=(o.querySelector('#ljObs')||{}).value||obs;pdfCot(pb,CART,'',obs);return;}
       const pu=t.closest('[data-pdfu]');if(pu&&ULT){pdfCot(pu,ULT.itens,ULT.num,ULT.obs);return;}
       const vs=t.closest('[data-vs]');if(vs){obs=(o.querySelector('#ljObs')||{}).value||obs;vsel=vs.dataset.vs;pinta();return;}
       const ev=t.closest('[data-env]');if(ev){obs=(o.querySelector('#ljObs')||{}).value||'';
@@ -179,8 +179,8 @@
             ULT={itens:CART.map(i=>({...i})),num:r.numero,obs};CART=[];salva();O.hit&&O.hit('loja_cotar_zap',String(r.numero));fabs();
             o.innerHTML=`<div class="lj-pn" role="dialog" aria-label="Cotação pronta"><div class="lj-h"><b>Cotação nº ${r.numero} pronta</b><button type="button" class="lj-x" data-x>✕ Fechar</button></div>
               <p class="lj-sub">Toque no botão para abrir o WhatsApp de <b>${esc(v.nome)}</b> com a sua cotação já escrita. Depois é só enviar.</p>
-              <a class="lj-go" href="${url}" target="_blank" rel="noopener" style="display:flex;justify-content:center;text-decoration:none;background:#1f9d55;color:#fff">💬 Abrir o WhatsApp de ${esc(v.nome.split(' ')[0])}</a>
-              <button type="button" class="lj-x" data-pdfu>📄 Baixar PDF da cotação nº ${r.numero}</button>
+              <a class="lj-go" href="${url}" target="_blank" rel="noopener" style="display:flex;justify-content:center;text-decoration:none;background:#1f9d55;color:#fff">💬 Abrir o WhatsApp de ${esc(v.nome.split(' ')[0])}</a>${PDFON()?`
+              <button type="button" class="lj-x" data-pdfu>📄 Baixar PDF da cotação nº ${r.numero}</button>`:''}
               <p class="lj-sub" style="margin-top:10px">${v.on?'🟢 '+esc(v.nome.split(' ')[0])+' está on-line agora.':'⚪ '+esc(v.nome.split(' ')[0])+' está off-line e responde quando voltar.'}</p></div>`;
           }catch(x){tt('Não consegui enviar. Tente de novo.');ev.disabled=false;}return;}
         try{const r=await rpc('loja_cotar',{p_tok:TOK,p_itens:CART.map(i=>({c:i.c,cd:i.cd,n:i.un?i.n+' ('+i.un+')':i.n,cor:i.cor,corn:CORN[i.cor],q:i.q,u:i.un?'un':'barra'})),p_obs:obs});
@@ -189,6 +189,8 @@
         catch(x){tt('Não consegui enviar. Tente de novo.');ev.disabled=false;}}});
     o.addEventListener('input',e=>{const t=e.target;if(t.dataset.qi!=null){CART[+t.dataset.qi].q=Math.max(1,parseInt(t.value)||1);ls.set(K,CART);fabs();marca();}if(t.id==='ljObs')obs=t.value;});}
   /* ---------- PDF da cotação (sem preço) ---------- */
+  /* só no catálogo da FELD (não mistura com Guaporé / Casas Bandeirantes) */
+  const PDFON=()=>!!window.FELD_ON;
   let ULT=null,JSP=null;
   function jsp(){if(window.jspdf)return Promise.resolve();if(JSP)return JSP;JSP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=()=>{JSP=null;no();};document.head.appendChild(sc);});return JSP;}
   async function pdfCot(btn,itens,num,ob){if(!itens||!itens.length){tt('A cotação está vazia.');return;}
