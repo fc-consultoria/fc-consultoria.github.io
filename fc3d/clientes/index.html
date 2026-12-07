@@ -832,7 +832,7 @@ function render(){
 }
 const vaiPara=k=>{tab=k;try{if(sessionStorage.getItem('pfc-aba-ab'))sessionStorage.setItem('pfc-aba-tab',tab);}catch(_){}render();scrollTo(0,0);};
 /* ponte para o guia Como usar (tutorial.js) */
-window.PFC={soCat:()=>soCat(),papel:()=>papel(),tab:()=>tab,ir:k=>vaiPara(k),matriz:()=>!!(S&&S.matriz),nome:()=>(S&&S.nome)||''};
+window.PFC={empresa:()=>(S&&S.empresa)||'',setor:()=>setorAt()||'',soCat:()=>soCat(),papel:()=>papel(),tab:()=>tab,ir:k=>vaiPara(k),matriz:()=>!!(S&&S.matriz),nome:()=>(S&&S.nome)||''};
 
 
 /* ---------- Divulgação da FC (Painel da Matriz · Marketing e comunicação) ----------
@@ -1164,7 +1164,7 @@ window.PFCaprCtx={TIPS,LINHAS,h,papel:()=>papel(),sessao:()=>S,render:()=>render
 </script>
 <script src="toque.js?v=1"></script>
 <script src="apresentacao.js?v=19"></script>
-<script src="tutorial.js?v=14"></script>
+<script src="tutorial.js?v=15"></script>
 <script src="convite.js?v=5" defer></script>
 <script src="licenca.js?v=7" defer></script>
 <script src="leve.js?v=1"></script>
