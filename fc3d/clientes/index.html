@@ -651,7 +651,10 @@ async function abrir(token){
   if(S.matriz){
     let E=[];try{E=await rpc('pfc_matriz_empresas',{p_token:token})||[];}catch(_){}
     const sel=$('#selEmp');
-    sel.innerHTML='<option value="">Visão da FC</option>'+E.map(e=>`<option value="${escH(e.id)}" ${e.id===S.empresa?'selected':''}>${escH(e.nome)}</option>`).join('');
+    /* 06/12/2026 · card da FELD no Painel da Matriz (?abrir=feld): o seletor mostra só a FELD, sem as outras empresas */
+    const SO1=['feld'],ab1=(new URLSearchParams(location.search).get('abrir')||'').toLowerCase(),so1=SO1.includes(ab1)&&E.some(e=>e.id===ab1);
+    if(so1)E=E.filter(e=>e.id===ab1);
+    sel.innerHTML=(so1?'':'<option value="">Visão da FC</option>')+E.map(e=>`<option value="${escH(e.id)}" ${e.id===S.empresa?'selected':''}>${escH(e.nome)}</option>`).join('');
     sel.onchange=async()=>{sel.disabled=true;try{const r=await rpc('pfc_matriz_empresa',{p_token:token,p_empresa:sel.value});if(r&&r.erro)alert(r.erro);}catch(err){alert(err.message||'Não foi possível trocar de empresa.');}
       papelVer=sel.value?'gestor':papelVer;tab='inicio';sel.disabled=false;abrir(token);};
     /* 09/11/2026 · cards do Painel da Matriz: ?abrir=<empresa> já entra dentro daquela empresa */
