@@ -83,11 +83,26 @@ main{max-width:1320px;margin:auto;padding:18px max(3vw,14px) 40px}
 .tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;background:#8b4a2c;color:#fff;align-self:flex-start}
 .tag.lad{background:#111}.crs{display:flex;align-items:center;gap:5px;margin-top:6px}.crs i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.22);box-shadow:inset 0 1px 2px rgba(255,255,255,.35)}.crs small{font-size:11.5px;color:#888;margin-left:3px}.tag.oti{background:#0b5f8a}
 .empty{padding:40px;text-align:center;color:var(--mut)}
+/* 06/12/2026 · linhas na lateral (computador); no celular continuam na faixa de cima */
+.side{display:none}
+@media(min-width:900px){
+ .lay{display:flex;gap:22px;max-width:1320px;margin:auto;padding:0 max(3vw,14px)}
+ .lay main{flex:1;min-width:0;max-width:none;margin:0;padding:18px 0 40px}
+ .side{display:block;width:250px;flex:none;position:sticky;top:var(--hh,84px);align-self:flex-start;max-height:calc(100vh - var(--hh,84px));overflow-y:auto;padding:18px 4px 80px 0;scrollbar-width:thin}
+ .side #lines{display:flex;flex-direction:column;gap:3px;padding:0;margin:0;max-width:none;overflow:visible}
+ .side .chip{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;white-space:normal;min-height:38px;padding:7px 12px;border:0;border-left:3px solid transparent;border-radius:6px;color:#2a2a2a;font-size:15px;line-height:1.2}
+ .side .chip:hover{background:#ececea}
+ .side .chip span{opacity:1;color:#8a8a8a;font-size:12.5px;margin-left:8px}
+ .side .chip.on{background:var(--or);color:#fff;border-left-color:var(--or)}.side .chip.on span{color:#fff;opacity:.85}
+ .side .chip.cj{border-left-color:#8b4a2c;color:#8b4a2c;font-weight:600}.side .chip.cj.on{background:#8b4a2c;color:#fff}
+ .side h2{font:700 15px 'Barlow Condensed',Arial;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:0 0 8px 12px}
+ nav.lines .lw:empty{display:none}
+}
 </style>
-<main>
+<div class="lay"><aside class="side" id="side" aria-label="Linhas"></aside><main>
  <div class="bar"><h1 class="cd" id="ttl">Todos os perfis</h1><p id="sub"></p></div>
  <div class="grid" id="grid"><p class="empty">Carregando o catálogo…</p></div>
-</main>
+</main></div>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
@@ -588,6 +603,12 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('acessorios.json').then(
 if(new URLSearchParams(location.search).get('plat')==='1'){const a=document.createElement('a');a.href='../';a.textContent='← Voltar para o painel';
  a.style.cssText='position:fixed;left:14px;bottom:14px;z-index:9999;background:#1f2328;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.3)';document.body.appendChild(a);}
 
+
+/* linhas na lateral no computador */
+(function(){const $=s=>document.querySelector(s);const mq=matchMedia('(min-width:900px)'),side=$('#side');const tt=document.createElement('h2');tt.textContent='Linhas';
+ const place=()=>{const L=$('#lines');if(mq.matches){if(L.parentNode!==side){side.append(tt,L)}}else if(L.parentNode!==document.querySelector('nav.lines')){document.querySelector('nav.lines').appendChild(L);tt.remove()}
+  const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')};
+ place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);addEventListener('resize',place)})();
 /* FELD · proteção contra cópia: sem botão direito e sem seleção de texto (campos de digitação continuam livres) */(function(){const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');const on=()=>true;['contextmenu','selectstart','copy','cut','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(on()&&!ok(e))e.preventDefault()},true));const st=document.createElement('style');st.textContent='html.fp-nosel body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.fp-nosel input,html.fp-nosel textarea{-webkit-user-select:text;user-select:text}';document.head.appendChild(st);const tg=()=>document.documentElement.classList.toggle('fp-nosel',!!on());tg();setInterval(tg,1500)})();
 </script>
 </body>
