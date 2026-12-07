@@ -371,5 +371,25 @@ body:has(#v3.fsm) #rcB,body:has(#v3.fsm) #vtT{display:none!important}#v3 .vb .fs
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)sai();});
  new MutationObserver(()=>{const o=document.getElementById('v3');if(o)liga(o);else if(document.fullscreenElement){try{document.exitFullscreen();}catch(_){}}}).observe(document.body,{childList:true});})();</script>
 
+<style>/* 06/12/2026 · linhas na lateral no computador (todas as empresas do catálogo); no celular continuam em cima */
+#side2{display:none}
+@media(min-width:1000px){
+ .lay2{display:flex;gap:22px;max-width:1200px;margin:0 auto;padding:0 20px}
+ .lay2>#lst{flex:1;min-width:0;max-width:none;margin:0;padding:0}
+ #side2.on{display:block;width:240px;flex:none;position:sticky;top:var(--tt,140px);align-self:flex-start;max-height:calc(100vh - var(--tt,140px));overflow-y:auto;padding:16px 4px 60px 0;scrollbar-width:thin}
+ #side2 h2{font:700 13px var(--f-b,Arial);letter-spacing:.08em;text-transform:uppercase;color:#7b8a91;margin:0 0 8px 12px}
+ #side2 #tabs{flex-direction:column;gap:3px!important}
+ #side2 #tabs button.tb{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:8px;background:none;font-size:15px;min-height:38px;padding:8px 12px;line-height:1.2;white-space:normal}
+ #side2 #tabs button.tb:hover{background:rgba(0,0,0,.05)}
+ #side2 #tabs button.tb[aria-pressed=true]{background:var(--tl);color:#fff;border-left-color:var(--tl)}
+}
+@media print{#side2{display:none!important}}
+</style>
+<script>(function(){const T=document.getElementById('tabs'),L=document.getElementById('lst');if(!T||!L)return;const home=T.parentNode,nx=T.nextSibling;
+ const lay=document.createElement('div');lay.className='lay2';const sd=document.createElement('aside');sd.id='side2';sd.setAttribute('aria-label','Linhas');sd.innerHTML='<h2>Linhas</h2>';L.parentNode.insertBefore(lay,L);lay.append(sd,L);
+ const mq=matchMedia('(min-width:1000px)');
+ const place=()=>{const big=mq.matches&&T.children.length>1;if(big){if(T.parentNode!==sd)sd.appendChild(T)}else if(T.parentNode!==home)home.insertBefore(T,nx&&nx.parentNode===home?nx:home.firstChild);sd.classList.toggle('on',big);
+  const hd=document.querySelector('.top'),tl=document.querySelector('.tools');document.documentElement.style.setProperty('--tt',((hd?hd.offsetHeight:0)+(tl?tl.offsetHeight:0))+'px');};
+ place();new MutationObserver(place).observe(T,{childList:true});mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);addEventListener('resize',place);})();</script>
 </body>
 </html>
