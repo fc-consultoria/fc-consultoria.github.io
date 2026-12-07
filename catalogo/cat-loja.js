@@ -158,12 +158,14 @@
         <div class="lj-q"><button type="button" data-k="${k}" data-d="-1" aria-label="Menos">−</button><input data-qi="${k}" inputmode="numeric" value="${i.q}" aria-label="Quantidade"><button type="button" data-k="${k}" data-d="1" aria-label="Mais">+</button></div>${i.un?`<small style="display:block;text-align:center;color:#55636c">${esc(i.un)}</small>`:''}</div>`).join(''):'<p class="lj-vz">A cotação está vazia.<br>Clique em <b>＋ Adicionar à cotação</b> nos perfis.</p>'}</div>
       ${CART.length?`${EU?(zapOn()?vendPick(vsel):vendBox()):''}<label class="lj-f"><span style="font-size:13px;font-weight:600;color:#55636c">Observação (opcional)</span><textarea id="ljObs" rows="2" placeholder="Ex.: entrega na obra, prazo, outra cor">${esc(obs)}</textarea></label>
         <button type="button" class="lj-go" data-env ${zapOn()?'style="background:#1f9d55"':''}>💬 ${zapOn()?'Enviar no WhatsApp de '+esc(((VZ.vends.find(v=>v.id===vsel)||{}).nome||'').split(' ')[0]):'Solicitar orçamento '+(EU&&EU.vend?'ao '+esc(EU.vend.nome.split(' ')[0]):'')}</button>
-        ${EU?'':'<p class="lj-sub" style="text-align:center">Para enviar, entre na área do cliente ou crie o seu cadastro.</p>'}<button type="button" class="lj-x" data-limpa>Limpar a cotação</button>`:''}</div>`;};
+        ${EU?'':'<p class="lj-sub" style="text-align:center">Para enviar, entre na área do cliente ou crie o seu cadastro.</p>'}<button type="button" class="lj-x" data-pdf>📄 Baixar PDF da cotação</button><button type="button" class="lj-x" data-limpa>Limpar a cotação</button>`:''}</div>`;};
     pinta();
     o.addEventListener('click',async e=>{const t=e.target;
       const r=t.closest('[data-rm]');if(r){CART.splice(+r.dataset.rm,1);salva();pinta();return;}
       const d=t.closest('[data-d][data-k]');if(d){const i=CART[+d.dataset.k];i.q=Math.max(1,i.q+(+d.dataset.d));salva();pinta();return;}
       if(t.closest('[data-limpa]')){CART=[];salva();pinta();return;}
+      const pb=t.closest('[data-pdf]');if(pb){obs=(o.querySelector('#ljObs')||{}).value||obs;pdfCot(pb,CART,'',obs);return;}
+      const pu=t.closest('[data-pdfu]');if(pu&&ULT){pdfCot(pu,ULT.itens,ULT.num,ULT.obs);return;}
       const vs=t.closest('[data-vs]');if(vs){obs=(o.querySelector('#ljObs')||{}).value||obs;vsel=vs.dataset.vs;pinta();return;}
       const ev=t.closest('[data-env]');if(ev){obs=(o.querySelector('#ljObs')||{}).value||'';
         if(!EU){fecha(o);conta('entrar',()=>carrinho());return;}
@@ -174,10 +176,11 @@
             if(r.erro){tt(r.erro);ev.disabled=false;pinta();if(/Entre/.test(r.erro)){TOK='';EU=null;VZ=null;fabs();}return;}
             const txt=`Olá, ${v.nome.split(' ')[0]}! Sou ${r.nome||EU.nome}${r.empresa?' ('+r.empresa+')':''}${r.cidade?', de '+r.cidade:''}.\nPedido de cotação nº ${r.numero} pelo catálogo da ${O.cli.nome}:\n`+itens.map(i=>'• '+i.cd+' · '+(i.corn||'')+' · '+i.q+' '+(i.u==='un'?'un.':'barra(s) de 6 m')+(i.u==='un'?' · '+i.n:'')).join('\n')+(obs.trim()?'\n\nObs.: '+obs.trim():'');
             const url='https://wa.me/55'+v.fone+'?text='+encodeURIComponent(txt);
-            CART=[];salva();O.hit&&O.hit('loja_cotar_zap',String(r.numero));fabs();
+            ULT={itens:CART.map(i=>({...i})),num:r.numero,obs};CART=[];salva();O.hit&&O.hit('loja_cotar_zap',String(r.numero));fabs();
             o.innerHTML=`<div class="lj-pn" role="dialog" aria-label="Cotação pronta"><div class="lj-h"><b>Cotação nº ${r.numero} pronta</b><button type="button" class="lj-x" data-x>✕ Fechar</button></div>
               <p class="lj-sub">Toque no botão para abrir o WhatsApp de <b>${esc(v.nome)}</b> com a sua cotação já escrita. Depois é só enviar.</p>
               <a class="lj-go" href="${url}" target="_blank" rel="noopener" style="display:flex;justify-content:center;text-decoration:none;background:#1f9d55;color:#fff">💬 Abrir o WhatsApp de ${esc(v.nome.split(' ')[0])}</a>
+              <button type="button" class="lj-x" data-pdfu>📄 Baixar PDF da cotação nº ${r.numero}</button>
               <p class="lj-sub" style="margin-top:10px">${v.on?'🟢 '+esc(v.nome.split(' ')[0])+' está on-line agora.':'⚪ '+esc(v.nome.split(' ')[0])+' está off-line e responde quando voltar.'}</p></div>`;
           }catch(x){tt('Não consegui enviar. Tente de novo.');ev.disabled=false;}return;}
         try{const r=await rpc('loja_cotar',{p_tok:TOK,p_itens:CART.map(i=>({c:i.c,cd:i.cd,n:i.un?i.n+' ('+i.un+')':i.n,cor:i.cor,corn:CORN[i.cor],q:i.q,u:i.un?'un':'barra'})),p_obs:obs});
@@ -185,6 +188,38 @@
           CART=[];salva();fecha(o);O.hit&&O.hit('loja_cotar',String(r.numero));conversas(r.id);}
         catch(x){tt('Não consegui enviar. Tente de novo.');ev.disabled=false;}}});
     o.addEventListener('input',e=>{const t=e.target;if(t.dataset.qi!=null){CART[+t.dataset.qi].q=Math.max(1,parseInt(t.value)||1);ls.set(K,CART);fabs();marca();}if(t.id==='ljObs')obs=t.value;});}
+  /* ---------- PDF da cotação (sem preço) ---------- */
+  let ULT=null,JSP=null;
+  function jsp(){if(window.jspdf)return Promise.resolve();if(JSP)return JSP;JSP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=()=>{JSP=null;no();};document.head.appendChild(sc);});return JSP;}
+  async function pdfCot(btn,itens,num,ob){if(!itens||!itens.length){tt('A cotação está vazia.');return;}
+    const t0=btn.textContent;btn.disabled=true;btn.textContent='Gerando PDF…';
+    try{await jsp();const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=14;
+      const hx=(getComputedStyle(document.documentElement).getPropertyValue('--tl')||'#17606b').trim(),rgb=/^#[0-9a-f]{6}$/i.test(hx)?[1,3,5].map(k=>parseInt(hx.substr(k,2),16)):[23,96,107];
+      const ag=new Date(),dt=ag.toLocaleDateString('pt-BR'),cli=(O.cli&&O.cli.nome)||'Catálogo';
+      doc.setFillColor(...rgb);doc.rect(0,0,W,24,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(cli,M,11);
+      doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Catálogo de perfis e acessórios',M,17);
+      doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('COTAÇÃO'+(num?' nº '+num:''),W-M,11,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(dt+' · '+ag.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),W-M,17,{align:'right'});
+      let y=32;doc.setTextColor(40);doc.setFontSize(10);
+      const linhas=[];if(EU){linhas.push('Cliente: '+(EU.nome||'')+(EU.empresa?' ('+EU.empresa+')':''));if(EU.cidade)linhas.push('Cidade: '+EU.cidade);if(EU.vend&&EU.vend.nome)linhas.push('Vendedor: '+EU.vend.nome);}
+      else linhas.push('Cliente: (não identificado — entre na área do cliente para sair com o seu nome)');
+      linhas.forEach(l=>{doc.text(l,M,y);y+=5.5;});y+=2;
+      const C=[M,M+38,M+132,W-M],hd=()=>{doc.setFillColor(238,243,244);doc.rect(M,y-4.5,W-2*M,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(60);doc.text('CÓDIGO',C[0]+1.5,y);doc.text('DESCRIÇÃO',C[1],y);doc.text('COR',C[2],y);doc.text('QTD.',C[3]-1.5,y,{align:'right'});y+=6;doc.setFont('helvetica','normal');doc.setTextColor(30);};
+      hd();let tb=0;
+      itens.forEach((i,k)=>{const cd=doc.splitTextToSize(String(i.cd||i.c||''),36),ds=doc.splitTextToSize(String(i.n||''),90),q=i.un?i.q+' '+(i.un.toLowerCase()==='unidade'?'un.':i.un):i.q+' barra'+(i.q>1?'s':'')+' 6 m';if(!i.un)tb+=i.q;
+        const h=Math.max(cd.length,ds.length)*4.2+2.5;if(y+h>H-22){doc.addPage();y=M+4;hd();}
+        if(k%2){doc.setFillColor(248,250,250);doc.rect(M,y-4,W-2*M,h,'F');}
+        doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text(cd,C[0]+1.5,y);doc.setFont('helvetica','normal');doc.text(ds,C[1],y);doc.text(CORN[i.cor]||'',C[2],y);doc.text(q,C[3]-1.5,y,{align:'right'});y+=h;});
+      y+=3;doc.setDrawColor(200);doc.line(M,y-3,W-M,y-3);doc.setFontSize(10);doc.setFont('helvetica','bold');
+      doc.text(itens.length+(itens.length===1?' item':' itens')+(tb?' · '+tb+' barras de 6 m':''),M,y+2);y+=9;doc.setFont('helvetica','normal');
+      if(ob&&ob.trim()){const o2=doc.splitTextToSize('Observação: '+ob.trim(),W-2*M);if(y+o2.length*4.6>H-22){doc.addPage();y=M+4;}doc.text(o2,M,y);y+=o2.length*4.6+3;}
+      const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(110);
+        doc.text('Sem preço: o vendedor responde com valores e prazo. Imagens e descrições ilustrativas; confirme código e cor antes de fechar o pedido.',M,H-12);
+        doc.text('Catálogo desenvolvido por FC Consultoria em Esquadria · fc-consultoria.github.io',M,H-7.5);doc.text('Página '+p+' de '+n,W-M,H-7.5,{align:'right'});}
+      const nm=(EU&&EU.nome?EU.nome.split(' ')[0]:'cliente').replace(/[^\p{L}\p{N} ._-]/gu,'');
+      doc.save('Cotação '+cli.replace(/[^\p{L}\p{N} ._-]/gu,'')+(num?' nº '+num:'')+' - '+nm+' - '+dt.replace(/\//g,'-')+'.pdf');
+      O.hit&&O.hit('loja_pdf',String(num||''));tt('PDF salvo. Se quiser, anexe na conversa com o vendedor.');}
+    catch(e){tt('Não foi possível gerar o PDF agora. Verifique a internet e tente de novo.');}
+    finally{btn.disabled=false;btn.textContent=t0;}}
   /* ---------- conversa ---------- */
   async function conversas(abrir){if(!EU){conta('entrar',()=>conversas(abrir));return;}
     const o=ov('c','<div class="lj-chat" role="dialog" aria-label="Conversa com o vendedor"><div class="lj-vz" style="grid-column:1/-1;align-self:center">Carregando…</div></div>');BG=o;
