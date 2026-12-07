@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Classe ABC e perfis descontinuados · Plataforma FC 3D</title>
+<style>
+:root{--bg:#f3f2ee;--surface:#fff;--surface-2:#f7f8f6;--line:#dfe3e1;--fg:#16302e;--muted:#5d6e6c;--accent:#0f6e6a;--ok:#1f8a4c;--warn:#d08a10;--bad:#c2372f;--bad-soft:#fdf0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:16px}
+h2{margin:0 0 4px;font-size:22px}.nota{color:var(--muted);font-size:13.5px}
+.btn{min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:600 14px system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}.pri,.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.k{border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--surface)}.k b{display:block;font-size:22px;line-height:1.1}.k span{font-size:13px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.bar input[type=search]{flex:1 1 220px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px}.bar select{min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font-size:14px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.tg{display:flex;gap:6px;align-items:center}
+.lote{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.grp{display:flex;gap:10px;align-items:baseline;margin:18px 0 8px;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff}.grp b{font-size:17px}.grp span{font-size:13px;opacity:.85}
+.row{display:grid;grid-template-columns:26px 150px minmax(0,1fr) 110px auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.row.dc{box-shadow:inset 5px 0 0 var(--bad);background:var(--bad-soft)}
+.ph{display:grid;place-items:center;width:150px;height:96px;border-radius:8px;background:#fff;border:1px solid var(--line);overflow:hidden;cursor:zoom-in;padding:4px}.ph svg{width:100%;height:100%}
+.ph.vz{cursor:default;color:var(--muted);font-size:12px;text-align:center}
+.cod{font-weight:700;font-size:16px}.cj{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#7a2f1d;color:#fff}
+.num{text-align:right;white-space:nowrap}.num b{display:block;font-size:17px}
+.cs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.c{width:48px;height:48px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-size:20px;font-weight:700;cursor:pointer}
+.c.A.on{background:var(--ok);border-color:var(--ok);color:#fff}.c.B.on{background:var(--accent);border-color:var(--accent);color:#fff}.c.C.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.c.D{width:auto;padding:0 12px;font-size:14px}.c.D.on{background:var(--bad);border-color:var(--bad);color:#fff}.sel{width:20px;height:20px}
+#zoom{position:fixed;inset:0;background:rgba(10,20,24,.82);display:grid;place-items:center;z-index:99;padding:20px;cursor:zoom-out}#zoom div{width:min(92vw,620px);height:min(80vh,520px);background:#fff;border-radius:10px;padding:16px}#zoom svg{width:100%;height:100%}
+.msg{padding:40px 0;text-align:center;color:var(--muted)}
+@media(max-width:820px){.row{grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"s p p" "i i e" "k k k"}.row>:nth-child(1){grid-area:s;align-self:start}.row>:nth-child(2){grid-area:p}.row>:nth-child(3){grid-area:i}.row>:nth-child(4){grid-area:e}.row>:nth-child(5){grid-area:k}.ph{width:100%;height:150px}.cs{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="w" id="app"><p class="msg">Carregando a lista de perfis…</p></div>
+<script>
+/* Plataforma FC 3D · Classe ABC e perfis descontinuados · 06/12/2026 · primeira empresa: FELD Perfis de Alumínio.
+   Base: o catálogo da própria empresa (códigos, linhas, pesos e desenho 2D do catálogo). Não usa estoque.
+   O Gestor e o setor de Compras marcam a classe A, B ou C de cada perfil e os perfis que vão ser descontinuados.
+   Dados: pfc_abc_ler / pfc_abc_marcar (presos à empresa do login). © FC Consultoria em Esquadria. */
+(function(){
+const API='https://pawwncmfadzxfahfvhry.supabase.co/rest/v1/rpc/',KEY='sb_publishable_b0kGoqo85joo3Vb8Xllxhw_VemwaLMs';
+const BASE={feld:'feld-catalogo/data.json'};
+const $=s=>document.querySelector(s),app=$('#app');
+const h=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TK=null;try{TK=localStorage.getItem('pfc-token');}catch(_){}
+async function rpc(fn,a){const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'Erro');return j;}
+
+/* ---- desenho 2D a partir do catálogo ---- */
+function rect(x,y,w,h){return[x,y,x+w,y,x+w,y+h,x,y+h];}
+function circ(cx,cy,r){const a=[];for(let i=0;i<48;i++){const g=i/48*Math.PI*2;a.push(cx+r*Math.cos(g),cy+r*Math.sin(g));}return a;}
+function forma(it){if(it.s)return it.s;const p=it.par,s=it.sub;if(!p)return null;
+  if(s==='Cantoneiras'){const A=p[0],t=p[1];return{w:A,h:A,p:[[0,0,0,A,0,A,t,t,t,t,A,0,A]]};}
+  if(s==='Abas Desiguais'){const A=p[0],B=p[1],t=p[2];return{w:A,h:B,p:[[0,0,0,A,0,A,t,t,t,t,B,0,B]]};}
+  if(s==='Barra Chata')return{w:p[0],h:p[1],p:[[0,...rect(0,0,p[0],p[1])]]};
+  if(s==='Tubo Quadrado'){const A=p[0],t=p[1];return{w:A,h:A,p:[[0,...rect(0,0,A,A)],[1,...rect(t,t,A-2*t,A-2*t)]]};}
+  if(s==='Tubo Retangular'){const A=p[0],t=p[1],C=p[2];return{w:A,h:C,p:[[0,...rect(0,0,A,C)],[1,...rect(t,t,A-2*t,C-2*t)]]};}
+  if(s==='Tubo Redondo'){const r=p[0]/2,t=p[1];return{w:2*r,h:2*r,p:[[0,...circ(r,r,r)],[1,...circ(r,r,r-t)]]};}
+  return null;}
+function svg(it){const sh=forma(it);if(!sh)return '';const pad=Math.max(sh.w,sh.h)*.05;let d='';
+  for(const pl of sh.p){d+='M'+pl[1]+' '+(sh.h-pl[2]);for(let i=3;i<pl.length;i+=2)d+='L'+pl[i]+' '+(sh.h-pl[i+1]);d+='Z';}
+  return `<svg viewBox="${-pad} ${-pad} ${sh.w+2*pad} ${sh.h+2*pad}" xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill="#4a4f55" fill-rule="evenodd"/></svg>`;}
+
+let IT=[],EMP='',carregado=false;const S={q:'',ln:'',cl:'',cj:false,sel:new Set()};
+const FILA=new Map();let tS=null,salvando=false;
+function st(t,ruim){const e=$('#st');if(e){e.textContent=t||'';e.style.color=ruim?'var(--bad)':'var(--muted)';}}
+function marca(cods,campos){cods.forEach(c=>{const a=FILA.get(c)||{cod:c};Object.assign(a,campos);FILA.set(c,a);const it=IT.find(i=>i.cod===c);if(it)Object.assign(it,campos);});clearTimeout(tS);tS=setTimeout(salva,500);st('Salvando…');}
+async function salva(){if(salvando||!FILA.size)return;salvando=true;const L=[...FILA.values()];FILA.clear();let ok=true;
+  try{await rpc('pfc_abc_marcar',{p_token:TK,p_itens:L});}catch(_){ok=false;L.forEach(x=>FILA.set(x.cod,Object.assign(FILA.get(x.cod)||{},x)));}
+  salvando=false;st(ok?'✓ Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'⚠ Não salvou. Vamos tentar de novo.',!ok);
+  if(!ok){clearTimeout(tS);tS=setTimeout(salva,4000);}else if(FILA.size)salva();}
+
+function lista(){const q=S.q.trim().toLowerCase().replace(/[\s\-.]/g,'');return IT.filter(i=>(!S.ln||i.ln===S.ln)&&(!S.cj||i.cr)&&
+  (!S.cl||(S.cl==='D'?i.descont:S.cl==='-'?!i.classe:i.classe===S.cl))&&(!q||(i.cod+' '+i.ln+' '+(i.d||'')).toLowerCase().replace(/[\s\-.]/g,'').includes(q)));}
+function kpis(){const c=k=>IT.filter(i=>i.classe===k).length,d=IT.filter(i=>i.descont).length,sc=IT.filter(i=>!i.classe).length;
+  const k=(v,l,cor)=>`<div class="k"${cor?` style="border-color:${cor}"`:''}><b>${v}</b><span>${l}</span></div>`;
+  return `<div class="ks">${k(IT.length,'perfis no catálogo')}${k(c('A'),'classe A','var(--ok)')}${k(c('B'),'classe B','var(--accent)')}${k(c('C'),'classe C','var(--warn)')}${k(sc,'sem classe')}${k(d,'descontinuados','var(--bad)')}</div>`;}
+function filtros(){const lns=[...new Set(IT.map(i=>i.ln))];const ch=(v,l)=>`<button class="btn chip${S.cl===v?' on':''}" type="button" data-cl="${v}">${l}</button>`;
+  return `<div class="bar"><input type="search" id="q" placeholder="Buscar por código ou linha" value="${h(S.q)}">
+   <select id="ln" aria-label="Linha"><option value="">Todas as linhas</option>${lns.map(l=>`<option${S.ln===l?' selected':''}>${h(l)}</option>`).join('')}</select>
+   <span class="chips">${ch('','Todas')}${ch('A','A')}${ch('B','B')}${ch('C','C')}${ch('-','Sem classe')}${ch('D','Só descontinuados')}</span>
+   <label class="nota tg"><input type="checkbox" id="cj" ${S.cj?'checked':''}> só Cerejeira Real</label></div>
+   <div class="bar"><button class="btn pri" type="button" id="pdf">📄 PDF dos descontinuados</button><button class="btn" type="button" id="xls">⬇ Excel</button><span class="nota" id="st" role="status"></span></div>`;}
+function lote(L){const k=S.sel.size,d=k?'':'disabled',todos=L.length&&L.every(i=>S.sel.has(i.cod));
+  return `<div class="lote"><label class="nota tg"><input type="checkbox" id="all" ${todos?'checked':''}> selecionar todos da lista</label><b>${k} selecionado${k===1?'':'s'}</b><span class="nota">Marcar como:</span>
+   <button class="btn" type="button" data-lt="A" ${d}>A</button><button class="btn" type="button" data-lt="B" ${d}>B</button><button class="btn" type="button" data-lt="C" ${d}>C</button><button class="btn" type="button" data-lt="" ${d}>Tirar classe</button>
+   <button class="btn" type="button" data-lt="D1" ${d}>Descontinuar</button><button class="btn" type="button" data-lt="D0" ${d}>Manter (tirar descontinuado)</button></div>`;}
+function linha(i){const c=h(i.cod),g=svg(i);
+  return `<div class="row${i.descont?' dc':''}"><div><input type="checkbox" class="sel" data-sel="${c}" ${S.sel.has(i.cod)?'checked':''} aria-label="Selecionar ${c}"></div>
+   <div>${g?`<button type="button" class="ph" data-z="${c}" aria-label="Ampliar desenho">${g}</button>`:'<div class="ph vz">Desenho em breve</div>'}</div>
+   <div><div class="cod">${c}</div><div>${h(i.d||i.ln)}</div>${i.cr?'<span class="cj">Cerejeira Real</span>':''}</div>
+   <div class="num"><span class="nota">Peso</span><b>${i.k?h(String(i.k).replace('.',','))+' kg/m':'—'}</b></div>
+   <div class="cs">${['A','B','C'].map(k=>`<button type="button" class="c ${k}${i.classe===k?' on':''}" data-c="${c}" data-v="${k}" aria-pressed="${i.classe===k}">${k}</button>`).join('')}<button type="button" class="c D${i.descont?' on':''}" data-d="${c}" aria-pressed="${!!i.descont}">${i.descont?'Descontinuado':'Descontinuar'}</button></div></div>`;}
+function tabela(){const L=lista();if(!L.length)return lote(L)+'<p class="nota" style="padding:24px 0">Nenhum perfil com esses filtros.</p>';
+  let last=null,out=lote(L);const cnt={};L.forEach(i=>cnt[i.ln]=(cnt[i.ln]||0)+1);
+  L.forEach(i=>{if(i.ln!==last){out+=`<div class="grp"><b>${h(i.ln)}</b><span>${cnt[i.ln]} perfis</span></div>`;last=i.ln;}out+=linha(i);});return out;}
+function pinta(){app.innerHTML=`<h2>🏷 Classe ABC e perfis descontinuados</h2><p class="nota" style="margin:0">Base: catálogo de perfis da ${h(EMP)}. Marque a classe de cada perfil (A, B ou C) e os que vão ser descontinuados. Tudo fica salvo na plataforma para a equipe.</p>`+kpis()+filtros()+`<div id="tab">${tabela()}</div>`;liga();}
+function pintaTab(){const y=scrollY;$('#tab').innerHTML=tabela();scrollTo(0,y);const k=$('.ks');if(k){const d=document.createElement('div');d.innerHTML=kpis();k.replaceWith(d.firstElementChild);}}
+function liga(){
+  $('#q').oninput=e=>{S.q=e.target.value;pintaTab();};$('#ln').onchange=e=>{S.ln=e.target.value;pintaTab();};$('#cj').onchange=e=>{S.cj=e.target.checked;pintaTab();};
+  document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{S.cl=b.dataset.cl;document.querySelectorAll('[data-cl]').forEach(x=>x.classList.toggle('on',x===b));pintaTab();});
+  $('#pdf').onclick=pdf;$('#xls').onclick=excel;}
+app.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-d],[data-lt],[data-z]');if(!t)return;
+  if(t.dataset.c){const it=IT.find(i=>i.cod===t.dataset.c);marca([it.cod],{classe:it.classe===t.dataset.v?'':t.dataset.v});pintaTab();}
+  else if(t.dataset.d){const it=IT.find(i=>i.cod===t.dataset.d);marca([it.cod],{descont:!it.descont});pintaTab();}
+  else if(t.dataset.lt!==undefined&&t.hasAttribute('data-lt')){const v=t.dataset.lt,L=[...S.sel];if(!L.length)return;
+    if(v==='D1'||v==='D0')marca(L,{descont:v==='D1'});else marca(L,{classe:v});S.sel.clear();pintaTab();}
+  else if(t.dataset.z){const it=IT.find(i=>i.cod===t.dataset.z);const z=document.createElement('div');z.id='zoom';z.innerHTML=`<div>${svg(it)}</div>`;z.onclick=()=>z.remove();document.body.appendChild(z);}});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.sel){t.checked?S.sel.add(t.dataset.sel):S.sel.delete(t.dataset.sel);pintaTab();}
+  else if(t.id==='all'){const L=lista();L.forEach(i=>t.checked?S.sel.add(i.cod):S.sel.delete(i.cod));pintaTab();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('#zoom');if(z)z.remove();}});
+
+/* ---- Excel e PDF ---- */
+function js(src,ok){return ok()?Promise.resolve():new Promise((r,n)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=n;document.head.appendChild(s);});}
+async function excel(){try{await js('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>window.XLSX);}catch(_){st('O gerador de Excel não carregou.',true);return;}
+  const L=lista(),rows=[['Classe ABC e perfis descontinuados · '+EMP],['Gerado em '+new Date().toLocaleString('pt-BR')+' · segue os filtros da tela'],[],['Linha','Código','Peso (kg/m)','Cerejeira Real','Classe','Descontinuado'],
+   ...L.map(i=>[i.ln,i.cod,i.k?+i.k:null,i.cr?'Sim':'',i.classe||'',i.descont?'Sim':''])];
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:26},{wch:16},{wch:12},{wch:14},{wch:8},{wch:14}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Classe ABC');
+  XLSX.writeFile(wb,'Classe_ABC_'+EMP.replace(/\s+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.xlsx');}
+function png(it){const g=svg(it);if(!g)return Promise.resolve(null);return new Promise(r=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=300;c.height=200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,300,200);
+  const s=Math.min(280/im.width,180/im.height);x.drawImage(im,(300-im.width*s)/2,(200-im.height*s)/2,im.width*s,im.height*s);r(c.toDataURL('image/jpeg',.85));};im.onerror=()=>r(null);
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(g.replace('<svg ','<svg width="600" height="400" '));});}
+async function pdf(){const D=IT.filter(i=>i.descont);if(!D.length){st('Nenhum perfil marcado como descontinuado.',true);return;}
+  const bt=$('#pdf');bt.disabled=true;st('Gerando o PDF…');
+  try{await js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf);const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=12;let y=M,pg=1;
+   const foot=()=>{doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(120);doc.text('Desenvolvido por FC Consultoria em Esquadria · fc-consultoria.github.io',M,H-6);doc.text('Página '+pg,W-M,H-6,{align:'right'});};
+   doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(22,48,46);doc.text('Perfis descontinuados · '+EMP,M,y+4);y+=9;
+   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text(D.length+' perfis · gerado em '+new Date().toLocaleString('pt-BR'),M,y);y+=6;
+   const head=()=>{doc.setFillColor(15,110,106);doc.rect(M,y,W-2*M,8,'F');doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(255);
+     doc.text('Desenho 2D',M+2,y+5.3);doc.text('Código',M+50,y+5.3);doc.text('Linha',M+85,y+5.3);doc.text('Peso',M+150,y+5.3);doc.text('Classe',W-M-2,y+5.3,{align:'right'});y+=8;};head();
+   for(const i of D){if(y+30>H-12){foot();doc.addPage();pg++;y=M;head();}const im=await png(i);if(im)doc.addImage(im,'JPEG',M+2,y+2,42,28);
+     doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(22,48,46);doc.text(i.cod,M+50,y+15);doc.setFont('helvetica','normal');doc.setFontSize(9);
+     doc.text(doc.splitTextToSize(i.ln+(i.cr?' · Cerejeira Real':''),60),M+85,y+15);doc.text(i.k?String(i.k).replace('.',',')+' kg/m':'—',M+150,y+15);doc.text(i.classe||'—',W-M-2,y+15,{align:'right'});
+     doc.setDrawColor(220);doc.line(M,y+31,W-M,y+31);y+=32;}
+   foot();doc.save('Perfis_descontinuados_'+EMP.replace(/\s+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.pdf');st('✓ PDF gerado.');}
+  catch(e){st('Não foi possível gerar o PDF.',true);}finally{bt.disabled=false;}}
+
+/* ---- início ---- */
+(async()=>{if(!TK){app.innerHTML='<p class="msg">🔒 Entre na Plataforma FC 3D para abrir a Classe ABC.</p>';return;}
+  try{const s=await rpc('pfc_sessao',{p_token:TK});EMP=s.empresa_nome||'';const b=BASE[s.empresa];
+    if(!b){app.innerHTML='<p class="msg">A Classe ABC ainda não foi ligada para esta empresa.</p>';return;}
+    const [cat,ab]=await Promise.all([fetch(b).then(r=>r.json()),rpc('pfc_abc_ler',{p_token:TK})]);
+    const M={};(ab.itens||[]).forEach(x=>M[x.cod]=x);
+    IT=cat.map(i=>Object.assign({},i,{cod:String(i.c).replace(/\s+-\s*|\s*-\s+/g,' ').trim(),ln:i.l,classe:(M[i.c]&&M[i.c].classe)||'',descont:!!(M[i.c]&&M[i.c].descont)}));
+    IT.forEach(i=>{const m=M[i.cod];if(m){i.classe=m.classe||'';i.descont=!!m.descont;}});
+    carregado=true;pinta();}
+  catch(e){app.innerHTML=`<p class="msg">${h(e.message||'Não foi possível abrir agora.')}</p>`;}})();
+})();
+</script>
+</body>
+</html>
