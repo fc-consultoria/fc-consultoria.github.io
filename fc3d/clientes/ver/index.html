@@ -25,7 +25,7 @@
     sessionStorage.setItem('pfc-aba-nome',d.empresa_nome.replace(/^Teste FC · /,'')+(d.papel==='gestor'?' (Gestor)':' (Colaborador)'));
     if(ab){sessionStorage.setItem('pfc-aba-ab',d.token);sessionStorage.removeItem('pfc-token');}else{sessionStorage.removeItem('pfc-aba-ab');sessionStorage.setItem('pfc-token',d.token);}
     ['pfc-papel','pfc-apres','pfc-apres-ativo'].forEach(k=>sessionStorage.removeItem(k));
-    location.replace('../');
+    location.replace('../?v='+Date.now());/* 06/12/2026: sempre a versão nova da plataforma, sem cache do navegador */
   }catch(_){erro('Sem conexão. Confira a internet e tente de novo.');}
 })();
 </script>
