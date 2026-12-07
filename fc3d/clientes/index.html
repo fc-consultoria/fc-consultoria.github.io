@@ -257,6 +257,17 @@ a.card:hover{border-color:var(--teal);transform:translateY(-1px)}
         <li id="liAmb" hidden></li>
       </ul>
     </div>
+<script>/* Link da FELD (?e=feld): tela de entrada voltada a distribuidor, só com o que a FELD tem */
+(function(){try{if((new URLSearchParams(location.search).get('e')||'').toLowerCase()!=='feld')return;window.ENT_FELD=1;
+ var ar=document.querySelector('#entrada .ent-arte');if(!ar)return;
+ ar.querySelector('.marca').innerHTML='<img src="/fc3d/clientes/feld-catalogo/logo-feld.png" alt="FELD Perfis de Alumínio" style="height:40px;width:auto;background:#fff;border-radius:8px;padding:4px 8px">FELD · Plataforma FC 3D';
+ ar.querySelector('h1').innerHTML='Seu catálogo de perfis vendendo em <em>3D</em>.';
+ ar.querySelector('.sub').textContent='Plataforma exclusiva da FELD Perfis de Alumínio: vendas, compras e gestão do distribuidor num só lugar.';
+ ar.querySelector('ul').innerHTML='<li><b>▤</b>Catálogo 3D · perfis, acessórios e máquinas da FELD, com código e peso</li><li><b>🪟</b>Tipologias · linhas Otimiza e Ladore em 3D para apresentar ao serralheiro</li><li><b>📊</b>Classe ABC · o que gira no catálogo e o que pode sair, em PDF e Excel</li><li><b>👥</b>Equipe por setor · Gestor, Colaborador e Compras, cada um com o seu acesso</li>';
+ var su=document.getElementById('entSub');if(su)su.textContent='Entre com o telefone (ou login) e o código que a FC enviou para você.';
+ document.title='FELD · Plataforma FC 3D';
+}catch(e){}})();
+</script>
     <div class="wm">© FC Consultoria em Esquadria · uso exclusivo</div>
     <svg class="fundo" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="10" width="180" height="180" rx="4"/><line x1="100" y1="10" x2="100" y2="190"/><rect x="22" y="22" width="70" height="156"/><rect x="108" y="22" width="70" height="156"/></svg>
   </div>
@@ -510,7 +521,7 @@ async function rpc(fn,args){const r=await sb.rpc(fn,args);if(r.error)throw new E
 
 let modoFC=false;
 $('#entTroca').onclick=()=>{modoFC=!modoFC;$('#campoLogin').hidden=modoFC;$('#lbCod').textContent=modoFC?'Senha da FC':'Senha';
-  $('#entTit').textContent=modoFC?'Acesso FC':'Entrar';$('#entSub').textContent=modoFC?'Entrada da FC Consultoria para acompanhar e conferir a plataforma.':'Entre com o mesmo telefone (ou login) e senha que você usa no portal da sua empresa.';
+  $('#entTit').textContent=modoFC?'Acesso FC':'Entrar';$('#entSub').textContent=modoFC?'Entrada da FC Consultoria para acompanhar e conferir a plataforma.':(window.ENT_FELD?'Entre com o telefone (ou login) e o código que a FC enviou para você.':'Entre com o mesmo telefone (ou login) e senha que você usa no portal da sua empresa.');
   $('#entTroca').textContent=modoFC?'Entrar como empresa':'Acesso FC';$('#entMsg').textContent='';$('#inCod').value='';(modoFC?$('#inCod'):$('#inLogin')).focus();};
 
 $('#entForm').addEventListener('submit',async e=>{
