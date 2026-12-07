@@ -257,7 +257,7 @@ $('#fLogin').onsubmit=async e=>{e.preventDefault();const btn=$('#lgBtn');btn.dis
   try{
     let r;
     if(ROLE==='fc'){if(lg.toLowerCase()!=='matriz')throw new Error('Login ou senha incorretos');r=await rpc('fc3d_login_matriz',{p_senha:cd});}
-    else r=await rpc('fc3d_login',{p_login:lg,p_codigo:cd});
+    else r=await rpc('fc3d_login',{p_login:lg,p_codigo:cd,p_plat:PLAT||null});
     if(r&&r.erro)throw new Error(r.erro);
     $('#lgCod').value='';
     if(r.definir_senha){PEND=r;$('#fLogin').hidden=true;$('#fSenha').hidden=false;$('#nsA').focus();return}
@@ -276,6 +276,22 @@ $('#fSenha').onsubmit=async e=>{e.preventDefault();const btn=$('#nsBtn');$('#nsE
   }catch(err){$('#nsErr').textContent=err.message}finally{btn.disabled=false}};
 function sair(msg){if(SES)sb.rpc('fc3d_sair',{p_token:SES.token});SES=null;D=null;ls.del('fc3d.ses');$('#vApp').hidden=true;$('#vLogin').hidden=false;if(msg)$('#lgErr').textContent=msg;}
 $('#btSair').onclick=()=>sair();
+/* ===================== PLATAFORMA PRÓPRIA DE CADA EMPRESA (06/12/2026) =====================
+   ?p=código abre a entrada só daquela empresa (ex.: Otimizza e Ladore separadas). O login vale só nela. */
+const QP=new URLSearchParams(location.search);
+let PLAT=(QP.get('p')||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+async function marcaPlat(){
+  $$('.rc[data-r="fc"],.rc[data-r="arquiteto"]').forEach(b=>b.hidden=true);
+  try{const r=await rpc('fc3d_plat_info',{p_cod:PLAT});
+    if(r.erro){PLAT='';$$('.rc').forEach(b=>b.hidden=false);return}
+    document.title=r.titulo;
+    const L=$('.lg-l');if(L)L.innerHTML=`<div class="brand"><div class="bdg">${esc(r.sigla||'')}</div><div><b>${esc(r.titulo)}</b><small>Tecnologia FC Consultoria em Esquadria</small></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px"><span class="eb" style="color:#C9AE82">Acesso exclusivo da empresa</span>
+      <h1>Entre com o seu login.</h1><p>Esta entrada é só desta plataforma. Cada linha tem o seu próprio acesso.</p></div>
+      <div class="art" aria-hidden="true"><div class="d1"><i></i></div><div class="d2"><i></i><i></i></div></div>
+      ${r.ativo?'':'<p style="font-size:13px;color:#F2C58A;margin:0">Plataforma em pausa no momento. Fale com a FC Consultoria.</p>'}`;
+  }catch(_){}
+}
 /* ===================== CADASTRO PELO LINK (convite) ===================== */
 const CONV=(new URLSearchParams(location.search).get('convite')||'').trim().toUpperCase();
 function marcaConvite(r){
@@ -564,6 +580,7 @@ function vEmpresas(m){
   <div class="empc">${EMPS.map(e=>`<button type="button" data-emp="${esc(e.id)}" class="${e.id===EMP?'on':''}"><span class="row" style="justify-content:space-between;width:100%"><span class="row"><span class="bdg" style="background:var(--ink);color:var(--bg)">${esc(e.sigla||e.nome.slice(0,2))}</span><b style="font-size:16px">${esc(e.nome)}</b></span><span class="chip ${e.ativo?'c-aprovado':'c-ajuste'}">${e.ativo?'Ativa':'Pausada'}</span></span>
      <span class="row">${(e.linhas||[]).map(l=>`<span class="chip" style="${l.exclusiva?'background:var(--ink);color:var(--bg)':'border:1px solid var(--line)'}">${esc(l.nome)}</span>`).join('')}</span>
      <span class="mute" style="font-size:13px">Etapa ${e.etapa} de 3 · ${e.acessos} acesso(s) ativo(s)${e.revisar?` · ${e.revisar} entrega(s) em revisão`:''}${e.msgs?` · ${e.msgs} mensagem(ns) do cliente na semana`:''}</span>
+     ${e.plat_cod?`<span class="mono" style="font-size:12px;word-break:break-all">Link da plataforma: https://fc-consultoria.github.io/fc3d/?p=${esc(e.plat_cod)}</span>`:''}
      <span class="mute" style="font-size:13px">Contrato: ${e.contrato&&e.contrato.valor?'R$ '+esc(e.contrato.valor)+(e.contrato.modalidade?' · '+esc(e.contrato.modalidade):''):'a definir'}</span></button>`).join('')}</div>
   <section class="darkc"><span class="eb">Linhas exclusivas</span><p style="font-size:14px;color:#B9B6AF">Cada empresa só enxerga os próprios dados, entregas, anexos e linhas. As linhas e tipologias próprias de um cliente nunca aparecem para outra empresa licenciada.</p></section>
   <section class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -634,7 +651,8 @@ setInterval(async()=>{
 },25000);
 
 /* ---------- início ---------- */
-if(CONV){abreConvite()}else if(SES&&SES.token){iniciar().catch(e=>sair(e.message))}else{$('#vLogin').hidden=false}
+if(CONV){abreConvite()}else{if(PLAT){marcaPlat();if(SES&&!SES.matriz&&SES.plat!==PLAT){ls.del('fc3d.ses');SES=null}}
+  if(SES&&SES.token){iniciar().catch(e=>sair(e.message))}else{$('#vLogin').hidden=false}}
 })();
 </script>
 </body>
