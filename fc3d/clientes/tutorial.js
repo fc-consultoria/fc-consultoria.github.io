@@ -18,7 +18,8 @@
 
   /* 06/12/2026 · empresa com guia próprio (FELD): a chave do guia vem da empresa e do setor (Gestor, Colaborador, Compras) */
   function gk(){var P=window.PFC;if(!P)return null;var p=P.papel(),e=P.empresa&&P.empresa();
-    if(e==='feld'||e==='teste-feld'){var k='feld-'+(P.setor&&P.setor()==='compras'?'compras':p);if(GUIAS[k])return k;}return p;}
+    if(e==='feld'||e==='teste-feld'){var k='feld-'+(P.setor&&P.setor()==='compras'?'compras':p);if(GUIAS[k])return k;}
+    if(e==='perfil-tech'||e==='teste-perfil-tech'){var k2='pt-'+(P.setor&&P.setor()==='compras'?'compras':p);if(GUIAS[k2])return k2;}return p;}
   function fimFeld(){return {alvo:'#btAjuda',t:'Pronto! Agora é com você',x:'Sempre que precisar, toque em "Como funciona", no topo da tela, para ver este guia de novo. Dúvidas sobre a plataforma: fale com a FC Consultoria pelo WhatsApp.'};}
   function feldComum(){return {
     menu:{tab:'inicio',alvo:'#menu',t:'Menu do painel',x:'Por aqui você troca de tela. A tela em que você está fica sublinhada. O Catálogo 3D fica no fim do menu.'},
@@ -46,6 +47,29 @@
       {tab:'abc',alvo:'#abcBox',t:'Classe ABC e descontinuados',x:'Classifique cada perfil do catálogo da FELD em A, B ou C e marque os que vão ser descontinuados. O setor de Compras vê e edita a mesma lista. Tem PDF dos descontinuados e Excel.'},
       {tab:'ges',alvo:'#eqBox',t:'Equipe',x:'Veja quem da equipe entrou, quem está on-line, quanto tempo cada um usou e o que abriu. Escolha Hoje, 7 dias ou 30 dias no alto.'},
       {tab:'ctr',alvo:'main',t:'Contrato da plataforma',x:'O termo de uso e licença da plataforma da FELD e quem da equipe já leu as Regras de uso.'},
+      fimFeld()]};}
+  /* 10/12/2026 · guias da Perfil Tech (mesmo modelo da FELD, sem Otimiza e Ladore) */
+  function guiasPT(){var F=feldComum();
+    F.linhas={tab:'tip',alvo:'#vit',t:'Linhas de tipologias',x:'Escolha a linha: Suprema e Fachadas. A Gold e o Desenho Técnico estão em manutenção e voltam em breve. Toque em Ver para descer até a linha.'};
+    F.cat={tab:'inicio',alvo:'#menu [data-cat3d]',t:'Catálogo 3D da Perfil Tech',x:'Abre o catálogo de pedidos da Perfil Tech: tabelados, Suprema, Gold, Integrada, Fachada e as outras linhas em 3D. Busque pelo código, toque no perfil para girar em 3D, escolha a cor e monte o pedido para enviar ao vendedor.'};
+    GUIAS['pt-vendedor']={nome:'Colaborador',passos:[
+      {tab:'inicio',t:'Bem-vindo à plataforma da Perfil Tech',x:'Este é o painel do Colaborador da Perfil Tech Atacadista de Alumínios. Aqui você mostra as tipologias em 3D e consulta o catálogo de perfis da Perfil Tech no atendimento. Leva uns 2 minutos.'},
+      F.menu,F.linhas,F.sup,F.cat,F.reg,fimFeld()]};
+    GUIAS['pt-compras']={nome:'Compras',passos:[
+      {tab:'inicio',t:'Bem-vindo, setor de Compras',x:'Este é o painel de Compras da Perfil Tech Atacadista de Alumínios. Aqui ficam a Classe ABC dos perfis, as ferramentas do setor e o catálogo da Perfil Tech. Leva uns 2 minutos.'},
+      F.menu,
+      {tab:'abc',alvo:'#abcBox',t:'Classe ABC e descontinuados',x:'Todos os perfis do catálogo da Perfil Tech, separados por linha. Toque em A, B ou C para classificar cada perfil e em Descontinuar nos que vão sair de linha. Para vários de uma vez, marque a caixinha dos perfis e use a barra Marcar como. Tudo salva sozinho.'},
+      {tab:'abc',alvo:'#abcBox',t:'PDF e Excel',x:'Use os filtros por linha e por classe. O botão PDF dos descontinuados gera a lista com o desenho de cada perfil, e o Excel baixa a lista da tela.'},
+      {tab:'cen',alvo:'main .hero',t:'Ferramentas do setor',x:'Aqui vai ficar o Onde comprar, com o preço por quilo das extrusoras. Ele está bloqueado até a FC fazer o ajuste com o setor de compras para definir os parâmetros. Para agendar, toque em Falar com a FC.'},
+      F.cat,F.linhas,fimFeld()]};
+    GUIAS['pt-gestor']={nome:'Gestor',passos:[
+      {tab:'inicio',t:'Bem-vindo, Gestor da Perfil Tech',x:'Este é o painel do Gestor da Perfil Tech Atacadista de Alumínios. Você acompanha a equipe, classifica os perfis e usa as tipologias e o catálogo em 3D. Leva uns 3 minutos.'},
+      F.menu,
+      {tab:'inicio',alvo:'main .grid',t:'Cartões das ferramentas',x:'Cada cartão leva a uma ferramenta. O selo verde Disponível mostra o que já está pronto para usar.'},
+      F.linhas,F.sup,F.cat,
+      {tab:'abc',alvo:'#abcBox',t:'Classe ABC e descontinuados',x:'Classifique cada perfil do catálogo da Perfil Tech em A, B ou C e marque os que vão ser descontinuados. O setor de Compras vê e edita a mesma lista. Tem PDF dos descontinuados e Excel.'},
+      {tab:'ges',alvo:'#eqBox',t:'Equipe',x:'Veja quem da equipe entrou, quem está on-line, quanto tempo cada um usou e o que abriu. Escolha Hoje, 7 dias ou 30 dias no alto.'},
+      {tab:'ctr',alvo:'main',t:'Contrato da plataforma',x:'O termo de uso e licença da plataforma da Perfil Tech e quem da equipe já leu as Regras de uso.'},
       fimFeld()]};}
   /* ============ GUIAS POR PAINEL ============ */
   var GUIAS={
@@ -272,6 +296,7 @@
   }
 
   try{guiasFeld();}catch(_){}
+  try{guiasPT();}catch(_){}
   function chave(){var P=window.PFC;return 'pfc-tut-visto-'+papelAt+'-'+((P&&P.nome())||'');}
   function abrir(op){
     op=op||{};papelAt=window.PFC&&gk();guia=GUIAS[papelAt];if(!guia)return;

@@ -190,7 +190,7 @@
     o.addEventListener('input',e=>{const t=e.target;if(t.dataset.qi!=null){CART[+t.dataset.qi].q=Math.max(1,parseInt(t.value)||1);ls.set(K,CART);fabs();marca();}if(t.id==='ljObs')obs=t.value;});}
   /* ---------- PDF da cotação (sem preço) ---------- */
   /* só no catálogo da FELD (não mistura com Guaporé / Casas Bandeirantes) */
-  const PDFON=()=>!!window.FELD_ON;
+  const PDFON=()=>!!(window.FELD_ON||window.PT_ON);/* 10/12/2026: Perfil Tech também */
   let ULT=null,JSP=null;
   function jsp(){if(window.jspdf)return Promise.resolve();if(JSP)return JSP;JSP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=()=>{JSP=null;no();};document.head.appendChild(sc);});return JSP;}
   async function pdfCot(btn,itens,num,ob){if(!itens||!itens.length){tt('A cotação está vazia.');return;}

@@ -40,7 +40,7 @@ h2{margin:0 0 4px;font-size:22px}.nota{color:var(--muted);font-size:13.5px}
    Dados: pfc_abc_ler / pfc_abc_marcar (presos à empresa do login). © FC Consultoria em Esquadria. */
 (function(){
 const API='https://pawwncmfadzxfahfvhry.supabase.co/rest/v1/rpc/',KEY='sb_publishable_b0kGoqo85joo3Vb8Xllxhw_VemwaLMs';
-const BASE={feld:'feld-catalogo/data.json'};
+const BASE={feld:'feld-catalogo/data.json','teste-feld':'feld-catalogo/data.json','perfil-tech':'perfiltech-catalogo/data.json','teste-perfil-tech':'perfiltech-catalogo/data.json'};
 const $=s=>document.querySelector(s),app=$('#app');
 const h=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let TK=null;try{TK=localStorage.getItem('pfc-token');}catch(_){}
