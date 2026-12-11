@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;color:#1b1b1b;border-bot
 <header>
  <div class="hd">
   <img id="logo" alt="Perfil Tech Atacadista de Alumínios" src="logo-perfiltech.png">
-  <div class="tt cd">Catálogo 3D de Pedidos<small>Perfis · Tabelados · Suprema · Gold · Integrada · Fachada</small></div>
+  <div class="tt cd">Catálogo 3D de Pedidos<small>Catálogo Perfis 2026 · Perfil Tech</small></div>
   <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar código ou linha" autocomplete="off"></label>
   <button class="cartb" id="conta" style="background:#262626">Entrar · Cadastrar</button>
   <button class="cartb" id="openCart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Pedido <b id="cnt">0</b></button>
@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;color:#1b1b1b;border-bot
 .vw .ph{position:absolute;inset:0;display:none;place-items:center;background:#fff}.vw .ph img{max-width:92%;max-height:92%;object-fit:contain}
 .md.acc .vw .ph{display:grid}.md.acc .hint,.md.acc .vbtn,.md.acc .wm{display:none}
 .add:disabled{background:#bdbdbd;cursor:not-allowed}
-.tag.sc{background:#6b6b6b}.pv .nd{font:600 12px/1.3 Barlow,Arial;color:#8a8a8a;text-align:center;padding:0 8px}
+.tag.sc{background:#6b6b6b}.tag.sc.mx{background:#1d1d1d}.pv .nd{font:600 12px/1.3 Barlow,Arial;color:#8a8a8a;text-align:center;padding:0 8px}
 .chip.cj{border-color:#8b4a2c}.chip.cj.on{background:#8b4a2c}
 </style>
 <nav class="lines"><div class="grp" id="grp" hidden><button class="on" data-g="perfis">Perfis em 3D</button></div><div class="lw" id="lines"></div></nav>
@@ -271,8 +271,8 @@ footer b{color:#fff}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('pt3d_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pt3d_'+k,JSON.stringify(v))}catch(e){}}};
-const ORDER=['Tabelados','Arremates e Soleiras','Contramarco','Linha 25','Linha 42','Linha Suprema','Linha Gold','Linha Integrada','Veneziana','Portões, Gradil, Corrimão e Brise','Lambril','Fachada'];
-const CORES=[['Natural','#c8ccd1'],['Branco','#efefec'],['Preto','#2b2b2d'],['Bronze','#5b4535']];
+const ORDER=['Tabelados','Arremates e Soleiras','Contra Marco','Linha 25','Linha 42','Suprema','Gold','Integrada','Veneziana','Portões / Gradil / Corrimão / Brise','Lambril','Fachada'];
+const CORES=[['Cor a combinar','#c8ccd1']/* 11/12/2026: o catálogo da Perfil Tech não traz cores; a cor é combinada com o vendedor */];
 let A=[],G='perfis',D=[],line='Todos',onlyCJ=false,q='',cur=null,cart=LS.get('cart',[]),vend=LS.get('vend',[{n:'Atendimento Perfil Tech',t:'6139740333'}]),hist=LS.get('hist',[]);
 
 // ----- formas -----
@@ -305,7 +305,7 @@ function drawGrid(){if(G!=='perfis'){const L=listA();$('#ttl').textContent=q?'Bu
   $('#ttl').textContent=onlyCJ?'Cerejeira Real · pronta entrega':(q?'Busca: '+q:line==='Todos'?'Todos os perfis':line);
   $('#sub').textContent=L.length+(L.length===1?' perfil':' perfis')+' · toque para ver em 3D e pedir';
   setTimeout(watchThumbs,0);
-  $('#grid').innerHTML=L.length?L.map(it=>`<button class="it" data-c="${esc(it.c)}"><div class="pv" data-t="${esc(it.c)}">${svgOf(it)}<img class="t3" alt=""></div><span class="c cd">${esc(it.c)}</span><div class="m"><span>${esc(it.l)}</span><b>${it.k?esc(it.k.replace('.',','))+' kg/m':''}</b></div><div class="crs">${corList(it).map(c=>`<i style="background:${c[1]}" title="${esc(c[0])}"></i>`).join('')}<small>${corList(it).length>1?corList(it).length+' cores':esc(corList(it)[0][0])}</small></div>${it.cr?'<span class="tag">Cerejeira Real</span>':''}${it.sc?'<span class="tag sc">Sob consulta</span>':''}${aplOf(it).length?'<span class="tag ap">Aplicação</span>':''}${it.g==='Ladore'?'<span class="tag lad">Ladore</span>':it.g==='Otimizza'?'<span class="tag oti">Otimizza</span>':''}</button>`).join(''):'<p class="empty">Nenhum perfil encontrado. Confira o código ou limpe a busca.</p>'}
+  $('#grid').innerHTML=L.length?L.map(it=>`<button class="it" data-c="${esc(it.c)}"><div class="pv" data-t="${esc(it.c)}">${svgOf(it)}<img class="t3" alt=""></div><span class="c cd">${esc(it.c)}</span><div class="m"><span>${esc(it.l)}</span><b>${it.k?esc(it.k.replace('.',','))+' kg/m':''}</b></div><div class="crs">${corList(it).map(c=>`<i style="background:${c[1]}" title="${esc(c[0])}"></i>`).join('')}<small>${corList(it).length>1?corList(it).length+' cores':esc(corList(it)[0][0])}</small></div>${it.cr?'<span class="tag">Cerejeira Real</span>':''}${it.st?`<span class="tag sc${it.st==='MIX'?' mx':''}">${esc(it.st)}</span>`:''}${aplOf(it).length?'<span class="tag ap">Aplicação</span>':''}${it.g==='Ladore'?'<span class="tag lad">Ladore</span>':it.g==='Otimizza'?'<span class="tag oti">Otimizza</span>':''}</button>`).join(''):'<p class="empty">Nenhum perfil encontrado. Confira o código ou limpe a busca.</p>'}
 
 // ----- 3D -----
 let R3,scene,cam,mesh,mat,rx=-.3,ry=.5,dist=1,auto=true,hov=false,t0=0;
@@ -368,11 +368,11 @@ function build3(it,color){if(!R3)init3();if(mesh){scene.remove(mesh);mesh.geomet
 function corList(it){if(it.cor)return[[it.cor,it.cor==='Preto'?'#2b2b2d':'#c8ccd1']];if(it.epdm)return[['Preto (EPDM)','#1d1d1d']];const c=[...CORES];if(it.cr)c.unshift(['Cerejeira Real','#8b4a2c']);return c}
 function open(code){cur=D.find(i=>i.c===code);if(!cur)return;const it=cur,sh=shapeOf(it);
   $('#mc').textContent=it.c;$('#ml').textContent=it.l+(it.d?' · '+it.d:'');
-  const dm=it.dim||[];const mtx=it.dia?`Ø ${fmt(dm[0])} mm`:sh?`${dm[0]!=null?fmt(dm[0]):'≈'+fmt(sh.w)} × ${dm[1]!=null?fmt(dm[1]):'≈'+fmt(sh.h)} mm`:'—';
+  const dm=it.dim||[];const mtx=it.dia?`Ø ${fmt(dm[0])} mm`:(dm[0]!=null||dm[1]!=null)?`${dm[0]!=null?fmt(dm[0]):'—'} × ${dm[1]!=null?fmt(dm[1]):'—'} mm`:'conforme o desenho do catálogo';/* 11/12/2026: só as cotas do catálogo da Perfil Tech */
   const rows=[['Peso',it.k?it.k.replace('.',',')+' kg/m':'consultar'],['Medidas',mtx+(it.esp?' · parede '+fmt(it.esp)+' mm':'')],['Catálogo',it.g+(it.pg?' · pág. '+it.pg:'')]];
-  if(it.par&&it.sub)rows.splice(2,0,['Tipo',it.sub]);
+  if(it.par&&it.sub)rows.splice(2,0,['Tipo',it.subn||it.sub]);
   if(it.cr)rows.push(['Disponível','Cerejeira Real a pronta entrega']);
-  rows.push(['Disponibilidade',it.sc?'Sob consulta':'Consulte o vendedor']);
+  rows.push(['Status',it.st||'—']);
   $('#mk').innerHTML=rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
   $('#fCor').previousSibling.textContent='Cor';if(mesh)mesh.visible=true;$('#ph').innerHTML='';
   const cs=corList(it);$('#fCor').innerHTML=cs.map(c=>`<option>${esc(c[0])}</option>`).join('');$('#fCor').value=(onlyCJ&&it.cr)?'Cerejeira Real':cs[it.cr?1:0][0];
@@ -411,8 +411,8 @@ function openCart(){drawCart();drawVend();$('#dr').classList.add('on');$('#ov').
 
 // ----- Aplicação (base da Plataforma FC 3D · Suprema liberada, Gold em conferência) -----
 let AP=null;const apKey=c=>String(c||'').toUpperCase().trim().replace(/\s+/g,'-');
-function aplOf(it){if(!AP||!it||it.g==='Ladore'||it.g==='Otimizza')return[];return AP.perfis[apKey(it.c)]||[]}
-const isGold=it=>it&&(it.l==='Linha Gold'||/^LG[\s-]/.test(it.c));
+function aplOf(it){if(!AP||!it||it.g==='Ladore'||it.g==='Otimizza')return[];return AP.perfis[apKey(it.ap||it.c)]||[]}/* NG (Goldtech) = LG (Gold) */
+const isGold=it=>it&&(it.l==='Linha Gold'||it.l==='Gold'||/^(LG|NG)[\s-]/.test(it.c));
 function aplBtn(it){const b=$('#aplB');const u=aplOf(it);
   if(u.length){b.hidden=false;b.className='aplb';b.textContent='🧩 Ver a aplicação · '+u.length+(u.length>1?' tipologias':' tipologia');b.onclick=()=>aplOpen(it,u[0].m)}
   else if(isGold(it)){b.hidden=false;b.className='aplb lk';b.textContent='🔒 Aplicação Linha Gold · em conferência';b.onclick=null}
@@ -450,7 +450,7 @@ function aplLabel(){const st=$('#aplSt'),W=st.clientWidth,H=st.clientHeight,lb=$
   if(!best){lb.style.display='none';ln.style.display='none';return}lb.style.display='';ln.style.display='';const x=(best.x+1)/2*W,y=(1-best.y)/2*H,lx=Math.min(W-60,Math.max(60,x<W/2?x+130:x-130)),ly=Math.max(60,y-80);
   lb.style.left=lx+'px';lb.style.top=ly+'px';ln.setAttribute('x1',lx);ln.setAttribute('y1',ly+12);ln.setAttribute('x2',x);ln.setAttribute('y2',y)}
 function aplList(u,key){$('#aplL').innerHTML=u.map(a=>{const m=AP.modelos[a.m];return`<button class="op" data-m="${esc(a.m)}" aria-pressed="${a.m===key}"><b>${esc(m.n)}</b><small>Linha ${esc(m.linha)} · ${esc(m.ref)}${a.pos?' · '+esc(a.pos):''}</small></button>`}).join('')}
-function aplOpen(it,key){if(typeof THREE==='undefined'||!THREE.OrbitControls){$('#fKg').textContent='Não foi possível carregar o 3D neste aparelho.';return}if(!AR)aplInit();Acode=apKey(it.c);const u=aplOf(it);
+function aplOpen(it,key){if(typeof THREE==='undefined'||!THREE.OrbitControls){$('#fKg').textContent='Não foi possível carregar o 3D neste aparelho.';return}if(!AR)aplInit();Acode=apKey(it.ap||it.c);const u=aplOf(it);
   $('#aplLb').textContent=it.c;aplList(u,key);$('#apl').classList.add('on');Aopen=true;requestAnimationFrame(()=>aplBuild(key))}
 function aplClose(){const a=$('#apl');if(a)a.classList.remove('on');Aopen=false;const t=$('#aplTp');if(t)t.style.display='none'}
 $('#aplL').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;document.querySelectorAll('#aplL .op').forEach(x=>x.setAttribute('aria-pressed',x===b));aplBuild(b.dataset.m)});
