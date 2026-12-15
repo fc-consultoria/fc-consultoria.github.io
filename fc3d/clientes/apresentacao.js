@@ -60,11 +60,12 @@ img.mini3d{max-width:88%;max-height:150px;object-fit:contain;cursor:zoom-in;tran
 [class^="ap-"][hidden]{display:none!important}
 .ap-hd.baixo{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.ap-hd.baixo div{display:none}.ap-hd.baixo .ap-v{margin-left:auto}.ap-hd.baixo .ap-g3,.ap-hd.baixo .ap-o3{display:none}
 .ap-hd.baixo button{box-shadow:0 2px 10px rgba(0,0,0,.25)}
-@media (max-width:600px){.ap-hd b{font-size:15px}.ap-hd div{display:none}.ap-hd button{padding:7px 10px;font-size:13px}.ap-dc{display:none}.ap-pv::before{display:none}.ap-pv{left:16px!important;right:16px;width:auto;top:auto!important;bottom:16px}}
+@media (max-width:600px){.ap-hd b{font-size:15px}.ap-hd{gap:5px;justify-content:space-between}.ap-hd div{display:none}.ap-hd button,.ap-hd .ap-o3{padding:8px 7px;font-size:12px;white-space:nowrap}.ap-hd .ap-g3{margin-left:0}.ap-dc{display:none}.ap-pv::before{display:none}.ap-pv{left:16px!important;right:16px;width:auto;top:auto!important;bottom:16px}}
 @media (prefers-reduced-motion:reduce){.ap-th img,.ap-c{transition:none}.ap-pv .ap-m{animation:none}}`;
 function estilo(){if(document.getElementById('apCss'))return;const s=document.createElement('style');s.id='apCss';s.textContent=css;document.head.appendChild(s);}
 const lista=()=>TIPS_().filter(t=>t.mo&&(!t.aj||(C().sessao()||{}).matriz)&&!(window.GOLD_MANUT&&t.l==='gld'&&!(C().sessao()||{}).matriz)&&(filtro==='todas'||t.g===filtro));
-const podeCompleto=()=>papel()!=='arquiteto'&&papel()!=='demo';
+/* 15/12/2026 · o demonstrativo também tem o botão Ir para o Orientativo 3D (e Ver este ponto no Orientativo 3D) */
+const podeCompleto=()=>papel()!=='arquiteto';
 function tela(){estilo();
   const L=lista(),bt=(f,n)=>`<button type="button" data-apf="${f}" aria-pressed="${filtro===f}">${n}</button>`;
   const bloco=l=>{const it=L.filter(t=>t.l===l);if(!it.length)return'';
