@@ -923,7 +923,7 @@ function famCard(p){/* 11/11/2026 · CDE (e a CDE de teste do "Ver como cliente"
 function telaInicio(){
   if(soCat())return telaSoCat();
   const p=papel(),nome=S.matriz?'FC':(S.nome||'').split(' ')[0];
-  const txt={gestor:'Acompanhe a equipe e use a plataforma para apresentar as esquadrias aos seus clientes.',vendedor:FAB()?'Mostre ao seu cliente como a esquadria é fabricada no Simulador Fábrica 3D e simule a obra com a foto do vão.':'Escolha a tipologia, monte o ambiente e apresente ao seu cliente em 3D.',arquiteto:'Veja os projetos, as plantas e as esquadrias preparadas para a sua obra.',demo:'Conheça a Fábrica 3D: veja como a esquadria é fabricada e montada, peça por peça. Comece pelo guia rápido no botão ❔.'}[p];
+  const txt={gestor:'Acompanhe a equipe e use a plataforma para apresentar as esquadrias aos seus clientes.',vendedor:FAB()?'Mostre ao seu cliente como a esquadria é fabricada no Simulador Fábrica 3D e simule a obra com a foto do vão.':'Escolha a tipologia, monte o ambiente e apresente ao seu cliente em 3D.',arquiteto:'Veja os projetos, as plantas e as esquadrias preparadas para a sua obra.',demo:'Conheça a Fábrica 3D: veja como a esquadria é fabricada e montada, peça por peça. Comece pelo guia rápido no botão ▶, no topo da tela.'}[p];
   const mods=itens().filter(m=>m.k!=='inicio'&&m.k!=='apr'&&p!=='demo');const SM=!!setMods();/* 16/11/2026 · Fábrica & CEM: só Tipologias e Catálogo 3D */
   /* 09/11/2026 · Montagem Tipologia: o cliente vê o card com cadeado (Aguardando liberação da FC); só a FC abre */
   const MTG_LOCK=!S.matriz||!!papelVer;if(!S.matriz&&licOk('mtg')&&['gestor','vendedor'].includes(p)&&!mods.some(m=>m.k==='mtg')){const mm=MENU.find(m=>m.k==='mtg');if(mm)mods.push(mm);}
