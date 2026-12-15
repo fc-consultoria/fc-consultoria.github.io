@@ -154,7 +154,7 @@
      Curto. 15/12/2026: só a Fábrica 3D e o convite para falar com a FC. */
   GUIAS.demo={nome:'Demonstrativo',curto:true,passos:[
     {tab:'inicio',t:'Bem-vindo à Plataforma FC 3D',
-     x:'Em menos de um minuto eu mostro como funciona a Fábrica 3D, a ferramenta para a sua equipe entender e explicar a esquadria.'},
+     x:'Em cerca de um minuto eu mostro como funciona a Fábrica 3D, a ferramenta para a sua equipe entender e explicar a esquadria.'},
     {tab:'inicio',alvo:'.demo-bar',t:'O seu demonstrativo de 24 horas',
      x:'Aqui aparece quanto tempo falta. Gostou? Por aqui você fala direto com a FC pelo WhatsApp.'},
     {tab:'inicio',alvo:function(){return porTexto('main .card','Fábrica 3D');},t:'Fábrica 3D',
@@ -308,7 +308,7 @@
     var d=document.createElement('div');d.id='tutBv';
     d.innerHTML='<div class="cx" role="dialog" aria-modal="true" aria-labelledby="tutBvT"><div class="ic" aria-hidden="true">▶</div>'+
       '<h2 id="tutBvT">Bem-vindo'+(nome&&pp!=='demo'?', '+nome:'')+'!</h2>'+
-      '<p>Quer ver agora como funciona a Plataforma FC 3D? '+(g.curto?'Em cerca de 1 minuto e meio':'Em poucos minutos')+', uma narração mostra cada parte da tela.</p>'+
+      '<p>Quer ver agora como funciona a Plataforma FC 3D? '+(g.curto?'Em cerca de 1 minuto':'Em poucos minutos')+', uma narração mostra cada parte da tela.</p>'+
       '<div class="bts"><button type="button" class="btn pri" id="tutBvSim">▶ Ver agora como funciona</button><button type="button" class="btn sec" id="tutBvNao">Depois</button></div>'+
       '<small>Você pode ver a qualquer hora no botão "Como funciona", no topo da tela.</small></div>';
     document.body.appendChild(d);
