@@ -319,14 +319,14 @@ a.card:hover{border-color:var(--teal);transform:translateY(-1px)}
       <div class="ent-alt"><span class="mute">Já tem cadastro?</span><button type="button" id="cadTroca">Entrar com login</button></div>
     </form>
     <form class="ent-card" id="demoForm" autocomplete="on" hidden>
-      <h2>Demonstrativo de 24 horas</h2>
-      <p class="sub mute">Conheça por <b id="demoDias">24 horas</b> a Fábrica 3D: desmonte a esquadria, veja os cortes e monte peça por peça. Funciona no celular e no tablet (no tablet fica mais prático).</p>
+      <h2>Demonstrativo de 36 horas</h2>
+      <p class="sub mute">Conheça por <b id="demoDias">36 horas</b> a Fábrica 3D: desmonte a esquadria, veja os cortes e monte peça por peça. Funciona no celular e no tablet (no tablet fica mais prático).</p>
       <label class="f" for="dNome">Seu nome</label><input class="in" id="dNome" name="name" autocomplete="name" maxlength="80">
       <label class="f" for="dZap">WhatsApp com DDD</label><input class="in" id="dZap" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(66) 9 9999-9999" maxlength="20">
       <div id="demoMsg" role="alert" style="min-height:22px;font-size:13.5px;color:#b3401a;margin:-4px 0 10px"></div>
       <button class="btn pri" style="width:100%" id="demoBt">Enviar cadastro</button>
       <div class="demo-fim" id="demoEsp" hidden></div>
-      <p class="mute" style="font-size:12.5px;margin-top:10px">Só nome e WhatsApp. O acesso é liberado em até 1 minuto e vale por 24 horas de uso (das 00h às 06h o tempo não conta). Já entrou antes? Use o mesmo WhatsApp para continuar. Funciona em um aparelho por vez. Os dados servem só para a FC Consultoria falar com você.</p>
+      <p class="mute" style="font-size:12.5px;margin-top:10px">Só nome e WhatsApp. O acesso é liberado em até 1 minuto e vale por 36 horas de uso (das 00h às 06h o tempo não conta). Já entrou antes? Use o mesmo WhatsApp para continuar. Funciona em um aparelho por vez. Os dados servem só para a FC Consultoria falar com você.</p>
       <div class="demo-fim" id="demoFim" hidden></div>
       <div class="ent-alt"><span class="mute">Já é cliente?</span><button type="button" id="demoTroca">Entrar com login</button></div>
     </form>
@@ -635,12 +635,12 @@ document.addEventListener('submit',async e=>{if(!CONV||e.target.id!=='cadForm')r
 
 /* ---------- demonstrativo (link único: ?demo=1 ou /demo/) ---------- */
 const ZAPDEMO='https://wa.me/5566999867984?text='+encodeURIComponent('Olá, FC! Testei o demonstrativo da Plataforma FC 3D e quero conhecer os planos.');
-/* 16/11/2026 · demonstrativo por link reaberto: 24 horas. 15/12/2026: só a Fábrica 3D (Visita de Obra e Catálogo 3D saíram do demonstrativo) */
+/* 16/11/2026 · demonstrativo por link reaberto. 15/12/2026: 36 horas (prazo em pfc_config.demo_horas). 15/12/2026: só a Fábrica 3D (Visita de Obra e Catálogo 3D saíram do demonstrativo) */
 let modoDemo=/[?&]demo=1/.test(location.search);
 /* 15/12/2026 · no demonstrativo, o lado esquerdo da entrada fala só da Fábrica 3D; na entrada com login volta ao texto normal */
 let arteOrig=null;
 function arteDemo(on){const ar=document.querySelector('#entrada .ent-arte'),u=ar&&ar.querySelector('ul'),sb=ar&&ar.querySelector('.sub');if(!u||!sb)return;
-  if(on){if(!arteOrig)arteOrig=[sb.innerHTML,u.innerHTML];sb.textContent='Conheça a Fábrica 3D por 24 horas.';u.innerHTML='<li><b>🏭</b>Desmontar e montar a esquadria, peça por peça</li><li><b>📐</b>Cortes com a seção real dos perfis</li><li><b>🔍</b>Ver de perto cada perfil e componente</li>';}
+  if(on){if(!arteOrig)arteOrig=[sb.innerHTML,u.innerHTML];sb.textContent='Conheça a Fábrica 3D por 36 horas.';u.innerHTML='<li><b>🏭</b>Desmontar e montar a esquadria, peça por peça</li><li><b>📐</b>Cortes com a seção real dos perfis</li><li><b>🔍</b>Ver de perto cada perfil e componente</li>';}
   else if(arteOrig){sb.innerHTML=arteOrig[0];u.innerHTML=arteOrig[1];arteOrig=null;}}
 function formDemo(on){modoDemo=on;arteDemo(on);$('#entForm').hidden=on;$('#demoForm').hidden=!on;const cf=$('#cadForm');if(cf)cf.hidden=true;}
 $('#demoTroca').onclick=()=>formDemo(false);
@@ -978,7 +978,7 @@ function vaiLinha(k){let el=document.getElementById('ln-'+k);
    Para liberar de novo para os clientes: TIP_MANUT=false (e no mostruario/index.html.enc, TIP_MANUT=false).
    19/11/2026: TIP_MANUT=false (liberadas para os clientes; só a Gold segue em manutenção). */
 var TIP_MANUT=false;
-/* 16/11/2026 · o demonstrativo de 24 h abre a Fábrica 3D (Suprema) mesmo com as tipologias em manutenção para os clientes */
+/* 16/11/2026 · o demonstrativo por link abre a Fábrica 3D (Suprema) mesmo com as tipologias em manutenção para os clientes */
 function manut(){return TIP_MANUT&&!(S&&(S.matriz||S.demo));}
 /* 14/11/2026 · Linha Gold EM MANUTENÇÃO: os cards aparecem com o aviso e ficam bloqueados para todos os acessos;
    só o Acesso FC (Matriz) abre, para ajustar. Para liberar a Gold: GOLD_MANUT=false aqui, no mostruario/index.html.enc,
@@ -1215,7 +1215,7 @@ window.PFCaprCtx={TIPS,LINHAS,h,papel:()=>papel(),sessao:()=>S,render:()=>render
 </script>
 <script src="toque.js?v=1"></script>
 <script src="apresentacao.js?v=20"></script>
-<script src="tutorial.js?v=19"></script>
+<script src="tutorial.js?v=20"></script>
 <script src="convite.js?v=5" defer></script>
 <script src="licenca.js?v=7" defer></script>
 <script src="leve.js?v=1"></script>

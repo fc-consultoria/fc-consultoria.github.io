@@ -63,7 +63,7 @@ textarea{min-height:150px;resize:vertical;font-size:14px}
  <div class="kpis" id="kpis"></div>
  <div class="atal" id="atal"></div>
  <div id="lista"><p class="mute">Carregando…</p></div>
- <section class="emp" id="demos"></section><!-- 16/11/2026 · demonstrativo de 24 h reaberto -->
+ <section class="emp" id="demos"></section><!-- 16/11/2026 · demonstrativo de 36 h reaberto -->
 </div>
 <div class="dlg" id="dlg" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 
@@ -91,7 +91,7 @@ function quando(t){if(!t)return 'nunca entrou';const d=new Date(t),m=Math.round(
 /* ---------- demonstrativos (link único /fc3d/clientes/demo/) ---------- */
 const LINKDEMO='https://fc-consultoria.github.io/fc3d/clientes/demo/';
 const zapDe=w=>{let n=String(w||'').replace(/\D/g,'');if(n.length<=11)n='55'+n;return 'https://wa.me/'+n;};
-const CONVITE='Olá! 👋 A FC Consultoria convida você para conhecer a *Fábrica 3D* da Plataforma FC 3D: desmonte a esquadria, veja os cortes e monte peça por peça.\n\n✅ *24 horas de acesso grátis*, no celular, notebook ou TV.\n📝 É só informar nome e WhatsApp — o acesso é liberado em até 1 minuto.\n\n👉 '+LINKDEMO+'\n\nFC Consultoria em Esquadria · @fc__consultoria';
+const CONVITE='Olá! 👋 A FC Consultoria convida você para conhecer a *Fábrica 3D* da Plataforma FC 3D: desmonte a esquadria, veja os cortes e monte peça por peça.\n\n✅ *36 horas de acesso grátis*, no celular, notebook ou TV.\n📝 É só informar nome e WhatsApp — o acesso é liberado em até 1 minuto.\n\n👉 '+LINKDEMO+'\n\nFC Consultoria em Esquadria · @fc__consultoria';
 let pendVistos=null,demoT=null;
 function avisaNovos(D){const p=D.filter(d=>d.status==='pendente');document.title=(p.length?'('+p.length+') ':'')+'Empresas e acessos · FC 3D';
   const ids=p.map(d=>d.id);if(pendVistos){const novos=p.filter(d=>!pendVistos.includes(d.id));
@@ -107,7 +107,7 @@ async function carregarDemos(){
   const por=d=>d.status!=='liberado'||!d.liberado_por?'':d.liberado_por==='auto'?' · liberado automático':d.liberado_por==='fc'?' · liberado pela FC':'';
   const acoes=d=>(d.status==='pendente'?`<button class="btn sm pri" data-dlib="${d.id}" data-v="1">Liberar agora</button> <button class="btn sm red" data-dlib="${d.id}" data-v="0">Recusar</button>`
     :`<button class="btn sm" data-dmais="${d.id}">+24 h</button> <button class="btn sm ${d.ativo?'red':''}" data-datv="${d.id}" data-v="${d.ativo?0:1}">${d.ativo?'Pausar':'Reativar'}</button>`)+` <button class="btn sm red" data-dexc="${d.id}" title="Apaga o cadastro">🗑 Excluir</button>`;
-  $('#demos').innerHTML=`<div class="eh"><div class="sig">▶</div><div><h2>Demonstrativos</h2><span class="mute" style="font-size:13px">${D.length} cadastro${D.length===1?'':'s'} · ${ativos} ativo${ativos===1?'':'s'} · ${pend.length} aguardando · 24 h por pessoa · libera sozinho em 1 min</span></div><span class="sp"></span>
+  $('#demos').innerHTML=`<div class="eh"><div class="sig">▶</div><div><h2>Demonstrativos</h2><span class="mute" style="font-size:13px">${D.length} cadastro${D.length===1?'':'s'} · ${ativos} ativo${ativos===1?'':'s'} · ${pend.length} aguardando · 36 h por pessoa · libera sozinho em 1 min</span></div><span class="sp"></span>
     <button class="btn sm" id="cpDemo">Copiar link</button> <button class="btn sm pri" id="cvDemo">💬 Convite para o WhatsApp</button>${'Notification' in window&&Notification.permission==='default'?' <button class="btn sm" id="ntDemo">🔔 Avisar no computador</button>':''}</div>
     ${D.length?`<div style="overflow-x:auto"><table><thead><tr><th>Nome</th><th>Pedido</th><th>Entrou</th><th>Situação</th><th></th></tr></thead><tbody>${D.map(d=>{const [t,c]=st(d);return `<tr${d.status==='pendente'?' style="background:var(--tealSoft)"':''}>
       <td><b>${h(d.nome)}</b><br><a href="${zapDe(d.whats)}" target="_blank" rel="noopener">${h(d.whats)}</a>${d.empresa?'<br><span class="mute">'+h(d.empresa)+(d.cidade?' · '+h(d.cidade):'')+'</span>':''}</td>

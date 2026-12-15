@@ -150,19 +150,19 @@
     pc('Sair'),
     mais(pc('Pronto!'),{x:'Sempre que precisar, toque em "?" para ver este guia de novo. Dúvidas sobre a plataforma ou sobre a licença: fale com a FC (segunda a sexta, 8h às 11h e 13h às 17h).'})
   ]};
-  /* ---------- DEMONSTRATIVO (24 horas) · 16/11/2026 ----------
+  /* ---------- DEMONSTRATIVO (36 horas) · 16/11/2026 ----------
      Curto. 15/12/2026: só a Fábrica 3D e o convite para falar com a FC. */
   GUIAS.demo={nome:'Demonstrativo',curto:true,passos:[
     {tab:'inicio',t:'Bem-vindo à Plataforma FC 3D',
      x:'Em cerca de um minuto eu mostro como funciona a Fábrica 3D, a ferramenta para a sua equipe entender e explicar a esquadria.'},
-    {tab:'inicio',alvo:'.demo-bar',t:'O seu demonstrativo de 24 horas',
+    {tab:'inicio',alvo:'.demo-bar',t:'O seu demonstrativo de 36 horas',
      x:'Aqui aparece quanto tempo falta. Gostou? Por aqui você fala direto com a FC pelo WhatsApp.'},
     {tab:'inicio',alvo:function(){return porTexto('main .card','Fábrica 3D');},t:'Fábrica 3D',
      x:'A esquadria Suprema em 3D, como sai da fábrica: desmontar, ver os cortes 01 a 05 com a seção real dos perfis, montar peça por peça e ver de perto cada componente.'},
     {tab:'inicio',alvo:'#menu',t:'Menu',
      x:'Pelo menu você volta ao início ou abre a Fábrica 3D a qualquer momento.'},
     {tab:'inicio',alvo:'#btAjuda',t:'Pronto! Agora é com você',
-     x:'Explore à vontade durante as 24 horas. Para ver este guia de novo, toque em Como funciona. Quer a plataforma para a sua equipe? Fale com a FC pelo WhatsApp.'}
+     x:'Explore à vontade durante as 36 horas. Para ver este guia de novo, toque em Como funciona. Quer a plataforma para a sua equipe? Fale com a FC pelo WhatsApp.'}
   ]};
   /* arquiteto (Portal do Cliente): próximo */
 
