@@ -138,7 +138,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <script src="cat-vitrine.js?v=5"></script>
 <script src="cat-apres.js?v=1"></script>
-<script src="cat-loja.js?v=10"></script>
+<script src="cat-loja.js?v=11"></script>
 <script src="linhas-cda.js?v=4"></script><script src="linhas-guapore.js?v=13"></script><script src="medidas.js?v=3"></script><script src="linhas-feld.js?v=2"></script><script src="acessorios-feld.js?v=1"></script><script src="linhas-perfiltech.js?v=2"></script>
 <script>
 /* Catálogo Virtual FC · FC Consultoria em Esquadria · Sinop-MT · todos os direitos reservados */
@@ -183,10 +183,14 @@ async function carregaCli(){const M=document.getElementById('lst');
  if(!CLI){document.getElementById('cName').textContent='Catálogo não encontrado';M.innerHTML='<p style="padding:40px 0">Este catálogo não existe ou foi desativado.</p>';return;}
  let it=[];try{it=await get('cat_itens?select=*&cliente_id=eq.'+encodeURIComponent(CLI.itid||CLI.id));}catch(e){}
  for(let k=LN.length-1;k>=0;k--)if(!(CLI.linhas||[]).includes(LN[k].id))LN.splice(k,1);
+ /* 15/12/2026: link de uma linha só (window.CAT_LINHA) */
+ const SO=window.CAT_LINHA||'';if(SO&&!LN.some(l=>l.id===SO)){document.getElementById('cName').textContent=CLI.nome;M.innerHTML='<p style="padding:40px 0">Esta linha não está disponível no momento. Fale com a '+esc(CLI.nome)+'.</p>';return;}
+ if(SO)for(let k=LN.length-1;k>=0;k--)if(LN[k].id!==SO)LN.splice(k,1);
  aplicaIT(it);
  const R=document.documentElement.style;R.setProperty('--tl',CLI.cor||'#17606b');R.setProperty('--cc',CLI.cor||'#17606b');
  const ACX=LN.some(l=>l.p.some(q=>q.ac));document.title='Catálogo '+CLI.nome;
  if(ACX){const S=(i,v)=>{const e=document.getElementById(i);if(e)e.innerHTML=v;};S('cSub','Catálogo de perfis de alumínio e acessórios');S('cEb','Catálogo de perfis e acessórios');S('cH1','Perfis e <em>acessórios</em>');}
+ if(SO){const n=String(LN[0].n).replace(/^Linha\s+/i,'');document.title='Linha '+n+' · '+CLI.nome;document.getElementById('cSub').textContent='Linha '+n;document.getElementById('cH1').innerHTML='Linha <em>'+esc(n)+'</em>';const q=LN[0].p.find(x=>!x.oc);document.getElementById('q').placeholder='Busque pelo código ou nome (ex.: '+(q?(q.cd||q.c)+', ':'')+'trilho, mão de amigo)';}
  document.getElementById('cName').textContent=CLI.nome;document.getElementById('cSig').textContent=CLI.sigla||CLI.nome.slice(0,2).toUpperCase();
  /* 17/11/2026: logo da empresa no lugar da sigla (quando houver) */{const LG={'casa-bandeirante':'/catalogo/casas-bandeirantes/marca.png','feld':'/catalogo/feld/marca.png','perfil-tech':'/catalogo/perfil-tech/marca.png'}[SLUG];if(LG){const g=document.getElementById('cSig');g.textContent='';g.style.background=SLUG==='feld'?'#f58220':SLUG==='perfil-tech'?'#fff':'#01969c';g.style.overflow='hidden';g.innerHTML='<img src="'+LG+'" alt="'+CLI.nome.replace(/"/g,'')+'" style="width:100%;height:100%;object-fit:cover;display:block">';}}
  document.getElementById('cText').textContent=CLI.texto||'';document.querySelectorAll('.cFoot').forEach(e=>e.textContent=CLI.nome+(CLI.cidade?' · '+CLI.cidade:'')+(CLI.zap?' · WhatsApp '+CLI.zap:''));
@@ -207,7 +211,7 @@ async function carregaCli(){const M=document.getElementById('lst');
  {let t0=0;document.addEventListener('copy',()=>{const n=Date.now();if(n-t0<30000)return;t0=n;HITX('copiou_texto',String(getSelection()||'').slice(0,60));});
   let ni=0;document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('img,canvas')&&++ni<=3)HITX('salvar_imagem',(e.target.closest('.cd')||{}).dataset?.c||'');});}
  /* equipe interna logada na Plataforma FC 3D: painel Substituir perfil (o cliente final não vê) */
- if(!QS.get('print')&&!QS.get('fc3d')&&!QS.has('cliente')){let tk=null;try{tk=localStorage.getItem('pfc-token');}catch(_){}
+ if(!QS.get('print')&&!QS.get('fc3d')&&!QS.has('cliente')&&!window.CAT_LINHA){let tk=null;try{tk=localStorage.getItem('pfc-token');}catch(_){}
   if(tk){const sc=document.createElement('script');sc.src='/fc3d/clientes/subst.js?v=19';sc.onload=()=>{try{FCSUB.init({slug:SLUG,alvo:()=>{const w=document.querySelector('.hero .w');if(!w)return null;const d=document.createElement('div');d.style.cssText='display:grid;min-width:0';w.appendChild(d);return d;},pick:c=>{const q=document.getElementById('q');q.value=c;Q=c;desenha();q.scrollIntoView({behavior:'smooth',block:'center'});}});}catch(e){}};document.head.appendChild(sc);}}
  if(QS.get('print'))setTimeout(imprimir,600);}
 function imprimir(){const M=document.getElementById('lst'),l0=LI,q0=Q;Q='';let H='';LN.forEach(l=>{LI=l;desenha();H+=`<div class="pline"><h2 class="ptitle">${esc(l.n)}</h2>${M.innerHTML}</div>`;});M.innerHTML=H;document.body.classList.add('printing');setTimeout(()=>{window.print();},500);
@@ -354,7 +358,7 @@ document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closes
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.cd[data-i]'))e.target.click();});
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.cd img.d2im');if(!im)return;const o=document.createElement('div');o.id='lbx';o.innerHTML='<span class="wm"><img alt=""></span>';o.querySelector('img').src=im.src;o.onclick=()=>o.remove();document.body.appendChild(o);});
 
-const qs=new URLSearchParams(location.search);{const l=LN.find(x=>x.id===qs.get('l'));if(l)LI=l;}desenha();
+const qs=new URLSearchParams(location.search);if(window.CAT_LINHA&&LN.some(l=>l.id===CAT_LINHA)){for(let k=LN.length-1;k>=0;k--)if(LN[k].id!==CAT_LINHA)LN.splice(k,1);LI=LN[0];}{const l=LN.find(x=>x.id===qs.get('l'));if(l)LI=l;}desenha();
 {const p=qs.get('p');if(p){const k=nz(p),l=LN.find(x=>x.p.some(y=>nz(y.c)===k));if(l){LI=l;desenha();setTimeout(()=>{const el=document.getElementById('p-'+k);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hl');}},300);}}}
 </script>
 

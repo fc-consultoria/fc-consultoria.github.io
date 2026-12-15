@@ -44,7 +44,7 @@
   .lj-rm{border:0;background:none;color:#a33;font-size:13px;cursor:pointer;padding:2px 0;text-align:left}
   .lj-f{display:flex;flex-direction:column;gap:9px}.lj-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#55636c}
   .lj-f input,.lj-f textarea{border:1.5px solid #dfe5e8;border-radius:9px;padding:10px 11px;font:500 15px var(--f-b);color:#17222a;background:#fff}
-  .lj-2{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(max-width:520px){.lj-2{grid-template-columns:1fr}}
+  .lj-2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.lj-2>*{min-width:0}.lj-2 input{width:100%;min-width:0;box-sizing:border-box}@media(max-width:520px){.lj-2{grid-template-columns:1fr}}
   .lj-vd{display:flex;gap:12px;align-items:center;background:#eef6f2;border-radius:12px;padding:10px 12px}
   .lj-av{width:44px;height:44px;border-radius:50%;background:var(--cc,#17606b);color:#fff;display:grid;place-items:center;font:800 19px var(--f-d);flex:none}
   .lj-vd b{display:block;font-size:15.5px}.lj-vd small{color:#55636c;font-size:13px}
@@ -288,6 +288,8 @@
     const h=document.querySelector('.tools');if(h)h.parentNode.insertBefore(bar,h);
     const nav=document.querySelector('header.top nav');if(nav){const b=document.createElement('button');b.type='button';b.className='btn b-or noprint';b.dataset.conta='1';b.textContent='👤 Entrar';nav.insertBefore(b,nav.firstChild);}
     liga();new MutationObserver(()=>marca()).observe(document.getElementById('lst'),{childList:true});
-    fabs();marca();carregaEu().then(()=>{if(q.get('conversa')==='1'&&EU)conversas();});
+    const TINHA=!!TOK;fabs();marca();carregaEu().then(()=>{if(q.get('conversa')==='1'&&EU)conversas();
+      /* 15/12/2026: no link de uma linha só, o cadastro abre sozinho na entrada (uma vez por visita; dá para fechar e só olhar) */
+      if(window.CAT_LINHA&&!EU&&!q.get('print')){const k='fc_loja_cad_'+C.id;let v='';try{v=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(_){}if(!v)conta(TINHA?'entrar':'cad');}});
     setInterval(()=>{if(TOK&&!BG&&!document.hidden)carregaEu();},45000);}};
 })();
