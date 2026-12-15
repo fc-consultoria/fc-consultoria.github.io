@@ -151,20 +151,16 @@
     mais(pc('Pronto!'),{x:'Sempre que precisar, toque em "?" para ver este guia de novo. Dúvidas sobre a plataforma ou sobre a licença: fale com a FC (segunda a sexta, 8h às 11h e 13h às 17h).'})
   ]};
   /* ---------- DEMONSTRATIVO (24 horas) · 16/11/2026 ----------
-     Curto (cerca de 90 segundos): os 3 módulos que vêm juntos na licença anual e o convite para falar com a FC. */
+     Curto. 15/12/2026: só a Fábrica 3D e o convite para falar com a FC. */
   GUIAS.demo={nome:'Demonstrativo',curto:true,passos:[
     {tab:'inicio',t:'Bem-vindo à Plataforma FC 3D',
-     x:'Em um minuto e meio eu mostro como funciona. São 3 módulos que se completam: Visita de Obra, Fábrica 3D e Catálogo 3D. Eles vêm juntos, numa licença anual para a sua equipe.'},
+     x:'Em menos de um minuto eu mostro como funciona a Fábrica 3D, a ferramenta para a sua equipe entender e explicar a esquadria.'},
     {tab:'inicio',alvo:'.demo-bar',t:'O seu demonstrativo de 24 horas',
      x:'Aqui aparece quanto tempo falta. Gostou? Por aqui você fala direto com a FC pelo WhatsApp.'},
-    {tab:'inicio',alvo:function(){return porTexto('main .card','Visita de Obra');},t:'1 · Visita de Obra',
-     x:'O vendedor vai à obra, tira a foto do vão, limpa o que atrapalha, marca os cantos e coloca o contramarco, o reboco e a esquadria. O cliente vê o antes e o depois na hora. Funciona no celular e, melhor ainda, no tablet.'},
-    {tab:'inicio',alvo:function(){return porTexto('main .card','Fábrica 3D');},t:'2 · Fábrica 3D',
+    {tab:'inicio',alvo:function(){return porTexto('main .card','Fábrica 3D');},t:'Fábrica 3D',
      x:'A esquadria Suprema em 3D, como sai da fábrica: desmontar, ver os cortes 01 a 05 com a seção real dos perfis, montar peça por peça e ver de perto cada componente.'},
-    {tab:'inicio',alvo:function(){return porTexto('main .card','Catálogo 3D');},t:'3 · Catálogo 3D',
-     x:'Os perfis em 3D, com o encaixe de cada peça e o código. A equipe aprende o que vende e explica ao cliente com segurança.'},
     {tab:'inicio',alvo:'#menu',t:'Menu',
-     x:'Pelo menu você abre os mesmos módulos a qualquer momento.'},
+     x:'Pelo menu você volta ao início ou abre a Fábrica 3D a qualquer momento.'},
     {tab:'inicio',alvo:'#btAjuda',t:'Pronto! Agora é com você',
      x:'Explore à vontade durante as 24 horas. Para ver este guia de novo, toque em Como funciona. Quer a plataforma para a sua equipe? Fale com a FC pelo WhatsApp.'}
   ]};
